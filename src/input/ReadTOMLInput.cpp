@@ -290,16 +290,11 @@ SystemGenerator read_toml_system(const toml::value& data)
             }
             else if(interaction == "DihedralAngle" && potential == "FlexibleLocalDihedral")
             {
-                for(const auto& [aa_pair_type, fourier_table] : Constant::fld_fourier_table)
-                {
-                    FlexibleLocalDihedralForceFieldGenerator ff_gen =
-                        read_toml_flexible_local_dihedral_ff_generator(
-                            local_ff, aa_pair_type, fourier_table, topology,
-                            use_periodic);
-                    system_gen.add_ff_generator(
-                            std::make_unique<FlexibleLocalDihedralForceFieldGenerator>(
-                                ff_gen));
-                }
+                FlexibleLocalDihedralForceFieldGenerator ff_gen =
+                    read_toml_flexible_local_dihedral_ff_generator(
+                            local_ff, topology, use_periodic);
+                system_gen.add_ff_generator(
+                        std::make_unique<FlexibleLocalDihedralForceFieldGenerator>(ff_gen));
             }
             else if (interaction == "3SPN2BaseStacking" && (potential == "3SPN2" || potential == "3SPN2C"))
             {

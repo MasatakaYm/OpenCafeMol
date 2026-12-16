@@ -4,6 +4,7 @@
 
 #include "src/util/Utility.hpp"
 #include "src/util/Constants.hpp"
+#include "src/util/Logger.hpp"
 
 #include <toml.hpp>
 
@@ -635,9 +636,7 @@ read_toml_cosine_dihedral_ff_generator(
 // ]
 FlexibleLocalDihedralForceFieldGenerator
 read_toml_flexible_local_dihedral_ff_generator(
-        const toml::value& local_ff_data, const std::pair<std::string, std::string> aa_pair_type,
-        const std::array<double, 7> fourier_table, Topology& topology,
-        const bool use_periodic)
+        const toml::value& local_ff_data, Topology& topology, const bool use_periodic)
 {
     check_keys_available(local_ff_data,
             {"interaction", "potential", "topology", "parameters", "env"});
@@ -645,110 +644,64 @@ read_toml_flexible_local_dihedral_ff_generator(
     const auto& params = toml::find<toml::array>(local_ff_data, "parameters");
     const auto& env = local_ff_data.contains("env") ? local_ff_data.at("env") : toml::value{};
 
-    std::vector<std::array<std::size_t, 4>> indices_vec;
-    std::vector<double>                     ks;
+    std::vector<std::array<std::size_t, 4>>          indices_vec;
+    std::vector<double>                              ks;
+    std::vector<std::pair<std::string, std::string>> aa_pairs;
 
-    if(aa_pair_type.second == "GLY") // R1-GLY case
+    for(const auto& param : params)
     {
-        for(const auto& param : params)
+        const std::string coef      = toml::find<std::string>(param, "coef");
+        const std::string first_aa  = coef.substr(0, 3);
+        const std::string second_aa = coef.substr(4, 3);
+
+        std::vector<std::pair<std::string, std::string>> aa_pairs_of_param;
+        if(second_aa == "GLY")
         {
-            auto indices =
-                toml::find<std::array<std::size_t, 4>>(param, "indices");
-            const auto offset =
-                Utility::find_parameter_or<toml::value>(
-                        param, env, "offset", toml::value(0));
-            add_offset(indices, offset);
-
-            const std::string coef = toml::find<std::string>(param, "coef");
-            const double      k    =
-                Utility::find_parameter<double>(param, env, "k") * OpenMM::KJPerKcal;
-
-            if(coef.substr(4, 3) == "GLY")
+            aa_pairs_of_param.emplace_back("R1", "GLY");
+        }
+        else if(second_aa == "PRO")
+        {
+            // NOTE: GLY-PRO has both of the potentials
+            aa_pairs_of_param.emplace_back("R2", "PRO");
+            if(coef == "GLY-PRO")
             {
-                indices_vec.push_back(indices);
-                ks         .push_back(k);
+                aa_pairs_of_param.emplace_back("GLY", "PRO");
             }
         }
-    }
-    else if(aa_pair_type.second == "PRO")
-    {
-        if(aa_pair_type.first == "GLY") // GLY-PRO case
+        else if(Constant::fld_fourier_table.count({first_aa, "R3"}) != 0)
         {
-            for(const auto& param : params)
-            {
-                auto indices =
-                    Utility::find_parameter<std::array<std::size_t, 4>>(param, env, "indices");
-                const auto offset = Utility::find_parameter_or<std::size_t>(param, env, "offset", 0);
-                for(auto& idx : indices) { idx += offset; }
-
-                const std::string coef    = toml::find<std::string>(param, "coef");
-                const double      k       =
-                    Utility::find_parameter<double>(param, env, "k") * OpenMM::KJPerKcal;
-
-                if(coef == "GLY-PRO")
-                {
-                    indices_vec.push_back(indices);
-                    ks         .push_back(k);
-                }
-            }
+            aa_pairs_of_param.emplace_back(first_aa, "R3");
         }
         else
         {
-            for(const auto& param : params)
-            {
-                auto indices =
-                    Utility::find_parameter<std::array<std::size_t, 4>>(
-                            param, env, "indices");
-                const auto offset =
-                    Utility::find_parameter_or<toml::value>(
-                            param, env, "offset", toml::value(0));
-                add_offset(indices, offset);
-
-                const std::string coef    = toml::find<std::string>(param, "coef");
-                const double      k       =
-                    Utility::find_parameter<double>(param, env, "k") * OpenMM::KJPerKcal;
-
-                if(coef.substr(4, 3) == "PRO") // R2-PRO case
-                {
-                    indices_vec.push_back(indices);
-                    ks         .push_back(k);
-                }
-            }
+            log_warn("FlexibleLocalDihedral does not have parameters for \"{}\". "
+                     "This dihedral angle will be ignored.", coef);
+            continue;
         }
-    }
-    else // R1-R3 case
-    {
-        for(const auto& param : params)
-        {
-            auto indices =
-                Utility::find_parameter<std::array<std::size_t, 4>>(param, env, "indices");
-            const auto offset = Utility::find_parameter_or<std::size_t>(param, env, "offset", 0);
-            for(auto& idx : indices) { idx += offset; }
 
-            const std::string coef    = toml::find<std::string>(param, "coef");
-            const double      k       =
-                Utility::find_parameter<double>(param, env, "k") * OpenMM::KJPerKcal;
+        auto indices =
+            Utility::find_parameter<std::array<std::size_t, 4>>(param, env, "indices");
+        const auto offset =
+            Utility::find_parameter_or<toml::value>(
+                    param, env, "offset", toml::value(0));
+        add_offset(indices, offset);
 
-            const std::string second_aa = coef.substr(4, 3);
-            if(second_aa != "GLY" && second_aa != "PRO")
-            {
-                if(coef.substr(0, 3) == aa_pair_type.first)
-                {
-                    indices_vec.push_back(indices);
-                    ks         .push_back(k);
-                }
-            }
-        }
-    }
-
-    for(auto& indices : indices_vec)
-    {
         for(auto idx : indices)
         {
             if(topology.size() <= idx)
             {
                 throw std::runtime_error("[error] read_toml_flexible_local_dihedral_ff_generator : index "+std::to_string(idx)+" exceeds the system's largest index "+std::to_string(topology.size()-1)+".");
             }
+        }
+
+        const double k =
+            Utility::find_parameter<double>(param, env, "k") * OpenMM::KJPerKcal; // KJ/mol
+
+        for(const auto& aa_pair : aa_pairs_of_param)
+        {
+            indices_vec.push_back(indices);
+            ks         .push_back(k);
+            aa_pairs   .push_back(aa_pair);
         }
     }
 
@@ -757,12 +710,11 @@ read_toml_flexible_local_dihedral_ff_generator(
         topology.add_edges(indices_vec, toml::find<std::string>(local_ff_data, "topology"));
     }
 
-    const std::string aa_pair_name =
-        aa_pair_type.first + "-" + aa_pair_type.second;
-    std::cerr << "    DihedralAngle : FlexibleLocalDihedral - "
-              << aa_pair_name << " (" << indices_vec.size() << " found)" << std::endl;
+    std::cerr << "    DihedralAngle : FlexibleLocalDihedral ("
+              << indices_vec.size() << " found)" << std::endl;
+
     return FlexibleLocalDihedralForceFieldGenerator(
-               indices_vec, ks, fourier_table, aa_pair_name, use_periodic);
+               indices_vec, ks, aa_pairs, use_periodic);
 }
 
 // TODO: enable to use offset

@@ -14,15 +14,6 @@ void SystemGenerator::add_ff_generator(std::unique_ptr<ForceFieldGeneratorBase>&
                     std::make_pair("FlexibleLocalAngle", group_id));
         }
     }
-    else if(ff_name.find("FlexibleLocalDihedral") != std::string::npos)
-    {
-        if(ffname_groupid_map_.find("FlexibleLocalDihedral") ==
-                ffname_groupid_map_.end())
-        {
-            ffname_groupid_map_.insert(
-                    std::make_pair("FlexibleLocalDihedral", group_id));
-        }
-    }
     else
     {
         ffname_groupid_map_.insert(std::make_pair(ff_name, group_id));
@@ -70,10 +61,6 @@ std::unique_ptr<OpenMM::System> SystemGenerator::generate() const
         if(ff_name.find("FlexibleLocalAngle") != std::string::npos)
         {
             ff_ptr->setForceGroup(ffname_groupid_map_.at("FlexibleLocalAngle"));
-        }
-        else if(ff_name.find("FlexibleLocalDihedral") != std::string::npos)
-        {
-            ff_ptr->setForceGroup(ffname_groupid_map_.at("FlexibleLocalDihedral"));
         }
         else if(ff_name.find("CombinatorialGoContact") != std::string::npos)
         {

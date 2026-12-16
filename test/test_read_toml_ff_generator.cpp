@@ -201,17 +201,19 @@ TEST(ReadTOMLForceFieldGenerator, ReadTOMLFlexibleLocalDihedralFFGenerator)
             {indices = [ 0,  1,  2,  3], k = 1.0, coef = "PHE-VAL"},
             {indices = [ 1,  2,  3,  4], k = 2.0, coef = "VAL-ALA"},
             {indices = [ 2,  3,  4,  5], k = 3.0, coef = "ALA-LEU"},
+            {indices = [ 2,  3,  4,  5], k = 3.0, coef = "XXX-LEU"}, # ignored
         ]
     )"_toml;
 
-    Topology                                  topology(6);
-    const std::pair<std::string, std::string> aa_pair{"PHE", "R3"};
-    const std::array<double, 7 >              fourier_table{
-        2.2356,  0.4119, -0.1283,  0.0229, -0.2708, -0.0085, -0.0641};
-    const bool                                use_periodic = false;
+    Topology   topology(6);
+    const bool use_periodic = false;
 
-    EXPECT_NO_THROW(read_toml_flexible_local_dihedral_ff_generator(
-                v, aa_pair, fourier_table, topology, use_periodic));
+    const auto ff_gen = read_toml_flexible_local_dihedral_ff_generator(v, topology, use_periodic);
+    EXPECT_EQ(ff_gen.indices().size(), 3u);
+
+    Topology small_topology(5);
+    EXPECT_THROW(read_toml_flexible_local_dihedral_ff_generator(v, small_topology, use_periodic),
+                 std::runtime_error);
 }
 
 TEST(ReadTOMLForceFieldGenerator, ReadTOML3SPN2BaseStackingFFGenerator)

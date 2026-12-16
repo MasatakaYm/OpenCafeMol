@@ -40,7 +40,6 @@ FlexibleLocalDihedralForceFieldGenerator
 read_genesis_flexible_local_dihedral_ff_generator(
         const std::vector<std::string>& dihedrals_data,
         const std::vector<std::string>& atoms_data,
-        const std::pair<std::string, std::string>& aa_type_pair,
         const bool use_periodic);
 
 ExcludedVolumeForceFieldGenerator

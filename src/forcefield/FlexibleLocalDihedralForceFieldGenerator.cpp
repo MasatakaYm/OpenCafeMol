@@ -2,7 +2,15 @@
 
 #include "src/util/Constants.hpp"
 
-std::unique_ptr<OpenMM::Force> FlexibleLocalDihedralForceFieldGenerator::generate() const
+#include <algorithm>
+#include <cmath>
+#include <limits>
+#include <map>
+
+namespace
+{
+
+double find_min_energy(const std::array<double, 7>& fourier_table)
 {
     double phi        = -Constant::pi;
     double min_energy = std::numeric_limits<double>::max();
@@ -18,13 +26,19 @@ std::unique_ptr<OpenMM::Force> FlexibleLocalDihedralForceFieldGenerator::generat
         const double cos3   = cos1 * (4 * cos_sq - 3);
 
         min_energy = std::min(min_energy,
-                        fourier_table_[1] * cos1 + fourier_table_[2] * sin1 +
-                        fourier_table_[3] * cos2 + fourier_table_[4] * sin2 +
-                        fourier_table_[5] * cos3 + fourier_table_[6] * sin3 +
-                        fourier_table_[0]);
+                        fourier_table[1] * cos1 + fourier_table[2] * sin1 +
+                        fourier_table[3] * cos2 + fourier_table[4] * sin2 +
+                        fourier_table[5] * cos3 + fourier_table[6] * sin3 +
+                        fourier_table[0]);
         phi += 1e-4;
     }
+    return min_energy;
+}
 
+} // namespace
+
+std::unique_ptr<OpenMM::Force> FlexibleLocalDihedralForceFieldGenerator::generate() const
+{
     const std::string fld_expression = fmt::format("{id}_k * ("
             "{id}_c - {id}_min_energy +"
             "{id}_kcos1*cos(  theta) +"
@@ -47,16 +61,26 @@ std::unique_ptr<OpenMM::Force> FlexibleLocalDihedralForceFieldGenerator::generat
     torsion_ff->addPerTorsionParameter(fmt::format("{}_ksin3", ffgen_id_));
     torsion_ff->addPerTorsionParameter(fmt::format("{}_min_energy", ffgen_id_));
 
+    std::map<aa_pair_type, double> min_energies;
     for(std::size_t idx=0; idx<indices_vec_.size(); ++idx)
     {
-        const auto&  indices = indices_vec_[idx];
-        const double k       = ks_[idx];
+        const auto&  indices       = indices_vec_[idx];
+        const double k             = ks_[idx];
+        const auto&  fourier_table = Constant::fld_fourier_table.at(aa_pairs_[idx]);
+
+        auto min_energy = min_energies.find(aa_pairs_[idx]);
+        if(min_energy == min_energies.end())
+        {
+            min_energy = min_energies.emplace(
+                    aa_pairs_[idx], find_min_energy(fourier_table)).first;
+        }
+
         torsion_ff->addTorsion(
                 indices[0], indices[1], indices[2], indices[3],
-                {k, fourier_table_[0],
-                 fourier_table_[1], fourier_table_[2], fourier_table_[3],
-                 fourier_table_[4], fourier_table_[5], fourier_table_[6],
-                 min_energy});
+                {k, fourier_table[0],
+                 fourier_table[1], fourier_table[2], fourier_table[3],
+                 fourier_table[4], fourier_table[5], fourier_table[6],
+                 min_energy->second});
     }
 
     return torsion_ff;

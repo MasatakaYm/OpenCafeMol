@@ -302,23 +302,17 @@ SystemGenerator read_system_from_grotop(
         }
 
         // make force field generator for Flexible Local dihedral
-        for(const auto& aa_type_pair_table : Constant::fld_fourier_table)
+        FlexibleLocalDihedralForceFieldGenerator fld_ff_gen =
+            read_genesis_flexible_local_dihedral_ff_generator(
+                    top_data.at("dihedrals"), top_data.at("atoms"), use_periodic);
+        if(fld_ff_gen.indices().size() != 0)
         {
-             FlexibleLocalDihedralForceFieldGenerator fld_ff_gen =
-                 read_genesis_flexible_local_dihedral_ff_generator(top_data.at("dihedrals"),
-                                                                   top_data.at("atoms"),
-                                                                   aa_type_pair_table.first,
-                                                                   use_periodic);
-             if(fld_ff_gen.indices().size() != 0)
-             {
-                 system_gen.add_ff_generator(
-                     std::make_unique<FlexibleLocalDihedralForceFieldGenerator>(
-                         fld_ff_gen));
-             }
-             else
-             {
-                 std::cerr << "        -> skip this forcefield generation." << std::endl;
-             }
+            system_gen.add_ff_generator(
+                    std::make_unique<FlexibleLocalDihedralForceFieldGenerator>(fld_ff_gen));
+        }
+        else
+        {
+            std::cerr << "        -> skip this forcefield generation" << std::endl;
         }
     }
 

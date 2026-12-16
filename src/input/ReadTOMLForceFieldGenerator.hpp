@@ -90,8 +90,7 @@ read_toml_cosine_dihedral_ff_generator(
 
 FlexibleLocalDihedralForceFieldGenerator
 read_toml_flexible_local_dihedral_ff_generator(
-        const toml::value& local_ff_data, const std::pair<std::string, std::string> aa_pair_type,
-        const std::array<double, 7> fourier_table, Topology& topology,
+        const toml::value& local_ff_data, Topology& topology,
         const bool use_periodic);
 
 // TODO: enable to use offset

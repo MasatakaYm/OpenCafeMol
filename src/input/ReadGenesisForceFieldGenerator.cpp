@@ -1,6 +1,8 @@
 #include "ReadGenesisForceFieldGenerator.hpp"
 
 #include "src/util/Utility.hpp"
+#include "src/util/Constants.hpp"
+#include "src/util/Logger.hpp"
 
 #include <algorithm>
 #include <iostream>
@@ -162,7 +164,6 @@ FlexibleLocalDihedralForceFieldGenerator
 read_genesis_flexible_local_dihedral_ff_generator(
         const std::vector<std::string>& dihedrals_data,
         const std::vector<std::string>& atoms_data,
-        const std::pair<std::string, std::string>& aa_type_pair,
         const bool use_periodic)
 {
     std::vector<std::string> aa_type_vec;
@@ -171,66 +172,50 @@ read_genesis_flexible_local_dihedral_ff_generator(
         aa_type_vec.push_back(Utility::erase_space(atoms_line.substr(10, 5)));
     }
 
-    std::vector<std::array<std::size_t, 4>> indices_vec;
+    std::vector<std::array<std::size_t, 4>>          indices_vec;
+    std::vector<std::pair<std::string, std::string>> aa_pairs;
     for(const auto& dihedrals_line : dihedrals_data)
     {
         if(std::stoi(dihedrals_line.substr(40, 5)) == 52) // 52 means safe-dihedral for FLP
         {
-            if(aa_type_pair.first == "R1")
+            const std::size_t idx_i = std::stoi(dihedrals_line.substr( 0, 10)) - 1;
+            const std::size_t idx_j = std::stoi(dihedrals_line.substr(10, 10)) - 1;
+            const std::size_t idx_k = std::stoi(dihedrals_line.substr(20, 10)) - 1;
+            const std::size_t idx_l = std::stoi(dihedrals_line.substr(30, 10)) - 1;
+            const std::array<std::size_t, 4> indices{idx_i, idx_j, idx_k, idx_l};
+
+            const std::string& aa_j = aa_type_vec[idx_j];
+            const std::string& aa_k = aa_type_vec[idx_k];
+            if(aa_k == "GLY")
             {
-                const std::size_t idx_k = std::stoi(dihedrals_line.substr(20, 10)) - 1;
-                if(aa_type_vec[idx_k] == "GLY")
-                {
-                    const std::size_t idx_i = std::stoi(dihedrals_line.substr( 0, 10)) - 1;
-                    const std::size_t idx_j = std::stoi(dihedrals_line.substr(10, 10)) - 1;
-                    const std::size_t idx_l = std::stoi(dihedrals_line.substr(30, 10)) - 1;
-                    indices_vec.push_back({idx_i, idx_j, idx_k, idx_l});
-                }
+                indices_vec.push_back(indices);
+                aa_pairs   .emplace_back("R1", "GLY");
             }
-            else if(aa_type_pair.first == "R2")
+            else if(aa_k == "PRO")
             {
-                const std::size_t idx_j = std::stoi(dihedrals_line.substr(10, 10)) - 1;
-                const std::size_t idx_k = std::stoi(dihedrals_line.substr(20, 10)) - 1;
-                if(aa_type_vec[idx_j] != "GLY" && aa_type_vec[idx_k] == "PRO")
-                {
-                    const std::size_t idx_i = std::stoi(dihedrals_line.substr( 0, 10)) - 1;
-                    const std::size_t idx_l = std::stoi(dihedrals_line.substr(30, 10)) - 1;
-                    indices_vec.push_back({idx_i, idx_j, idx_k, idx_l});
-                }
+                indices_vec.push_back(indices);
+                aa_pairs   .emplace_back(aa_j == "GLY" ? "GLY" : "R2", "PRO");
             }
-            else if(aa_type_pair.first == "GLY" && aa_type_pair.second == "PRO")
+
+            // NOTE: dihedrals with GLY or PRO have this potential, too
+            if(Constant::fld_fourier_table.count({aa_j, "R3"}) != 0)
             {
-                const std::size_t idx_j = std::stoi(dihedrals_line.substr(10, 10)) - 1;
-                const std::size_t idx_k = std::stoi(dihedrals_line.substr(20, 10)) - 1;
-                if(aa_type_vec[idx_j] == "GLY" && aa_type_vec[idx_k] == "PRO")
-                {
-                    const std::size_t idx_i = std::stoi(dihedrals_line.substr( 0, 10)) - 1;
-                    const std::size_t idx_l = std::stoi(dihedrals_line.substr(30, 10)) - 1;
-                    indices_vec.push_back({idx_i, idx_j, idx_k, idx_l});
-                }
+                indices_vec.push_back(indices);
+                aa_pairs   .emplace_back(aa_j, "R3");
             }
             else
             {
-                const std::size_t idx_j = std::stoi(dihedrals_line.substr(10, 10)) - 1;
-                const std::size_t idx_k = std::stoi(dihedrals_line.substr(20, 10)) - 1;
-                if(aa_type_vec[idx_j] == aa_type_pair.first)
-                {
-                    const std::size_t idx_i = std::stoi(dihedrals_line.substr( 0, 10)) - 1;
-                    const std::size_t idx_l = std::stoi(dihedrals_line.substr(30, 10)) - 1;
-                    indices_vec.push_back({idx_i, idx_j, idx_k, idx_l});
-                }
+                log_warn("FlexibleLocalDihedral does not have parameters for \"{}\". "
+                         "The potential of this type will be ignored.", aa_j);
             }
         }
     }
 
-    std::cerr << "    DihedralAngle : FlexibleLocalDihedral - " << aa_type_pair.first
-              << "-" << aa_type_pair.second << " (" << indices_vec.size() << " found)"
-              << std::endl;
+    std::cerr << "    DihedralAngle : FlexibleLocalDihedral ("
+              << indices_vec.size() << " found)" << std::endl;
 
-    std::vector<double> ks = std::vector<double>(indices_vec.size(), OpenMM::KJPerKcal);
-    return FlexibleLocalDihedralForceFieldGenerator(indices_vec, ks,
-            Constant::fld_fourier_table.at(aa_type_pair),
-            aa_type_pair.first + "-" + aa_type_pair.second, use_periodic);
+    const std::vector<double> ks(indices_vec.size(), OpenMM::KJPerKcal);
+    return FlexibleLocalDihedralForceFieldGenerator(indices_vec, ks, aa_pairs, use_periodic);
 }
 
 ExcludedVolumeForceFieldGenerator
