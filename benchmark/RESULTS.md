@@ -9,6 +9,73 @@ are medians, with the interquartile range in parentheses. On WSL2, it takes abou
 kernel. This is shorter on native Linux, so changes that reduce the number of kernels can gain
 less there.
 
+## Summary
+
+All changes together:
+
+| system | particles | before [µs/step] | after [µs/step] | speed-up | kernels/step | start-up [s] |
+|---|---:|---:|---:|---:|---:|---:|
+| nucleosome-x1 | 1,860 | 375.5 (0.7) | 337.2 (1.0) | 1.1x | 20.3 → 20.3 | 11.9 → 3.0 |
+| nucleosome-x4 | 7,440 | 425.2 (0.7) | 383.2 (0.7) | 1.1x | 20.3 → 20.3 | 41.0 → 6.2 |
+| nucleosome-x18 | 33,480 | 1282 (0.4) | 1245 (0.7) | 1.0x | 31.3 → 31.3 | 445.9 → 24.4 |
+| dna47bp-x1 | 280 | 267.5 (0.7) | 268.5 (0.4) | 1.0x | 17.3 → 17.3 | 3.0 → 2.1 |
+| dna47bp-x8 | 2,240 | 399.7 (2.5) | 399.5 (1.2) | 1.0x | 24.3 → 24.3 | 10.7 → 2.9 |
+| dna47bp-x64 | 17,920 | 697.9 (0.2) | 492.6 (0.1) | 1.4x | 34.3 → 34.3 | 436.7 → 10.0 |
+| fus-x100 | 16,300 | 156.2 (1.0) | 156.0 (1.9) | 1.0x | 14.2 → 14.2 | 24.7 → 3.8 |
+| popc-128 | 640 | 86.4 (1.4) | 86.0 (0.8) | 1.0x | 9.9 → 9.9 | 2.3 → 1.4 |
+| sh3 | 56 | 55.3 (0.4) | 43.3 (0.5) | 1.3x | 6.2 → 6.2 | 2.5 → 1.3 |
+
+Energies and forces are the same as before. Rounding errors on the GPU are not larger, see
+[Accuracy](#accuracy).
+
+## After each change
+
+Time per step in µs. Each row includes the changes of the rows above it.
+
+| | nucleosome-x1 | -x4 | -x18 | dna47bp-x1 | -x8 | -x64 | fus-x100 | popc-128 | sh3 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| before | 375.5 | 425.2 | 1282 | 267.5 | 399.7 | 697.9 | 156.2 | 86.4 | 55.3 |
+| build with optimization by default | 376.3 | 424.9 | 1287 | 268.3 | 399.9 | 698.4 | 155.4 | 86.2 | 55.3 |
+| merge flexible local dihedrals of all types | 353.9 | 401.0 | 1245 | 268.9 | 399.2 | 697.0 | 155.5 | 85.7 | 45.5 |
+| merge flexible local angles of all types | 337.1 | 382.4 | 1230 | 268.5 | 399.0 | 697.4 | 154.3 | 86.8 | 43.5 |
+| check complementary bases in the formula of 3SPN2 excluded volume | 336.6 | 383.3 | 1227 | 268.5 | 396.6 | 493.9 | 154.1 | 85.9 | 43.6 |
+| look up ignored pairs of 3SPN2 base pairs in a set | 337.2 | 383.2 | 1245 | 268.5 | 399.5 | 492.6 | 156.0 | 86.0 | 43.3 |
+
+Start-up time in seconds:
+
+| | nucleosome-x1 | -x4 | -x18 | dna47bp-x1 | -x8 | -x64 | fus-x100 | popc-128 | sh3 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| before | 11.9 | 41.0 | 445.9 | 3.0 | 10.7 | 436.7 | 24.7 | 2.3 | 2.5 |
+| build with optimization by default | 4.2 | 10.4 | 295.8 | 2.1 | 3.7 | 378.8 | 3.8 | 1.4 | 2.2 |
+| merge flexible local dihedrals of all types | 3.5 | 9.8 | 334.8 | 2.1 | 3.7 | 417.5 | 3.8 | 1.4 | 1.6 |
+| merge flexible local angles of all types | 3.1 | 9.1 | 277.9 | 2.1 | 3.7 | 351.5 | 3.8 | 1.4 | 1.3 |
+| check complementary bases in the formula of 3SPN2 excluded volume | 3.1 | 8.9 | 289.7 | 2.1 | 3.6 | 370.7 | 3.8 | 1.4 | 1.3 |
+| look up ignored pairs of 3SPN2 base pairs in a set | 3.0 | 6.2 | 24.4 | 2.1 | 2.9 | 10.0 | 3.8 | 1.4 | 1.3 |
+
+All versions were measured by turns, with the same input files. The raw data is in [1-bonded-and-exclusions.json](results/1-bonded-and-exclusions.json).
+There, "baseline" is the version before all changes, and "candidate" is the one after the last change of
+the file. The others are labeled by their commits.
+
+- **Build with optimization by default.** Without a build type, CMake compiled toml11 and fmt without
+  optimization, so it took long to read the input file.
+- **Merge flexible local dihedrals and angles.** There was one force for each type of amino acid, up to
+  23 and 20 forces. OpenMM calculates bonded forces one after another, but all terms of one force at
+  once.
+- **Check complementary bases in the formula.** All pairs of complementary bases were in the exclusion
+  list. OpenMM calculates each tile (32 x 32 particles) that has an exclusion in every step, even if
+  its particles are far from each other.
+- **Look up ignored pairs in a set.** A linear search made the start-up time grow with the cube of the
+  number of bases.
+
+## Accuracy
+
+`run.py --check-accuracy` passes for all systems:
+
+- On the Reference platform, which uses double precision, all forces agree with those before the changes
+  within 3e-15 of the RMS force, and the energies of all terms within 8e-15.
+- The rounding errors on the GPU are the same as before. They are in the
+  [table below](#rounding-errors-on-the-gpu).
+
 ## Before the changes
 
 These are for `develop` at 16e0353. The raw data is in

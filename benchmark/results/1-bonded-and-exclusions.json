@@ -1,0 +1,4547 @@
+{
+ "environment": {
+  "date": "2026-12-17",
+  "os": "6.6.87.2-microsoft-standard-WSL2",
+  "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "driver": "610.88"
+ },
+ "runs": [
+  {
+   "system": "nucleosome-x1",
+   "label": "baseline",
+   "round": 0,
+   "revision": "06f946d6c16a",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 1860,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 21,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 27,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 8.733488714,
+    "read": 0.05246426,
+    "generate": 0.065834198,
+    "context": 3.165247308,
+    "first_evaluation": 0.001603442,
+    "total": 12.01863792
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2750,
+   "us_per_step": [
+    375.1171985,
+    375.4467935,
+    375.6350276,
+    377.2848625,
+    376.3322927
+   ],
+   "median_us_per_step": 375.6350276,
+   "launches_per_step": 20.3
+  },
+  {
+   "system": "nucleosome-x1",
+   "label": "9148ea3",
+   "round": 0,
+   "revision": "9148ea3e4fa6",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 1860,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 21,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 27,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.907493523,
+    "read": 0.042143119,
+    "generate": 0.066272753,
+    "context": 3.173376163,
+    "first_evaluation": 0.001668937,
+    "total": 4.190954495
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2750,
+   "us_per_step": [
+    375.5757865,
+    377.4193796,
+    377.3969378,
+    378.4960244,
+    377.7006378
+   ],
+   "median_us_per_step": 377.4193796
+  },
+  {
+   "system": "nucleosome-x1",
+   "label": "0efb6ea",
+   "round": 0,
+   "revision": "0efb6eaa6072",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 1860,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 21,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 5,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.901008672,
+    "read": 0.040686312,
+    "generate": 0.064930951,
+    "context": 2.498771337,
+    "first_evaluation": 0.001543279,
+    "total": 3.506940551
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3000,
+   "us_per_step": [
+    355.189402,
+    355.0339907,
+    355.0952897,
+    357.1631293,
+    356.0222397
+   ],
+   "median_us_per_step": 355.189402
+  },
+  {
+   "system": "nucleosome-x1",
+   "label": "693a1ad",
+   "round": 0,
+   "revision": "693a1ada68ba",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 1860,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 2,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 5,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.906585805,
+    "read": 0.040307504,
+    "generate": 0.063736404,
+    "context": 2.082445578,
+    "first_evaluation": 0.001447223,
+    "total": 3.094522514
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3000,
+   "us_per_step": [
+    338.631205,
+    337.7262547,
+    338.373761,
+    340.4285897,
+    338.520097
+   ],
+   "median_us_per_step": 338.520097
+  },
+  {
+   "system": "nucleosome-x1",
+   "label": "5a62626",
+   "round": 0,
+   "revision": "5a626269bc9c",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 1860,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 2,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 5,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.908771214,
+    "read": 0.034838277,
+    "generate": 0.063971632,
+    "context": 2.046879615,
+    "first_evaluation": 0.001572597,
+    "total": 3.056033335
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3000,
+   "us_per_step": [
+    338.2137883,
+    337.6422323,
+    338.2145553,
+    340.4269883,
+    338.2676287
+   ],
+   "median_us_per_step": 338.2145553
+  },
+  {
+   "system": "nucleosome-x1",
+   "label": "candidate",
+   "round": 0,
+   "revision": "7d5b59a2f904",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 1860,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 2,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 5,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.904379633,
+    "read": 0.034833421,
+    "generate": 0.017764031,
+    "context": 2.069008425,
+    "first_evaluation": 0.001505415,
+    "total": 3.027490925
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3000,
+   "us_per_step": [
+    337.4520117,
+    336.9317167,
+    337.7301567,
+    339.7005073,
+    337.714174
+   ],
+   "median_us_per_step": 337.714174,
+   "launches_per_step": 20.3
+  },
+  {
+   "system": "nucleosome-x1",
+   "label": "candidate",
+   "round": 1,
+   "revision": "7d5b59a2f904",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 1860,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 2,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 5,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.90997038,
+    "read": 0.034353174,
+    "generate": 0.018015599,
+    "context": 2.065205398,
+    "first_evaluation": 0.001574823,
+    "total": 3.029119374
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3000,
+   "us_per_step": [
+    337.3413527,
+    336.2492673,
+    337.0670167,
+    339.076914,
+    337.2347727
+   ],
+   "median_us_per_step": 337.2347727
+  },
+  {
+   "system": "nucleosome-x1",
+   "label": "5a62626",
+   "round": 1,
+   "revision": "5a626269bc9c",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 1860,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 2,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 5,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.906028895,
+    "read": 0.034981357,
+    "generate": 0.065210141,
+    "context": 2.061987191,
+    "first_evaluation": 0.001445788,
+    "total": 3.069653372
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3000,
+   "us_per_step": [
+    336.1837073,
+    335.42622,
+    336.0016993,
+    338.0648197,
+    336.0733387
+   ],
+   "median_us_per_step": 336.0733387
+  },
+  {
+   "system": "nucleosome-x1",
+   "label": "693a1ad",
+   "round": 1,
+   "revision": "693a1ada68ba",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 1860,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 2,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 5,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.905963992,
+    "read": 0.040155361,
+    "generate": 0.063954682,
+    "context": 2.047638935,
+    "first_evaluation": 0.00149405,
+    "total": 3.05920702
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3000,
+   "us_per_step": [
+    337.1184043,
+    336.3020267,
+    336.9893283,
+    338.9364913,
+    336.621894
+   ],
+   "median_us_per_step": 336.9893283
+  },
+  {
+   "system": "nucleosome-x1",
+   "label": "0efb6ea",
+   "round": 1,
+   "revision": "0efb6eaa6072",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 1860,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 21,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 5,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.900399635,
+    "read": 0.040537875,
+    "generate": 0.065854115,
+    "context": 2.480545697,
+    "first_evaluation": 0.001530223,
+    "total": 3.488867545
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3000,
+   "us_per_step": [
+    353.343383,
+    353.4877747,
+    353.2273487,
+    355.482775,
+    353.9455917
+   ],
+   "median_us_per_step": 353.4877747
+  },
+  {
+   "system": "nucleosome-x1",
+   "label": "9148ea3",
+   "round": 1,
+   "revision": "9148ea3e4fa6",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 1860,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 21,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 27,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.913771571,
+    "read": 0.042980566,
+    "generate": 0.066328719,
+    "context": 3.148068394,
+    "first_evaluation": 0.001697859,
+    "total": 4.172847109
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2750,
+   "us_per_step": [
+    375.9616862,
+    376.2240811,
+    376.3106018,
+    377.662896,
+    376.8315789
+   ],
+   "median_us_per_step": 376.3106018
+  },
+  {
+   "system": "nucleosome-x1",
+   "label": "baseline",
+   "round": 1,
+   "revision": "06f946d6c16a",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 1860,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 21,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 27,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 8.553248848,
+    "read": 0.052649112,
+    "generate": 0.068519772,
+    "context": 3.193014303,
+    "first_evaluation": 0.001595087,
+    "total": 11.86902712
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2750,
+   "us_per_step": [
+    375.2666018,
+    375.6055025,
+    375.2480964,
+    376.8035487,
+    375.5473051
+   ],
+   "median_us_per_step": 375.5473051
+  },
+  {
+   "system": "nucleosome-x1",
+   "label": "baseline",
+   "round": 2,
+   "revision": "06f946d6c16a",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 1860,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 21,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 27,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 8.540425831,
+    "read": 0.053159778,
+    "generate": 0.062946567,
+    "context": 3.162054074,
+    "first_evaluation": 0.001534538,
+    "total": 11.82012079
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2750,
+   "us_per_step": [
+    374.9745156,
+    375.1790011,
+    375.4039018,
+    376.8966716,
+    375.6782207
+   ],
+   "median_us_per_step": 375.4039018
+  },
+  {
+   "system": "nucleosome-x1",
+   "label": "9148ea3",
+   "round": 2,
+   "revision": "9148ea3e4fa6",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 1860,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 21,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 27,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.910240277,
+    "read": 0.042410761,
+    "generate": 0.065739266,
+    "context": 3.120240218,
+    "first_evaluation": 0.001597207,
+    "total": 4.140227729
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2750,
+   "us_per_step": [
+    374.7713444,
+    375.3884698,
+    375.2050607,
+    377.0103931,
+    375.8189571
+   ],
+   "median_us_per_step": 375.3884698
+  },
+  {
+   "system": "nucleosome-x1",
+   "label": "0efb6ea",
+   "round": 2,
+   "revision": "0efb6eaa6072",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 1860,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 21,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 5,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.902827918,
+    "read": 0.04147896,
+    "generate": 0.064696209,
+    "context": 2.477511724,
+    "first_evaluation": 0.001600817,
+    "total": 3.488115628
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3000,
+   "us_per_step": [
+    352.914728,
+    353.0084573,
+    352.938259,
+    355.2455457,
+    353.8178257
+   ],
+   "median_us_per_step": 353.0084573
+  },
+  {
+   "system": "nucleosome-x1",
+   "label": "693a1ad",
+   "round": 2,
+   "revision": "693a1ada68ba",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 1860,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 2,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 5,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.906736989,
+    "read": 0.040874426,
+    "generate": 0.062810867,
+    "context": 2.063428829,
+    "first_evaluation": 0.001433879,
+    "total": 3.07528499
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3000,
+   "us_per_step": [
+    336.3582767,
+    335.9153667,
+    336.1267727,
+    338.445714,
+    335.9172537
+   ],
+   "median_us_per_step": 336.1267727
+  },
+  {
+   "system": "nucleosome-x1",
+   "label": "5a62626",
+   "round": 2,
+   "revision": "5a626269bc9c",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 1860,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 2,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 5,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.92387744,
+    "read": 0.035647801,
+    "generate": 0.065535747,
+    "context": 2.090701947,
+    "first_evaluation": 0.001594307,
+    "total": 3.117357242
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3000,
+   "us_per_step": [
+    336.560246,
+    336.2439603,
+    336.2367363,
+    338.9361783,
+    336.3659457
+   ],
+   "median_us_per_step": 336.3659457
+  },
+  {
+   "system": "nucleosome-x1",
+   "label": "candidate",
+   "round": 2,
+   "revision": "7d5b59a2f904",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 1860,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 2,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 5,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.909441612,
+    "read": 0.035143872,
+    "generate": 0.017773428,
+    "context": 2.099642939,
+    "first_evaluation": 0.001409298,
+    "total": 3.063411149
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3000,
+   "us_per_step": [
+    336.5661407,
+    335.702117,
+    336.5669913,
+    339.3393057,
+    336.8453443
+   ],
+   "median_us_per_step": 336.5669913
+  },
+  {
+   "system": "dna47bp-x1",
+   "label": "baseline",
+   "round": 0,
+   "revision": "06f946d6c16a",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 280,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.995802465,
+    "read": 0.007777177,
+    "generate": 0.004610392,
+    "context": 1.733564267,
+    "first_evaluation": 0.253007796,
+    "total": 2.994762097
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3750,
+   "us_per_step": [
+    267.5407472,
+    267.0759816,
+    266.657624,
+    267.5906736,
+    267.7565603
+   ],
+   "median_us_per_step": 267.5407472,
+   "launches_per_step": 17.3
+  },
+  {
+   "system": "dna47bp-x1",
+   "label": "9148ea3",
+   "round": 0,
+   "revision": "9148ea3e4fa6",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 280,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.104415008,
+    "read": 0.006436388,
+    "generate": 0.003956628,
+    "context": 1.734992,
+    "first_evaluation": 0.249132246,
+    "total": 2.09893227
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3750,
+   "us_per_step": [
+    267.7887003,
+    267.6436443,
+    267.4237427,
+    268.3747531,
+    268.1495595
+   ],
+   "median_us_per_step": 267.7887003
+  },
+  {
+   "system": "dna47bp-x1",
+   "label": "0efb6ea",
+   "round": 0,
+   "revision": "0efb6eaa6072",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 280,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.104188572,
+    "read": 0.006681538,
+    "generate": 0.004414838,
+    "context": 1.725655523,
+    "first_evaluation": 0.250284952,
+    "total": 2.091225423
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3750,
+   "us_per_step": [
+    269.711008,
+    269.1503784,
+    268.8561357,
+    269.4273728,
+    269.8530936
+   ],
+   "median_us_per_step": 269.4273728
+  },
+  {
+   "system": "dna47bp-x1",
+   "label": "693a1ad",
+   "round": 0,
+   "revision": "693a1ada68ba",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 280,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.104893098,
+    "read": 0.006705494,
+    "generate": 0.004130926,
+    "context": 1.729446298,
+    "first_evaluation": 0.249522426,
+    "total": 2.094698242
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3750,
+   "us_per_step": [
+    268.9246019,
+    268.4666211,
+    268.2389669,
+    268.7311824,
+    268.9152893
+   ],
+   "median_us_per_step": 268.7311824
+  },
+  {
+   "system": "dna47bp-x1",
+   "label": "5a62626",
+   "round": 0,
+   "revision": "5a626269bc9c",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 280,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.108685244,
+    "read": 0.006756105,
+    "generate": 0.003900808,
+    "context": 1.7853004,
+    "first_evaluation": 0.254383011,
+    "total": 2.159025568
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3750,
+   "us_per_step": [
+    268.9052099,
+    268.697996,
+    268.1939229,
+    268.8168597,
+    269.5824085
+   ],
+   "median_us_per_step": 268.8168597
+  },
+  {
+   "system": "dna47bp-x1",
+   "label": "candidate",
+   "round": 0,
+   "revision": "7d5b59a2f904",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 280,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.105980912,
+    "read": 0.0059931,
+    "generate": 0.00303464,
+    "context": 1.723265391,
+    "first_evaluation": 0.250254005,
+    "total": 2.088528048
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3750,
+   "us_per_step": [
+    268.516696,
+    268.1772416,
+    267.7496893,
+    268.5216688,
+    268.8980013
+   ],
+   "median_us_per_step": 268.516696,
+   "launches_per_step": 17.3
+  },
+  {
+   "system": "dna47bp-x1",
+   "label": "candidate",
+   "round": 1,
+   "revision": "7d5b59a2f904",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 280,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.105940944,
+    "read": 0.006013409,
+    "generate": 0.003195053,
+    "context": 1.790190025,
+    "first_evaluation": 0.260619966,
+    "total": 2.165959397
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3750,
+   "us_per_step": [
+    268.7290667,
+    268.5723184,
+    268.264736,
+    268.4623341,
+    269.1505925
+   ],
+   "median_us_per_step": 268.5723184
+  },
+  {
+   "system": "dna47bp-x1",
+   "label": "5a62626",
+   "round": 1,
+   "revision": "5a626269bc9c",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 280,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.108340653,
+    "read": 0.006403317,
+    "generate": 0.003838348,
+    "context": 1.75357583,
+    "first_evaluation": 0.253652771,
+    "total": 2.125810919
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3750,
+   "us_per_step": [
+    268.3651205,
+    268.0391592,
+    267.5675405,
+    268.5040328,
+    269.0523603
+   ],
+   "median_us_per_step": 268.3651205
+  },
+  {
+   "system": "dna47bp-x1",
+   "label": "693a1ad",
+   "round": 1,
+   "revision": "693a1ada68ba",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 280,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.103834037,
+    "read": 0.006629609,
+    "generate": 0.004427471,
+    "context": 1.73853925,
+    "first_evaluation": 0.252218583,
+    "total": 2.10564895
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3750,
+   "us_per_step": [
+    269.0105149,
+    268.2499845,
+    268.4855637,
+    268.7842224,
+    269.0410936
+   ],
+   "median_us_per_step": 268.7842224
+  },
+  {
+   "system": "dna47bp-x1",
+   "label": "0efb6ea",
+   "round": 1,
+   "revision": "0efb6eaa6072",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 280,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.104543729,
+    "read": 0.006715505,
+    "generate": 0.004254084,
+    "context": 1.740708542,
+    "first_evaluation": 0.250602208,
+    "total": 2.106824068
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3750,
+   "us_per_step": [
+    269.2237461,
+    268.722836,
+    268.5215352,
+    268.9339827,
+    269.0890232
+   ],
+   "median_us_per_step": 268.9339827
+  },
+  {
+   "system": "dna47bp-x1",
+   "label": "9148ea3",
+   "round": 1,
+   "revision": "9148ea3e4fa6",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 280,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.105199678,
+    "read": 0.006521505,
+    "generate": 0.003931562,
+    "context": 1.745581661,
+    "first_evaluation": 0.248304373,
+    "total": 2.109538779
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3750,
+   "us_per_step": [
+    268.7988341,
+    268.3694307,
+    268.0818469,
+    268.6534032,
+    269.056948
+   ],
+   "median_us_per_step": 268.6534032
+  },
+  {
+   "system": "dna47bp-x1",
+   "label": "baseline",
+   "round": 1,
+   "revision": "06f946d6c16a",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 280,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 1.04458109,
+    "read": 0.007620953,
+    "generate": 0.003951396,
+    "context": 1.73426479,
+    "first_evaluation": 0.250809945,
+    "total": 3.041228174
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3750,
+   "us_per_step": [
+    268.1647219,
+    267.7496069,
+    267.6240544,
+    268.0264904,
+    268.4435091
+   ],
+   "median_us_per_step": 268.0264904
+  },
+  {
+   "system": "dna47bp-x1",
+   "label": "baseline",
+   "round": 2,
+   "revision": "06f946d6c16a",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 280,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 1.00713562,
+    "read": 0.008061523,
+    "generate": 0.004436594,
+    "context": 1.784017809,
+    "first_evaluation": 0.251670778,
+    "total": 3.055322324
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3750,
+   "us_per_step": [
+    267.0810064,
+    266.9056491,
+    266.4640995,
+    266.9601595,
+    267.4314243
+   ],
+   "median_us_per_step": 266.9601595
+  },
+  {
+   "system": "dna47bp-x1",
+   "label": "9148ea3",
+   "round": 2,
+   "revision": "9148ea3e4fa6",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 280,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.108367515,
+    "read": 0.006776065,
+    "generate": 0.003902333,
+    "context": 1.755944438,
+    "first_evaluation": 0.254164073,
+    "total": 2.129154424
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3750,
+   "us_per_step": [
+    268.8922472,
+    267.8908064,
+    267.7932219,
+    268.2606917,
+    268.7752725
+   ],
+   "median_us_per_step": 268.2606917
+  },
+  {
+   "system": "dna47bp-x1",
+   "label": "0efb6ea",
+   "round": 2,
+   "revision": "0efb6eaa6072",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 280,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.104883777,
+    "read": 0.006609336,
+    "generate": 0.004609482,
+    "context": 1.730225926,
+    "first_evaluation": 0.249387311,
+    "total": 2.095715832
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3750,
+   "us_per_step": [
+    267.5443461,
+    267.0505155,
+    267.0407587,
+    267.5896008,
+    267.9643683
+   ],
+   "median_us_per_step": 267.5443461
+  },
+  {
+   "system": "dna47bp-x1",
+   "label": "693a1ad",
+   "round": 2,
+   "revision": "693a1ada68ba",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 280,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.107482584,
+    "read": 0.006643045,
+    "generate": 0.004223146,
+    "context": 1.791855826,
+    "first_evaluation": 0.26146151,
+    "total": 2.171666111
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3750,
+   "us_per_step": [
+    268.4270368,
+    268.041476,
+    268.2053416,
+    268.449124,
+    269.1506909
+   ],
+   "median_us_per_step": 268.4270368
+  },
+  {
+   "system": "dna47bp-x1",
+   "label": "5a62626",
+   "round": 2,
+   "revision": "5a626269bc9c",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 280,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.106243327,
+    "read": 0.005978624,
+    "generate": 0.003873903,
+    "context": 1.744174178,
+    "first_evaluation": 0.259807678,
+    "total": 2.12007771
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3750,
+   "us_per_step": [
+    268.2537147,
+    268.0502589,
+    267.6861459,
+    268.5665987,
+    268.9085251
+   ],
+   "median_us_per_step": 268.2537147
+  },
+  {
+   "system": "dna47bp-x1",
+   "label": "candidate",
+   "round": 2,
+   "revision": "7d5b59a2f904",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 280,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.104636053,
+    "read": 0.005986001,
+    "generate": 0.00307411,
+    "context": 1.727625816,
+    "first_evaluation": 0.247718842,
+    "total": 2.089040822
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 3750,
+   "us_per_step": [
+    268.3509448,
+    267.8922949,
+    267.4995915,
+    268.2958621,
+    268.6326701
+   ],
+   "median_us_per_step": 268.2958621
+  },
+  {
+   "system": "sh3",
+   "label": "baseline",
+   "round": 0,
+   "revision": "06f946d6c16a",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 56,
+   "forces": {
+    "CustomBondForce": 2,
+    "CustomCompoundBondForce": 20,
+    "CustomNonbondedForce": 1,
+    "CustomTorsionForce": 24,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.298554198,
+    "read": 0.001400818,
+    "generate": 0.015436912,
+    "context": 1.970107246,
+    "first_evaluation": 0.253671385,
+    "total": 2.539170559
+   },
+   "minimized": true,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 17250,
+   "us_per_step": [
+    55.61038012,
+    55.6566633,
+    55.58193171,
+    55.56366209,
+    55.69959588
+   ],
+   "median_us_per_step": 55.61038012,
+   "launches_per_step": 6.2
+  },
+  {
+   "system": "sh3",
+   "label": "9148ea3",
+   "round": 0,
+   "revision": "9148ea3e4fa6",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 56,
+   "forces": {
+    "CustomBondForce": 2,
+    "CustomCompoundBondForce": 20,
+    "CustomNonbondedForce": 1,
+    "CustomTorsionForce": 24,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.031321509,
+    "read": 0.000887773,
+    "generate": 0.015537081,
+    "context": 1.998677138,
+    "first_evaluation": 0.254094715,
+    "total": 2.300518216
+   },
+   "minimized": true,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 17500,
+   "us_per_step": [
+    55.37316903,
+    55.40857451,
+    55.25158709,
+    55.35521754,
+    55.41076229
+   ],
+   "median_us_per_step": 55.37316903
+  },
+  {
+   "system": "sh3",
+   "label": "0efb6ea",
+   "round": 0,
+   "revision": "0efb6eaa6072",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 56,
+   "forces": {
+    "CustomBondForce": 2,
+    "CustomCompoundBondForce": 20,
+    "CustomNonbondedForce": 1,
+    "CustomTorsionForce": 2,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.030840022,
+    "read": 0.000807454,
+    "generate": 0.013812665,
+    "context": 1.379503933,
+    "first_evaluation": 0.261378186,
+    "total": 1.68634226
+   },
+   "minimized": true,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 22500,
+   "us_per_step": [
+    46.09251738,
+    46.10595738,
+    45.8548024,
+    45.17425747,
+    45.61303729
+   ],
+   "median_us_per_step": 45.8548024
+  },
+  {
+   "system": "sh3",
+   "label": "693a1ad",
+   "round": 0,
+   "revision": "693a1ada68ba",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 56,
+   "forces": {
+    "CustomBondForce": 2,
+    "CustomCompoundBondForce": 1,
+    "CustomNonbondedForce": 1,
+    "CustomTorsionForce": 2,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.030581926,
+    "read": 0.000770734,
+    "generate": 0.013667685,
+    "context": 0.984159699,
+    "first_evaluation": 0.2617533,
+    "total": 1.290933344
+   },
+   "minimized": true,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 21750,
+   "us_per_step": [
+    43.84288216,
+    43.19683398,
+    43.92753802,
+    43.52192478,
+    43.09528694
+   ],
+   "median_us_per_step": 43.52192478
+  },
+  {
+   "system": "sh3",
+   "label": "5a62626",
+   "round": 0,
+   "revision": "5a626269bc9c",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 56,
+   "forces": {
+    "CustomBondForce": 2,
+    "CustomCompoundBondForce": 1,
+    "CustomNonbondedForce": 1,
+    "CustomTorsionForce": 2,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.030630837,
+    "read": 0.000751244,
+    "generate": 0.013868417,
+    "context": 0.980798253,
+    "first_evaluation": 0.255840032,
+    "total": 1.281888783
+   },
+   "minimized": true,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 21500,
+   "us_per_step": [
+    43.59635553,
+    43.6870113,
+    43.81047284,
+    43.87438112,
+    44.0405713
+   ],
+   "median_us_per_step": 43.81047284
+  },
+  {
+   "system": "sh3",
+   "label": "candidate",
+   "round": 0,
+   "revision": "7d5b59a2f904",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 56,
+   "forces": {
+    "CustomBondForce": 2,
+    "CustomCompoundBondForce": 1,
+    "CustomNonbondedForce": 1,
+    "CustomTorsionForce": 2,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.031078157,
+    "read": 0.000804633,
+    "generate": 0.013606474,
+    "context": 0.98162913,
+    "first_evaluation": 0.254826927,
+    "total": 1.281945321
+   },
+   "minimized": true,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 24000,
+   "us_per_step": [
+    43.19391162,
+    43.51279754,
+    43.6816045,
+    43.01414204,
+    43.30325475
+   ],
+   "median_us_per_step": 43.30325475,
+   "launches_per_step": 6.2
+  },
+  {
+   "system": "sh3",
+   "label": "candidate",
+   "round": 1,
+   "revision": "7d5b59a2f904",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 56,
+   "forces": {
+    "CustomBondForce": 2,
+    "CustomCompoundBondForce": 1,
+    "CustomNonbondedForce": 1,
+    "CustomTorsionForce": 2,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.031314278,
+    "read": 0.000702237,
+    "generate": 0.01367985,
+    "context": 1.007778285,
+    "first_evaluation": 0.253016109,
+    "total": 1.306490759
+   },
+   "minimized": true,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 22500,
+   "us_per_step": [
+    43.53894107,
+    43.18372791,
+    42.85764547,
+    43.00631204,
+    42.65526991
+   ],
+   "median_us_per_step": 43.00631204
+  },
+  {
+   "system": "sh3",
+   "label": "5a62626",
+   "round": 1,
+   "revision": "5a626269bc9c",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 56,
+   "forces": {
+    "CustomBondForce": 2,
+    "CustomCompoundBondForce": 1,
+    "CustomNonbondedForce": 1,
+    "CustomTorsionForce": 2,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.031032548,
+    "read": 0.000700189,
+    "generate": 0.01373409,
+    "context": 1.003437274,
+    "first_evaluation": 0.263134486,
+    "total": 1.312038587
+   },
+   "minimized": true,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 21750,
+   "us_per_step": [
+    43.18107752,
+    43.53186317,
+    42.95126451,
+    42.88312391,
+    43.08108566
+   ],
+   "median_us_per_step": 43.08108566
+  },
+  {
+   "system": "sh3",
+   "label": "693a1ad",
+   "round": 1,
+   "revision": "693a1ada68ba",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 56,
+   "forces": {
+    "CustomBondForce": 2,
+    "CustomCompoundBondForce": 1,
+    "CustomNonbondedForce": 1,
+    "CustomTorsionForce": 2,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.030760187,
+    "read": 0.000690449,
+    "generate": 0.013586469,
+    "context": 0.978134279,
+    "first_evaluation": 0.25526948,
+    "total": 1.278440864
+   },
+   "minimized": true,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 22000,
+   "us_per_step": [
+    42.79025445,
+    42.73890323,
+    43.23874395,
+    43.41692109,
+    43.91473014
+   ],
+   "median_us_per_step": 43.23874395
+  },
+  {
+   "system": "sh3",
+   "label": "0efb6ea",
+   "round": 1,
+   "revision": "0efb6eaa6072",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 56,
+   "forces": {
+    "CustomBondForce": 2,
+    "CustomCompoundBondForce": 20,
+    "CustomNonbondedForce": 1,
+    "CustomTorsionForce": 2,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.031638142,
+    "read": 0.000784759,
+    "generate": 0.014122333,
+    "context": 1.341219101,
+    "first_evaluation": 0.251146257,
+    "total": 1.638910592
+   },
+   "minimized": true,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 23250,
+   "us_per_step": [
+    45.52754447,
+    45.31968834,
+    46.39859996,
+    45.94477497,
+    44.10360899
+   ],
+   "median_us_per_step": 45.52754447
+  },
+  {
+   "system": "sh3",
+   "label": "9148ea3",
+   "round": 1,
+   "revision": "9148ea3e4fa6",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 56,
+   "forces": {
+    "CustomBondForce": 2,
+    "CustomCompoundBondForce": 20,
+    "CustomNonbondedForce": 1,
+    "CustomTorsionForce": 24,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.030648969,
+    "read": 0.000920196,
+    "generate": 0.015361797,
+    "context": 1.935246375,
+    "first_evaluation": 0.251005087,
+    "total": 2.233182424
+   },
+   "minimized": true,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 17500,
+   "us_per_step": [
+    55.44954126,
+    55.28304754,
+    55.28487474,
+    55.19402131,
+    55.16263177
+   ],
+   "median_us_per_step": 55.28304754
+  },
+  {
+   "system": "sh3",
+   "label": "baseline",
+   "round": 1,
+   "revision": "06f946d6c16a",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 56,
+   "forces": {
+    "CustomBondForce": 2,
+    "CustomCompoundBondForce": 20,
+    "CustomNonbondedForce": 1,
+    "CustomTorsionForce": 24,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.309731803,
+    "read": 0.001872998,
+    "generate": 0.015555149,
+    "context": 1.917622451,
+    "first_evaluation": 0.247537567,
+    "total": 2.492319968
+   },
+   "minimized": true,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 17750,
+   "us_per_step": [
+    55.13575318,
+    55.17753296,
+    55.0932378,
+    55.10376535,
+    55.20610034
+   ],
+   "median_us_per_step": 55.13575318
+  },
+  {
+   "system": "sh3",
+   "label": "baseline",
+   "round": 2,
+   "revision": "06f946d6c16a",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 56,
+   "forces": {
+    "CustomBondForce": 2,
+    "CustomCompoundBondForce": 20,
+    "CustomNonbondedForce": 1,
+    "CustomTorsionForce": 24,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.294655497,
+    "read": 0.001427068,
+    "generate": 0.015334594,
+    "context": 1.921856758,
+    "first_evaluation": 0.256633101,
+    "total": 2.489907018
+   },
+   "minimized": true,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 17500,
+   "us_per_step": [
+    55.311,
+    55.3335116,
+    55.25403417,
+    55.22177303,
+    55.25196269
+   ],
+   "median_us_per_step": 55.25403417
+  },
+  {
+   "system": "sh3",
+   "label": "9148ea3",
+   "round": 2,
+   "revision": "9148ea3e4fa6",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 56,
+   "forces": {
+    "CustomBondForce": 2,
+    "CustomCompoundBondForce": 20,
+    "CustomNonbondedForce": 1,
+    "CustomTorsionForce": 24,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.03083885,
+    "read": 0.001070022,
+    "generate": 0.015092777,
+    "context": 1.917344222,
+    "first_evaluation": 0.242378861,
+    "total": 2.206724732
+   },
+   "minimized": true,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 17500,
+   "us_per_step": [
+    55.20576526,
+    55.18212891,
+    55.15047594,
+    55.32515566,
+    55.16281417
+   ],
+   "median_us_per_step": 55.18212891
+  },
+  {
+   "system": "sh3",
+   "label": "0efb6ea",
+   "round": 2,
+   "revision": "0efb6eaa6072",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 56,
+   "forces": {
+    "CustomBondForce": 2,
+    "CustomCompoundBondForce": 20,
+    "CustomNonbondedForce": 1,
+    "CustomTorsionForce": 2,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.030005606,
+    "read": 0.00085948,
+    "generate": 0.014195177,
+    "context": 1.342769392,
+    "first_evaluation": 0.246983728,
+    "total": 1.634813383
+   },
+   "minimized": true,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 22000,
+   "us_per_step": [
+    44.83928282,
+    45.72949405,
+    44.20442791,
+    44.10858423,
+    44.69798559
+   ],
+   "median_us_per_step": 44.69798559
+  },
+  {
+   "system": "sh3",
+   "label": "693a1ad",
+   "round": 2,
+   "revision": "693a1ada68ba",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 56,
+   "forces": {
+    "CustomBondForce": 2,
+    "CustomCompoundBondForce": 1,
+    "CustomNonbondedForce": 1,
+    "CustomTorsionForce": 2,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.031148534,
+    "read": 0.000735686,
+    "generate": 0.013555463,
+    "context": 0.989897082,
+    "first_evaluation": 0.258506842,
+    "total": 1.293843607
+   },
+   "minimized": true,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 21750,
+   "us_per_step": [
+    43.70473039,
+    44.07209324,
+    42.95568156,
+    44.10848074,
+    43.50430055
+   ],
+   "median_us_per_step": 43.70473039
+  },
+  {
+   "system": "sh3",
+   "label": "5a62626",
+   "round": 2,
+   "revision": "5a626269bc9c",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 56,
+   "forces": {
+    "CustomBondForce": 2,
+    "CustomCompoundBondForce": 1,
+    "CustomNonbondedForce": 1,
+    "CustomTorsionForce": 2,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.030720402,
+    "read": 0.000709206,
+    "generate": 0.013825035,
+    "context": 0.989457608,
+    "first_evaluation": 0.254445878,
+    "total": 1.289158129
+   },
+   "minimized": true,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 23500,
+   "us_per_step": [
+    43.94531349,
+    43.89960749,
+    43.42464885,
+    44.08604068,
+    42.73716485
+   ],
+   "median_us_per_step": 43.89960749
+  },
+  {
+   "system": "sh3",
+   "label": "candidate",
+   "round": 2,
+   "revision": "7d5b59a2f904",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 56,
+   "forces": {
+    "CustomBondForce": 2,
+    "CustomCompoundBondForce": 1,
+    "CustomNonbondedForce": 1,
+    "CustomTorsionForce": 2,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.031064925,
+    "read": 0.000819886,
+    "generate": 0.014017975,
+    "context": 0.983789827,
+    "first_evaluation": 0.265196324,
+    "total": 1.294888937
+   },
+   "minimized": true,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 21500,
+   "us_per_step": [
+    44.59407023,
+    43.31846856,
+    43.44610181,
+    44.09573665,
+    43.63123893
+   ],
+   "median_us_per_step": 43.63123893
+  },
+  {
+   "system": "popc-128",
+   "label": "baseline",
+   "round": 0,
+   "revision": "06f946d6c16a",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 640,
+   "forces": {
+    "CustomNonbondedForce": 2,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1,
+    "MonteCarloAnisotropicBarostat": 1
+   },
+   "startup_sec": {
+    "parse": 0.948849155,
+    "read": 0.002367437,
+    "generate": 0.00190451,
+    "context": 1.06582934,
+    "first_evaluation": 0.281244331,
+    "total": 2.300194773
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 12500,
+   "us_per_step": [
+    84.57295296,
+    86.00062464,
+    86.4617576,
+    84.98984672,
+    84.33462288
+   ],
+   "median_us_per_step": 84.98984672,
+   "launches_per_step": 9.9
+  },
+  {
+   "system": "popc-128",
+   "label": "9148ea3",
+   "round": 0,
+   "revision": "9148ea3e4fa6",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 640,
+   "forces": {
+    "CustomNonbondedForce": 2,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1,
+    "MonteCarloAnisotropicBarostat": 1
+   },
+   "startup_sec": {
+    "parse": 0.096391837,
+    "read": 0.001640577,
+    "generate": 0.001784101,
+    "context": 1.067210606,
+    "first_evaluation": 0.271851825,
+    "total": 1.438878946
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 12000,
+   "us_per_step": [
+    86.34334967,
+    84.48821308,
+    85.04014742,
+    87.72695825,
+    86.30133783
+   ],
+   "median_us_per_step": 86.30133783
+  },
+  {
+   "system": "popc-128",
+   "label": "0efb6ea",
+   "round": 0,
+   "revision": "0efb6eaa6072",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 640,
+   "forces": {
+    "CustomNonbondedForce": 2,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1,
+    "MonteCarloAnisotropicBarostat": 1
+   },
+   "startup_sec": {
+    "parse": 0.095248696,
+    "read": 0.001715921,
+    "generate": 0.002061785,
+    "context": 1.030717091,
+    "first_evaluation": 0.271872263,
+    "total": 1.401615756
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 12000,
+   "us_per_step": [
+    85.91920725,
+    87.66566958,
+    85.69817842,
+    85.03823417,
+    86.4176565
+   ],
+   "median_us_per_step": 85.91920725
+  },
+  {
+   "system": "popc-128",
+   "label": "693a1ad",
+   "round": 0,
+   "revision": "693a1ada68ba",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 640,
+   "forces": {
+    "CustomNonbondedForce": 2,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1,
+    "MonteCarloAnisotropicBarostat": 1
+   },
+   "startup_sec": {
+    "parse": 0.097459972,
+    "read": 0.001580132,
+    "generate": 0.001943594,
+    "context": 1.043460404,
+    "first_evaluation": 0.276680743,
+    "total": 1.421124845
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 11750,
+   "us_per_step": [
+    83.68435404,
+    86.81702077,
+    88.16207038,
+    88.50888911,
+    86.12337455
+   ],
+   "median_us_per_step": 86.81702077
+  },
+  {
+   "system": "popc-128",
+   "label": "5a62626",
+   "round": 0,
+   "revision": "5a626269bc9c",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 640,
+   "forces": {
+    "CustomNonbondedForce": 2,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1,
+    "MonteCarloAnisotropicBarostat": 1
+   },
+   "startup_sec": {
+    "parse": 0.095770071,
+    "read": 0.001593133,
+    "generate": 0.002022653,
+    "context": 1.053884227,
+    "first_evaluation": 0.269582725,
+    "total": 1.422852809
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 11750,
+   "us_per_step": [
+    88.84677089,
+    85.32946545,
+    85.87310766,
+    84.82607523,
+    85.91794528
+   ],
+   "median_us_per_step": 85.87310766
+  },
+  {
+   "system": "popc-128",
+   "label": "candidate",
+   "round": 0,
+   "revision": "7d5b59a2f904",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 640,
+   "forces": {
+    "CustomNonbondedForce": 2,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1,
+    "MonteCarloAnisotropicBarostat": 1
+   },
+   "startup_sec": {
+    "parse": 0.094972715,
+    "read": 0.001578085,
+    "generate": 0.001938671,
+    "context": 1.040317305,
+    "first_evaluation": 0.273686602,
+    "total": 1.412493378
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 11250,
+   "us_per_step": [
+    86.84447307,
+    86.06310844,
+    86.72001707,
+    85.73827564,
+    86.14391316
+   ],
+   "median_us_per_step": 86.14391316,
+   "launches_per_step": 9.9
+  },
+  {
+   "system": "popc-128",
+   "label": "candidate",
+   "round": 1,
+   "revision": "7d5b59a2f904",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 640,
+   "forces": {
+    "CustomNonbondedForce": 2,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1,
+    "MonteCarloAnisotropicBarostat": 1
+   },
+   "startup_sec": {
+    "parse": 0.095760271,
+    "read": 0.0016492,
+    "generate": 0.001910368,
+    "context": 1.04398174,
+    "first_evaluation": 0.269759162,
+    "total": 1.413060741
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 12250,
+   "us_per_step": [
+    85.67608539,
+    84.25913576,
+    86.69832261,
+    85.69692898,
+    85.48531494
+   ],
+   "median_us_per_step": 85.67608539
+  },
+  {
+   "system": "popc-128",
+   "label": "5a62626",
+   "round": 1,
+   "revision": "5a626269bc9c",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 640,
+   "forces": {
+    "CustomNonbondedForce": 2,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1,
+    "MonteCarloAnisotropicBarostat": 1
+   },
+   "startup_sec": {
+    "parse": 0.096848209,
+    "read": 0.001686021,
+    "generate": 0.002018328,
+    "context": 1.071773007,
+    "first_evaluation": 0.281803304,
+    "total": 1.454128869
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 12250,
+   "us_per_step": [
+    86.12486849,
+    87.24239265,
+    85.84428008,
+    85.88767314,
+    86.99448229
+   ],
+   "median_us_per_step": 86.12486849
+  },
+  {
+   "system": "popc-128",
+   "label": "693a1ad",
+   "round": 1,
+   "revision": "693a1ada68ba",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 640,
+   "forces": {
+    "CustomNonbondedForce": 2,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1,
+    "MonteCarloAnisotropicBarostat": 1
+   },
+   "startup_sec": {
+    "parse": 0.095287208,
+    "read": 0.00165602,
+    "generate": 0.001941194,
+    "context": 1.048111113,
+    "first_evaluation": 0.27331859,
+    "total": 1.420314125
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 11750,
+   "us_per_step": [
+    87.59939294,
+    86.75700102,
+    85.06090213,
+    87.08436953,
+    86.1554543
+   ],
+   "median_us_per_step": 86.75700102
+  },
+  {
+   "system": "popc-128",
+   "label": "0efb6ea",
+   "round": 1,
+   "revision": "0efb6eaa6072",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 640,
+   "forces": {
+    "CustomNonbondedForce": 2,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1,
+    "MonteCarloAnisotropicBarostat": 1
+   },
+   "startup_sec": {
+    "parse": 0.095360083,
+    "read": 0.00159185,
+    "generate": 0.002093457,
+    "context": 1.051156762,
+    "first_evaluation": 0.273101259,
+    "total": 1.423303411
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 10750,
+   "us_per_step": [
+    85.166656,
+    86.93132316,
+    85.57421265,
+    85.26519963,
+    86.41197591
+   ],
+   "median_us_per_step": 85.57421265
+  },
+  {
+   "system": "popc-128",
+   "label": "9148ea3",
+   "round": 1,
+   "revision": "9148ea3e4fa6",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 640,
+   "forces": {
+    "CustomNonbondedForce": 2,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1,
+    "MonteCarloAnisotropicBarostat": 1
+   },
+   "startup_sec": {
+    "parse": 0.096095933,
+    "read": 0.00159657,
+    "generate": 0.001876888,
+    "context": 1.045361636,
+    "first_evaluation": 0.273543064,
+    "total": 1.418474091
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 12500,
+   "us_per_step": [
+    86.09316768,
+    85.81671256,
+    85.5413152,
+    86.69664088,
+    85.88745736
+   ],
+   "median_us_per_step": 85.88745736
+  },
+  {
+   "system": "popc-128",
+   "label": "baseline",
+   "round": 1,
+   "revision": "06f946d6c16a",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 640,
+   "forces": {
+    "CustomNonbondedForce": 2,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1,
+    "MonteCarloAnisotropicBarostat": 1
+   },
+   "startup_sec": {
+    "parse": 0.910328653,
+    "read": 0.002242606,
+    "generate": 0.001948132,
+    "context": 1.058018874,
+    "first_evaluation": 0.287081481,
+    "total": 2.259619746
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 12000,
+   "us_per_step": [
+    87.01119358,
+    85.50118358,
+    85.9144055,
+    87.83723075,
+    86.438666
+   ],
+   "median_us_per_step": 86.438666
+  },
+  {
+   "system": "popc-128",
+   "label": "baseline",
+   "round": 2,
+   "revision": "06f946d6c16a",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 640,
+   "forces": {
+    "CustomNonbondedForce": 2,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1,
+    "MonteCarloAnisotropicBarostat": 1
+   },
+   "startup_sec": {
+    "parse": 0.910083015,
+    "read": 0.002358131,
+    "generate": 0.002051622,
+    "context": 1.037641532,
+    "first_evaluation": 0.269968703,
+    "total": 2.222103003
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 12250,
+   "us_per_step": [
+    88.21568686,
+    86.35476922,
+    86.75042424,
+    86.57244743,
+    85.06767502
+   ],
+   "median_us_per_step": 86.57244743
+  },
+  {
+   "system": "popc-128",
+   "label": "9148ea3",
+   "round": 2,
+   "revision": "9148ea3e4fa6",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 640,
+   "forces": {
+    "CustomNonbondedForce": 2,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1,
+    "MonteCarloAnisotropicBarostat": 1
+   },
+   "startup_sec": {
+    "parse": 0.096434597,
+    "read": 0.00164698,
+    "generate": 0.001868213,
+    "context": 1.039697604,
+    "first_evaluation": 0.273883024,
+    "total": 1.413530418
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 11250,
+   "us_per_step": [
+    86.67137031,
+    86.1884984,
+    86.88083253,
+    84.01242427,
+    86.40342036
+   ],
+   "median_us_per_step": 86.40342036
+  },
+  {
+   "system": "popc-128",
+   "label": "0efb6ea",
+   "round": 2,
+   "revision": "0efb6eaa6072",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 640,
+   "forces": {
+    "CustomNonbondedForce": 2,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1,
+    "MonteCarloAnisotropicBarostat": 1
+   },
+   "startup_sec": {
+    "parse": 0.096295571,
+    "read": 0.001607876,
+    "generate": 0.001983808,
+    "context": 1.068923443,
+    "first_evaluation": 0.282615253,
+    "total": 1.451425951
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 11750,
+   "us_per_step": [
+    85.69643047,
+    85.72116706,
+    85.99627123,
+    84.81864374,
+    85.11161889
+   ],
+   "median_us_per_step": 85.69643047
+  },
+  {
+   "system": "popc-128",
+   "label": "693a1ad",
+   "round": 2,
+   "revision": "693a1ada68ba",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 640,
+   "forces": {
+    "CustomNonbondedForce": 2,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1,
+    "MonteCarloAnisotropicBarostat": 1
+   },
+   "startup_sec": {
+    "parse": 0.096339488,
+    "read": 0.001703239,
+    "generate": 0.001890238,
+    "context": 1.051166658,
+    "first_evaluation": 0.282235759,
+    "total": 1.433335382
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 12750,
+   "us_per_step": [
+    87.22441522,
+    86.74119663,
+    88.13535686,
+    87.27484525,
+    86.22379867
+   ],
+   "median_us_per_step": 87.22441522
+  },
+  {
+   "system": "popc-128",
+   "label": "5a62626",
+   "round": 2,
+   "revision": "5a626269bc9c",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 640,
+   "forces": {
+    "CustomNonbondedForce": 2,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1,
+    "MonteCarloAnisotropicBarostat": 1
+   },
+   "startup_sec": {
+    "parse": 0.096371748,
+    "read": 0.001637069,
+    "generate": 0.001863578,
+    "context": 1.04271487,
+    "first_evaluation": 0.272262081,
+    "total": 1.414849346
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 11500,
+   "us_per_step": [
+    87.28033,
+    84.45204896,
+    85.65763322,
+    85.67062791,
+    87.19085574
+   ],
+   "median_us_per_step": 85.67062791
+  },
+  {
+   "system": "popc-128",
+   "label": "candidate",
+   "round": 2,
+   "revision": "7d5b59a2f904",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 640,
+   "forces": {
+    "CustomNonbondedForce": 2,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1,
+    "MonteCarloAnisotropicBarostat": 1
+   },
+   "startup_sec": {
+    "parse": 0.09660697,
+    "read": 0.001816158,
+    "generate": 0.001877638,
+    "context": 1.045829988,
+    "first_evaluation": 0.268974217,
+    "total": 1.415104971
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 11750,
+   "us_per_step": [
+    86.00229523,
+    86.01236749,
+    85.14842877,
+    87.10846809,
+    85.63884953
+   ],
+   "median_us_per_step": 86.00229523
+  },
+  {
+   "system": "nucleosome-x4",
+   "label": "baseline",
+   "round": 0,
+   "revision": "06f946d6c16a",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 7440,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 21,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 27,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 34.00090376,
+    "read": 0.301385604,
+    "generate": 3.093957498,
+    "context": 3.392408408,
+    "first_evaluation": 0.001649793,
+    "total": 40.79030506
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2500,
+   "us_per_step": [
+    425.0279224,
+    425.8249064,
+    426.5545292,
+    425.4597196,
+    425.0812016
+   ],
+   "median_us_per_step": 425.4597196,
+   "launches_per_step": 20.3
+  },
+  {
+   "system": "nucleosome-x4",
+   "label": "9148ea3",
+   "round": 0,
+   "revision": "9148ea3e4fa6",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 7440,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 21,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 27,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 3.752830135,
+    "read": 0.248724764,
+    "generate": 2.895946889,
+    "context": 3.484516561,
+    "first_evaluation": 0.001649322,
+    "total": 10.38366767
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2500,
+   "us_per_step": [
+    423.4950176,
+    424.2561376,
+    424.7279164,
+    423.8432344,
+    423.0715008
+   ],
+   "median_us_per_step": 423.8432344
+  },
+  {
+   "system": "nucleosome-x4",
+   "label": "0efb6ea",
+   "round": 0,
+   "revision": "0efb6eaa6072",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 7440,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 21,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 5,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 3.711945578,
+    "read": 0.239944049,
+    "generate": 3.036872915,
+    "context": 2.745785384,
+    "first_evaluation": 0.001688987,
+    "total": 9.736236913
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2500,
+   "us_per_step": [
+    400.705376,
+    401.4000024,
+    402.577584,
+    401.1048752,
+    400.618432
+   ],
+   "median_us_per_step": 401.1048752
+  },
+  {
+   "system": "nucleosome-x4",
+   "label": "693a1ad",
+   "round": 0,
+   "revision": "693a1ada68ba",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 7440,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 2,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 5,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 3.692548358,
+    "read": 0.237621851,
+    "generate": 2.849933399,
+    "context": 2.315488578,
+    "first_evaluation": 0.001701032,
+    "total": 9.097293218
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2750,
+   "us_per_step": [
+    382.0043211,
+    382.5573964,
+    383.5212662,
+    381.6907098,
+    381.6844287
+   ],
+   "median_us_per_step": 382.0043211
+  },
+  {
+   "system": "nucleosome-x4",
+   "label": "5a62626",
+   "round": 0,
+   "revision": "5a626269bc9c",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 7440,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 2,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 5,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 3.670950867,
+    "read": 0.151971037,
+    "generate": 2.894907769,
+    "context": 2.218384201,
+    "first_evaluation": 0.001868417,
+    "total": 8.938082291
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2750,
+   "us_per_step": [
+    382.4034131,
+    383.0330444,
+    383.5473658,
+    381.594232,
+    382.0458022
+   ],
+   "median_us_per_step": 382.4034131
+  },
+  {
+   "system": "nucleosome-x4",
+   "label": "candidate",
+   "round": 0,
+   "revision": "7d5b59a2f904",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 7440,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 2,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 5,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 3.743523814,
+    "read": 0.14813292,
+    "generate": 0.033051642,
+    "context": 2.241730753,
+    "first_evaluation": 0.001767623,
+    "total": 6.168206752
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2750,
+   "us_per_step": [
+    383.2470782,
+    383.22638,
+    384.1232804,
+    382.4471211,
+    382.3242116
+   ],
+   "median_us_per_step": 383.22638,
+   "launches_per_step": 20.3
+  },
+  {
+   "system": "nucleosome-x4",
+   "label": "candidate",
+   "round": 1,
+   "revision": "7d5b59a2f904",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 7440,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 2,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 5,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 3.751735879,
+    "read": 0.150413596,
+    "generate": 0.032690303,
+    "context": 2.221218104,
+    "first_evaluation": 0.001528963,
+    "total": 6.157586845
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2750,
+   "us_per_step": [
+    383.4663902,
+    383.6071498,
+    384.3712491,
+    382.8839091,
+    383.0172458
+   ],
+   "median_us_per_step": 383.4663902
+  },
+  {
+   "system": "nucleosome-x4",
+   "label": "5a62626",
+   "round": 1,
+   "revision": "5a626269bc9c",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 7440,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 2,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 5,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 3.675910278,
+    "read": 0.153134761,
+    "generate": 2.892542222,
+    "context": 2.234104056,
+    "first_evaluation": 0.001570209,
+    "total": 8.957261526
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2750,
+   "us_per_step": [
+    383.2228105,
+    383.6248571,
+    384.1959025,
+    383.4478,
+    383.4865931
+   ],
+   "median_us_per_step": 383.4865931
+  },
+  {
+   "system": "nucleosome-x4",
+   "label": "693a1ad",
+   "round": 1,
+   "revision": "693a1ada68ba",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 7440,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 2,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 5,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 3.715093038,
+    "read": 0.259118793,
+    "generate": 2.789604368,
+    "context": 2.389788823,
+    "first_evaluation": 0.001619677,
+    "total": 9.155224699
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2750,
+   "us_per_step": [
+    382.4461953,
+    382.5928833,
+    383.1630884,
+    381.6497527,
+    382.3223262
+   ],
+   "median_us_per_step": 382.4461953
+  },
+  {
+   "system": "nucleosome-x4",
+   "label": "0efb6ea",
+   "round": 1,
+   "revision": "0efb6eaa6072",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 7440,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 21,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 5,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 3.68352568,
+    "read": 0.243862857,
+    "generate": 3.166758936,
+    "context": 2.764164656,
+    "first_evaluation": 0.001572229,
+    "total": 9.859884358
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2500,
+   "us_per_step": [
+    399.994154,
+    400.5764608,
+    402.224586,
+    401.816566,
+    400.895358
+   ],
+   "median_us_per_step": 400.895358
+  },
+  {
+   "system": "nucleosome-x4",
+   "label": "9148ea3",
+   "round": 1,
+   "revision": "9148ea3e4fa6",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 7440,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 21,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 27,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 3.798077812,
+    "read": 0.248420976,
+    "generate": 2.881554628,
+    "context": 3.4827417,
+    "first_evaluation": 0.001671373,
+    "total": 10.41246649
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2500,
+   "us_per_step": [
+    424.972144,
+    425.6768116,
+    426.3968324,
+    425.3989404,
+    425.277186
+   ],
+   "median_us_per_step": 425.3989404
+  },
+  {
+   "system": "nucleosome-x4",
+   "label": "baseline",
+   "round": 1,
+   "revision": "06f946d6c16a",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 7440,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 21,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 27,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 34.36716754,
+    "read": 0.314127126,
+    "generate": 3.074025726,
+    "context": 3.454336648,
+    "first_evaluation": 0.001646607,
+    "total": 41.21130365
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2500,
+   "us_per_step": [
+    424.6311932,
+    425.3898648,
+    426.4602116,
+    424.9780156,
+    424.6074696
+   ],
+   "median_us_per_step": 424.9780156
+  },
+  {
+   "system": "dna47bp-x8",
+   "label": "baseline",
+   "round": 0,
+   "revision": "06f946d6c16a",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 2240,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 7.849213826,
+    "read": 0.097635689,
+    "generate": 0.729977261,
+    "context": 1.769982466,
+    "first_evaluation": 0.253954104,
+    "total": 10.70076335
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2500,
+   "us_per_step": [
+    400.0914104,
+    401.0471728,
+    400.6801796,
+    401.2553508,
+    401.2868272
+   ],
+   "median_us_per_step": 401.0471728,
+   "launches_per_step": 24.3
+  },
+  {
+   "system": "dna47bp-x8",
+   "label": "9148ea3",
+   "round": 0,
+   "revision": "9148ea3e4fa6",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 2240,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.827693169,
+    "read": 0.081708029,
+    "generate": 0.727112865,
+    "context": 1.764845797,
+    "first_evaluation": 0.26279106,
+    "total": 3.66415092
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2500,
+   "us_per_step": [
+    399.9084784,
+    398.0713024,
+    400.7051924,
+    400.7250756,
+    401.6724088
+   ],
+   "median_us_per_step": 400.7051924
+  },
+  {
+   "system": "dna47bp-x8",
+   "label": "0efb6ea",
+   "round": 0,
+   "revision": "0efb6eaa6072",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 2240,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.827854253,
+    "read": 0.081642321,
+    "generate": 0.705229521,
+    "context": 1.744792649,
+    "first_evaluation": 0.253973981,
+    "total": 3.613492725
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2500,
+   "us_per_step": [
+    398.5512624,
+    398.757712,
+    399.8754544,
+    401.5458384,
+    399.8593032
+   ],
+   "median_us_per_step": 399.8593032
+  },
+  {
+   "system": "dna47bp-x8",
+   "label": "693a1ad",
+   "round": 0,
+   "revision": "693a1ada68ba",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 2240,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.825879926,
+    "read": 0.081708207,
+    "generate": 0.709385943,
+    "context": 1.778850324,
+    "first_evaluation": 0.255008727,
+    "total": 3.650833127
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2500,
+   "us_per_step": [
+    400.652212,
+    400.8707408,
+    399.2626,
+    397.5005328,
+    401.4680492
+   ],
+   "median_us_per_step": 400.652212
+  },
+  {
+   "system": "dna47bp-x8",
+   "label": "5a62626",
+   "round": 0,
+   "revision": "5a626269bc9c",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 2240,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.834599262,
+    "read": 0.048265602,
+    "generate": 0.730107415,
+    "context": 1.743019519,
+    "first_evaluation": 0.248554516,
+    "total": 3.604546314
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2750,
+   "us_per_step": [
+    398.8005716,
+    396.3506851,
+    398.8249727,
+    396.8211138,
+    399.8137964
+   ],
+   "median_us_per_step": 398.8005716
+  },
+  {
+   "system": "dna47bp-x8",
+   "label": "candidate",
+   "round": 0,
+   "revision": "7d5b59a2f904",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 2240,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.835733946,
+    "read": 0.047772027,
+    "generate": 0.010274815,
+    "context": 1.733183084,
+    "first_evaluation": 0.254838814,
+    "total": 2.881802686
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2750,
+   "us_per_step": [
+    400.1697684,
+    398.782216,
+    400.3340196,
+    399.1730873,
+    399.8636644
+   ],
+   "median_us_per_step": 399.8636644,
+   "launches_per_step": 24.3
+  },
+  {
+   "system": "dna47bp-x8",
+   "label": "candidate",
+   "round": 1,
+   "revision": "7d5b59a2f904",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 2240,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.857664964,
+    "read": 0.048624539,
+    "generate": 0.009974052,
+    "context": 1.761586659,
+    "first_evaluation": 0.256520684,
+    "total": 2.934370898
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2750,
+   "us_per_step": [
+    396.0773793,
+    396.2154796,
+    399.2740905,
+    399.6714716,
+    400.2319829
+   ],
+   "median_us_per_step": 399.2740905
+  },
+  {
+   "system": "dna47bp-x8",
+   "label": "5a62626",
+   "round": 1,
+   "revision": "5a626269bc9c",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 2240,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.826391053,
+    "read": 0.048627044,
+    "generate": 0.730709226,
+    "context": 1.763706664,
+    "first_evaluation": 0.256377627,
+    "total": 3.625811614
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2750,
+   "us_per_step": [
+    396.1328422,
+    395.8617255,
+    395.4297331,
+    394.2068767,
+    398.2870295
+   ],
+   "median_us_per_step": 395.8617255
+  },
+  {
+   "system": "dna47bp-x8",
+   "label": "693a1ad",
+   "round": 1,
+   "revision": "693a1ada68ba",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 2240,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.863765876,
+    "read": 0.082491384,
+    "generate": 0.705228074,
+    "context": 1.785858704,
+    "first_evaluation": 0.256691326,
+    "total": 3.694035364
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2500,
+   "us_per_step": [
+    398.860724,
+    397.9112692,
+    397.4570176,
+    398.0905476,
+    399.236478
+   ],
+   "median_us_per_step": 398.0905476
+  },
+  {
+   "system": "dna47bp-x8",
+   "label": "0efb6ea",
+   "round": 1,
+   "revision": "0efb6eaa6072",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 2240,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.829037738,
+    "read": 0.084155223,
+    "generate": 0.722037882,
+    "context": 1.810562733,
+    "first_evaluation": 0.262886907,
+    "total": 3.708680483
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2500,
+   "us_per_step": [
+    395.4155232,
+    400.0050052,
+    398.8460216,
+    399.52855,
+    398.7520292
+   ],
+   "median_us_per_step": 398.8460216
+  },
+  {
+   "system": "dna47bp-x8",
+   "label": "9148ea3",
+   "round": 1,
+   "revision": "9148ea3e4fa6",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 2240,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 0.859537797,
+    "read": 0.082435037,
+    "generate": 0.730775374,
+    "context": 1.759094052,
+    "first_evaluation": 0.255360581,
+    "total": 3.687202841
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2500,
+   "us_per_step": [
+    397.8980532,
+    399.6476916,
+    399.9042464,
+    399.53745,
+    400.3910452
+   ],
+   "median_us_per_step": 399.6476916
+  },
+  {
+   "system": "dna47bp-x8",
+   "label": "baseline",
+   "round": 1,
+   "revision": "06f946d6c16a",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 2240,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 7.835970149,
+    "read": 0.096174121,
+    "generate": 0.734549624,
+    "context": 1.755140598,
+    "first_evaluation": 0.250944632,
+    "total": 10.67277912
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2500,
+   "us_per_step": [
+    398.0087712,
+    399.3543868,
+    398.5694196,
+    398.0925988,
+    398.4147096
+   ],
+   "median_us_per_step": 398.4147096
+  },
+  {
+   "system": "fus-x100",
+   "label": "baseline",
+   "round": 0,
+   "revision": "06f946d6c16a",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 16300,
+   "forces": {
+    "CustomNonbondedForce": 3,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 23.3518891,
+    "read": 0.050400601,
+    "generate": 0.003265071,
+    "context": 0.979304509,
+    "first_evaluation": 0.291621142,
+    "total": 24.67648042
+   },
+   "minimized": true,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 6500,
+   "us_per_step": [
+    153.6653848,
+    156.8628862,
+    155.28836,
+    156.2477846,
+    156.1798937
+   ],
+   "median_us_per_step": 156.1798937,
+   "launches_per_step": 14.2
+  },
+  {
+   "system": "fus-x100",
+   "label": "9148ea3",
+   "round": 0,
+   "revision": "9148ea3e4fa6",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 16300,
+   "forces": {
+    "CustomNonbondedForce": 3,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 2.518771277,
+    "read": 0.039587212,
+    "generate": 0.002907267,
+    "context": 0.996172519,
+    "first_evaluation": 0.290816613,
+    "total": 3.848254888
+   },
+   "minimized": true,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 6500,
+   "us_per_step": [
+    155.3707642,
+    156.0977465,
+    155.7972788,
+    154.0972274,
+    154.9030886
+   ],
+   "median_us_per_step": 155.3707642
+  },
+  {
+   "system": "fus-x100",
+   "label": "0efb6ea",
+   "round": 0,
+   "revision": "0efb6eaa6072",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 16300,
+   "forces": {
+    "CustomNonbondedForce": 3,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 2.491662195,
+    "read": 0.040701542,
+    "generate": 0.003308754,
+    "context": 0.999992559,
+    "first_evaluation": 0.302342783,
+    "total": 3.838007833
+   },
+   "minimized": true,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 6750,
+   "us_per_step": [
+    156.0221813,
+    155.5318787,
+    154.1248575,
+    158.1972455,
+    150.7379446
+   ],
+   "median_us_per_step": 155.5318787
+  },
+  {
+   "system": "fus-x100",
+   "label": "693a1ad",
+   "round": 0,
+   "revision": "693a1ada68ba",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 16300,
+   "forces": {
+    "CustomNonbondedForce": 3,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 2.535978258,
+    "read": 0.037346906,
+    "generate": 0.003704985,
+    "context": 0.976282228,
+    "first_evaluation": 0.291376561,
+    "total": 3.844688938
+   },
+   "minimized": true,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 6250,
+   "us_per_step": [
+    154.2953683,
+    156.9221483,
+    152.7497376,
+    155.2385966,
+    153.7763163
+   ],
+   "median_us_per_step": 154.2953683
+  },
+  {
+   "system": "fus-x100",
+   "label": "5a62626",
+   "round": 0,
+   "revision": "5a626269bc9c",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 16300,
+   "forces": {
+    "CustomNonbondedForce": 3,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 2.511796041,
+    "read": 0.038039445,
+    "generate": 0.003279888,
+    "context": 0.975837287,
+    "first_evaluation": 0.287749828,
+    "total": 3.816702489
+   },
+   "minimized": true,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 6500,
+   "us_per_step": [
+    154.1474606,
+    156.1498263,
+    155.3437602,
+    153.1770814,
+    153.3927263
+   ],
+   "median_us_per_step": 154.1474606
+  },
+  {
+   "system": "fus-x100",
+   "label": "candidate",
+   "round": 0,
+   "revision": "7d5b59a2f904",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 16300,
+   "forces": {
+    "CustomNonbondedForce": 3,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 2.517212302,
+    "read": 0.037100484,
+    "generate": 0.003229834,
+    "context": 0.984680552,
+    "first_evaluation": 0.296068721,
+    "total": 3.838291893
+   },
+   "minimized": true,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 6500,
+   "us_per_step": [
+    155.2444252,
+    155.9944305,
+    154.4909668,
+    157.7166234,
+    157.1874751
+   ],
+   "median_us_per_step": 155.9944305,
+   "launches_per_step": 14.2
+  },
+  {
+   "system": "nucleosome-x18",
+   "label": "baseline",
+   "round": 0,
+   "revision": "06f946d6c16a",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 33480,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 21,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 27,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 153.4894957,
+    "read": 3.398690735,
+    "generate": 279.2335281,
+    "context": 9.75223019,
+    "first_evaluation": 0.012510356,
+    "total": 445.8864551
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 1000,
+   "us_per_step": [
+    1282.242181,
+    1282.096236,
+    1281.850702,
+    1281.591857,
+    1282.916304
+   ],
+   "median_us_per_step": 1282.096236,
+   "launches_per_step": 31.3
+  },
+  {
+   "system": "nucleosome-x18",
+   "label": "9148ea3",
+   "round": 0,
+   "revision": "9148ea3e4fa6",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 33480,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 21,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 27,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 17.1783095,
+    "read": 2.875152605,
+    "generate": 266.0309426,
+    "context": 9.661461919,
+    "first_evaluation": 0.016918452,
+    "total": 295.7627851
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 1000,
+   "us_per_step": [
+    1286.607342,
+    1286.890906,
+    1286.538627,
+    1286.45986,
+    1287.974289
+   ],
+   "median_us_per_step": 1286.607342
+  },
+  {
+   "system": "nucleosome-x18",
+   "label": "0efb6ea",
+   "round": 0,
+   "revision": "0efb6eaa6072",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 33480,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 21,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 5,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 17.51612328,
+    "read": 2.812522598,
+    "generate": 305.6466681,
+    "context": 8.849334509,
+    "first_evaluation": 0.00666932,
+    "total": 334.8313178
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 1000,
+   "us_per_step": [
+    1244.243469,
+    1246.26662,
+    1245.364178,
+    1244.743129,
+    1244.311894
+   ],
+   "median_us_per_step": 1244.743129
+  },
+  {
+   "system": "nucleosome-x18",
+   "label": "693a1ad",
+   "round": 0,
+   "revision": "693a1ada68ba",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 33480,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 2,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 5,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 17.44331142,
+    "read": 2.821160136,
+    "generate": 249.1938323,
+    "context": 8.469355926,
+    "first_evaluation": 0.015726766,
+    "total": 277.9433866
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 1000,
+   "us_per_step": [
+    1230.124901,
+    1230.791846,
+    1228.847591,
+    1230.523246,
+    1230.481848
+   ],
+   "median_us_per_step": 1230.481848
+  },
+  {
+   "system": "nucleosome-x18",
+   "label": "5a62626",
+   "round": 0,
+   "revision": "5a626269bc9c",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 33480,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 2,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 5,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 17.42183153,
+    "read": 0.818974091,
+    "generate": 265.4069562,
+    "context": 6.025885269,
+    "first_evaluation": 0.002689333,
+    "total": 289.6763364
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 1000,
+   "us_per_step": [
+    1226.558532,
+    1226.822152,
+    1226.704424,
+    1227.225287,
+    1227.899217
+   ],
+   "median_us_per_step": 1226.822152
+  },
+  {
+   "system": "nucleosome-x18",
+   "label": "candidate",
+   "round": 0,
+   "revision": "7d5b59a2f904",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 33480,
+   "forces": {
+    "CustomBondForce": 3,
+    "CustomCompoundBondForce": 2,
+    "CustomHbondForce": 11,
+    "CustomNonbondedForce": 4,
+    "CustomTorsionForce": 5,
+    "HarmonicAngleForce": 1,
+    "HarmonicBondForce": 1
+   },
+   "startup_sec": {
+    "parse": 17.25445091,
+    "read": 0.808862432,
+    "generate": 0.262365095,
+    "context": 6.089008986,
+    "first_evaluation": 0.002528935,
+    "total": 24.41721636
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 1000,
+   "us_per_step": [
+    1243.612554,
+    1245.24463,
+    1244.57473,
+    1245.046292,
+    1245.346206
+   ],
+   "median_us_per_step": 1245.046292,
+   "launches_per_step": 31.3
+  },
+  {
+   "system": "dna47bp-x64",
+   "label": "baseline",
+   "round": 0,
+   "revision": "06f946d6c16a",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 17920,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 63.5149614,
+    "read": 3.558547725,
+    "generate": 366.7805097,
+    "context": 2.623846866,
+    "first_evaluation": 0.251392255,
+    "total": 436.729258
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 1500,
+   "us_per_step": [
+    697.771062,
+    697.9395213,
+    699.03889,
+    698.117856,
+    697.941194
+   ],
+   "median_us_per_step": 697.941194,
+   "launches_per_step": 34.3
+  },
+  {
+   "system": "dna47bp-x64",
+   "label": "9148ea3",
+   "round": 0,
+   "revision": "9148ea3e4fa6",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 17920,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 7.073965933,
+    "read": 2.974351531,
+    "generate": 365.8576232,
+    "context": 2.635992249,
+    "first_evaluation": 0.249878976,
+    "total": 378.7918119
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 1500,
+   "us_per_step": [
+    696.83368,
+    698.4456493,
+    698.154,
+    699.2072253,
+    699.57623
+   ],
+   "median_us_per_step": 698.4456493
+  },
+  {
+   "system": "dna47bp-x64",
+   "label": "0efb6ea",
+   "round": 0,
+   "revision": "0efb6eaa6072",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 17920,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 6.94687215,
+    "read": 3.024851396,
+    "generate": 404.6144754,
+    "context": 2.662110113,
+    "first_evaluation": 0.24961953,
+    "total": 417.4979286
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 1500,
+   "us_per_step": [
+    698.0476733,
+    696.9941467,
+    696.2794833,
+    696.42617,
+    697.6642573
+   ],
+   "median_us_per_step": 696.9941467
+  },
+  {
+   "system": "dna47bp-x64",
+   "label": "693a1ad",
+   "round": 0,
+   "revision": "693a1ada68ba",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 17920,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 6.934795067,
+    "read": 2.949640114,
+    "generate": 338.692058,
+    "context": 2.629008058,
+    "first_evaluation": 0.248635542,
+    "total": 351.4541367
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 1500,
+   "us_per_step": [
+    698.055546,
+    697.2631073,
+    696.2865047,
+    697.4202407,
+    698.1828433
+   ],
+   "median_us_per_step": 697.4202407
+  },
+  {
+   "system": "dna47bp-x64",
+   "label": "5a62626",
+   "round": 0,
+   "revision": "5a626269bc9c",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 17920,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 6.938465445,
+    "read": 0.519494684,
+    "generate": 361.0255245,
+    "context": 1.997988862,
+    "first_evaluation": 0.24887541,
+    "total": 370.7303489
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2250,
+   "us_per_step": [
+    493.9143738,
+    493.627852,
+    494.1609604,
+    493.4747293,
+    493.9733111
+   ],
+   "median_us_per_step": 493.9143738
+  },
+  {
+   "system": "dna47bp-x64",
+   "label": "candidate",
+   "round": 0,
+   "revision": "7d5b59a2f904",
+   "openmm": "8.2",
+   "platform": "CUDA",
+   "properties": {
+    "DeviceName": "NVIDIA GeForce RTX 5090",
+    "Precision": "single"
+   },
+   "particles": 17920,
+   "forces": {
+    "CustomBondForce": 1,
+    "CustomCompoundBondForce": 1,
+    "CustomHbondForce": 10,
+    "CustomNonbondedForce": 2,
+    "CustomTorsionForce": 3,
+    "HarmonicAngleForce": 1
+   },
+   "startup_sec": {
+    "parse": 6.929494792,
+    "read": 0.517458577,
+    "generate": 0.30384489,
+    "context": 1.99273588,
+    "first_evaluation": 0.24794923,
+    "total": 9.991483369
+   },
+   "minimized": false,
+   "warmup_steps": 2000,
+   "steps_per_measurement": 2250,
+   "us_per_step": [
+    492.1445573,
+    493.8231493,
+    492.5349467,
+    492.5985591,
+    492.6424004
+   ],
+   "median_us_per_step": 492.5985591,
+   "launches_per_step": 34.3
+  }
+ ]
+}
