@@ -75,10 +75,10 @@ ProteinDNANonSpecificForceFieldGenerator::generate() const noexcept
         "phi       = angle(d2, a1, a2);"
         "theta     = acos(cost1lim);"// angle between vecots CA_N->CA_C and CA->P
         "cost1lim  = min(max(cost1, -0.99999), 0.99999);" // clliping to avoid the acos singularity due to cost1 taking values of -1 or 1.
-        "cost1     = sin(t1)*sin(t2)*cos(phi1) - cos(t1)*cos(t2);"
-        "t1        = angle(d1, d3, a1);"
-        "t2        = angle(d3, a1, d2);"
-        "phi1      = dihedral(d1, d3, a1, d2);" // d1->d3 (vector CA_N -> CA_C), d2->a1 (vector CA->P)
+        // inner product of d1->d3 (vector CA_N->CA_C) and d2->a1 (vector CA->P). Distances are
+        // enough to calculate it, and cheaper than angles and a dihedral angle.
+        "cost1     = (distance(d1, a1)^2 + distance(d2, d3)^2 - distance(d1, d2)^2 - distance(d3, a1)^2)"
+        "            / (2 * distance(d1, d3) * distance(d2, a1));"
         "pi        = 3.1415926535897932385;",
         fmt::arg("id", ffgen_id_));
 
