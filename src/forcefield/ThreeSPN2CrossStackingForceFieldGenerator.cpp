@@ -1,6 +1,6 @@
 #include "ThreeSPN2CrossStackingForceFieldGenerator.hpp"
 
-#include <algorithm>
+#include <set>
 
 std::unique_ptr<OpenMM::Force> ThreeSPN2CrossStackingForceFieldGenerator::generate() const
 {
@@ -82,6 +82,8 @@ std::unique_ptr<OpenMM::Force> ThreeSPN2CrossStackingForceFieldGenerator::genera
     }
 
     // Exclusion
+    const std::set<std::pair<std::size_t, std::size_t>> ignore_set(
+            ignore_list_.begin(), ignore_list_.end());
     for (size_t i=0; i < donor_indices_vec_.size(); ++i)
     {
         for (size_t j=0; j < acceptor_indices_vec_.size(); ++j)
@@ -90,9 +92,7 @@ std::unique_ptr<OpenMM::Force> ThreeSPN2CrossStackingForceFieldGenerator::genera
             const size_t a1 = acceptor_indices_vec_.at(j).at(0);
 
             const auto pair = d1 < a1 ? std::make_pair(d1, a1) : std::make_pair(a1, d1);
-            const auto itr  = std::find(ignore_list_.begin(), ignore_list_.end(), pair);
-
-            if (itr != ignore_list_.end())
+            if (ignore_set.count(pair) != 0)
             {
                 chbond_ff->addExclusion(i, j);
             }

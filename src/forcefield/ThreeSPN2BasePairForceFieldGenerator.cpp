@@ -1,6 +1,6 @@
 #include "ThreeSPN2BasePairForceFieldGenerator.hpp"
 
-#include <algorithm>
+#include <set>
 
 std::unique_ptr<OpenMM::Force> ThreeSPN2BasePairForceFieldGenerator::generate() const
 {
@@ -74,6 +74,8 @@ std::unique_ptr<OpenMM::Force> ThreeSPN2BasePairForceFieldGenerator::generate() 
     }
 
     // set exclusion list
+    const std::set<std::pair<std::size_t, std::size_t>> ignore_set(
+            ignore_list_.begin(), ignore_list_.end());
     for (const auto& donor_particles: donor_indices_vec_)
     {
         const size_t d_idx = &donor_particles - &donor_indices_vec_[0];
@@ -86,9 +88,7 @@ std::unique_ptr<OpenMM::Force> ThreeSPN2BasePairForceFieldGenerator::generate() 
 
             // Find whether base-particles pair in this donor-acceptor is included in ignore_list
             const auto pair = d1 < a1 ? std::make_pair(d1, a1): std::make_pair(a1, d1);
-            const auto itr  = std::find(ignore_list_.begin(), ignore_list_.end(), pair);
-
-            if (itr != ignore_list_.end())
+            if (ignore_set.count(pair) != 0)
             {
                 chbond_ff->addExclusion(d_idx, a_idx);
             }
