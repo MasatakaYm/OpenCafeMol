@@ -138,7 +138,7 @@ parse_grotop_file(const std::string& topfile_name, const std::string& file_path)
         {
             section_name = result.str(1);
             top_data.insert(std::make_pair(section_name, std::vector<std::string>()));
-            line = file_contents[++line_idx];
+            if(++line_idx < total_line_num) { line = file_contents[line_idx]; }
         }
         else
         {
@@ -159,7 +159,7 @@ parse_grotop_file(const std::string& topfile_name, const std::string& file_path)
             else
             {
                 section_contents.push_back(line);
-                line = file_contents[++line_idx];
+                if(++line_idx < total_line_num) { line = file_contents[line_idx]; }
             }
         }
         section_name = next_section_name;
