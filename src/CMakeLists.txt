@@ -18,6 +18,7 @@ message(STATUS "CXX compiler flags are ${CMAKE_CXX_FLAGS}")
 
 add_library(opencm STATIC
     IntegratorGenerator.cpp
+    NonbondedMethod.cpp
     Observer.cpp
     Simulator.cpp
     SystemGenerator.cpp
