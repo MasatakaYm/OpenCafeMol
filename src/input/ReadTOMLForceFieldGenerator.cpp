@@ -2,6 +2,7 @@
 
 #include "Utility.hpp"
 
+#include "src/forcefield/ThreeSPN2Nucleotide.hpp"
 #include "src/util/Utility.hpp"
 #include "src/util/Constants.hpp"
 #include "src/util/Logger.hpp"
@@ -1566,6 +1567,40 @@ read_toml_3spn2_base_pair_local_ff_generator(
         indices_vec, base_pair, use_periodic);
 }
 
+// Read the nucleotides of base pair and cross stacking
+//     parameters = [
+//         {strand = 0,          S =   0, B =   1, Base = "A"},
+//         {strand = 0, P =   2, S =   3, B =   4, Base = "T"},
+//         # ...
+//     ]
+static std::vector<ThreeSPN2Nucleotide>
+read_3spn2_nucleotides(const toml::value& global_ff_data)
+{
+    const auto& params = toml::find<toml::array>(global_ff_data, "parameters");
+    const auto& env    = global_ff_data.contains("env") ? global_ff_data.at("env") : toml::value{};
+
+    std::vector<ThreeSPN2Nucleotide> nucleotides;
+    for(const auto& param : params)
+    {
+        ThreeSPN2Nucleotide nucleotide;
+        nucleotide.S      = Utility::find_parameter<size_t>(param, env, "S");
+        nucleotide.B      = Utility::find_parameter<size_t>(param, env, "B");
+        nucleotide.strand = Utility::find_parameter<size_t>(param, env, "strand");
+        nucleotide.base   = toml::find<std::string>(param, "Base");
+
+        const std::string& base = nucleotide.base;
+        if (base != "A" && base != "T" && base != "G" && base != "C")
+        {
+            throw std::runtime_error(
+                "[error] invalid base type " + base + " here. "
+                "One of the \"A\", \"T\", \"C\", \"G\" is expected."
+            );
+        }
+        nucleotides.push_back(nucleotide);
+    }
+    return nucleotides;
+}
+
 ThreeSPN2BasePairForceFieldGenerator
 read_toml_3spn2_base_pair_ff_generator(
         const ThreeSPN2BasePairPotentialParameterBase& para,
@@ -1599,65 +1634,7 @@ read_toml_3spn2_base_pair_ff_generator(
     //     # ...
     // ]
 
-    const auto  pot    = toml::find<std::string>(global_ff_data, "potential");
-    const auto& params = toml::find<toml::array>(global_ff_data, "parameters");
-    const auto& env    = global_ff_data.contains("env") ? global_ff_data.at("env") : toml::value{};
-
-    struct Nucleotide
-    {
-        static constexpr std::size_t nil() noexcept
-        {
-            return std::numeric_limits<std::size_t>::max();
-        }
-
-        Nucleotide() noexcept
-            : strand(nil()), P(nil()), S(nil()), B(nil()), base("X")
-        {}
-        ~Nucleotide() noexcept = default;
-        Nucleotide(Nucleotide const&) = default;
-        Nucleotide(Nucleotide &&)     = default;
-        Nucleotide& operator=(Nucleotide const&) = default;
-        Nucleotide& operator=(Nucleotide &&)     = default;
-
-        std::size_t strand;
-        std::size_t P, S, B;
-        std::string base;
-    };
-
-    // parameters = [
-    //     {strand = 0,          S =   0, B =   1, Base = "A"},
-    //     {strand = 0, P =   2, S =   3, B =   4, Base = "T"},
-    //     # ...
-    // ]
-
-    std::vector<Nucleotide> nucleotide_idxs;
-    for(const auto& param : params)
-    {
-        Nucleotide nucleotide;
-
-        if(param.as_table().count("P") != 0)
-        {
-            nucleotide.P  = Utility::find_parameter<size_t>(param, env, "P");
-        }
-        nucleotide.S      = Utility::find_parameter<size_t>(param, env, "S");
-        nucleotide.B      = Utility::find_parameter<size_t>(param, env, "B");
-        nucleotide.strand = Utility::find_parameter<size_t>(param, env, "strand");
-
-        const auto base = toml::find<std::string>(param, "Base");
-        if (base=="A" || base == "T" || base == "G" || base == "C")
-        {
-            nucleotide.base = base;
-        }
-        else
-        {
-            throw std::runtime_error(
-                "[error] invalid base type " + base + " here. "
-                "One of the \"A\", \"T\", \"C\", \"G\" is expected."
-            );
-        }
-
-        nucleotide_idxs.push_back(nucleotide);
-    }
+    const auto nucleotide_idxs = read_3spn2_nucleotides(global_ff_data);
 
     // Create base-pairing list
     std::vector<std::array<std::size_t, 2>> indices_donor;     // 0: base, 1: sugar
@@ -1858,65 +1835,7 @@ read_toml_3spn2_cross_stacking_ff_generator(
     //     # ...
     // ]
 
-    const auto  pot    = toml::find<std::string>(global_ff_data, "potential");
-    const auto& params = toml::find<toml::array>(global_ff_data, "parameters");
-    const auto& env    = global_ff_data.contains("env") ? global_ff_data.at("env") : toml::value{};
-
-    struct Nucleotide
-    {
-        static constexpr std::size_t nil() noexcept
-        {
-            return std::numeric_limits<std::size_t>::max();
-        }
-
-        Nucleotide() noexcept
-            : strand(nil()), P(nil()), S(nil()), B(nil()), base("X")
-        {}
-        ~Nucleotide() noexcept = default;
-        Nucleotide(Nucleotide const&) = default;
-        Nucleotide(Nucleotide &&)     = default;
-        Nucleotide& operator=(Nucleotide const&) = default;
-        Nucleotide& operator=(Nucleotide &&)     = default;
-
-        std::size_t strand;
-        std::size_t P, S, B;
-        std::string base;
-    };
-
-    // parameters = [
-    //     {strand = 0,          S =   0, B =   1, Base = "A"},
-    //     {strand = 0, P =   2, S =   3, B =   4, Base = "T"},
-    //     # ...
-    // ]
-
-    std::vector<Nucleotide> nucleotide_idxs;
-    for(const auto& param: params)
-    {
-        Nucleotide nucleotide;
-
-        if(param.as_table().count("P") != 0)
-        {
-            nucleotide.P  = Utility::find_parameter<size_t>(param, env, "P");
-        }
-        nucleotide.S      = Utility::find_parameter<size_t>(param, env, "S");
-        nucleotide.B      = Utility::find_parameter<size_t>(param, env, "B");
-        nucleotide.strand = Utility::find_parameter<size_t>(param, env, "strand");
-
-        const auto base = toml::find<std::string>(param, "Base");
-        if (base=="A" || base == "T" || base == "G" || base == "C")
-        {
-            nucleotide.base = base;
-        }
-        else
-        {
-            throw std::runtime_error(
-                "[error] invalid base type " + base + " here. "
-                "One of the \"A\", \"T\", \"C\", \"G\" is expected."
-            );
-        }
-
-        nucleotide_idxs.push_back(nucleotide);
-    }
+    const auto nucleotide_idxs = read_3spn2_nucleotides(global_ff_data);
 
     // ================================================================
     // cross stacking
@@ -2023,7 +1942,6 @@ read_toml_3spn2_cross_stacking_ff_generator(
         indices_donor, indices_acceptor, base_kind_acceptor, bp_kind, ignore_list,
         use_periodic);
 }
-
 
 // [[forcefields.global]]
 // interaction = "Pair"
