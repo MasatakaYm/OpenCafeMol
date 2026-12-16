@@ -7,3 +7,4 @@ bin/*
 *.swo
 *.swn
 .*
+__pycache__/
