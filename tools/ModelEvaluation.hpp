@@ -5,6 +5,7 @@
 // They build a system through the same readers and generators as open_cafemol,
 // but leave the choice of the OpenMM platform to the caller.
 
+#include "src/EnergyTerm.hpp"
 #include "src/IntegratorGenerator.hpp"
 
 #include <OpenMM.h>
@@ -19,8 +20,8 @@ struct Model
 {
     std::unique_ptr<OpenMM::System>          system;
     std::unique_ptr<IntegratorGeneratorBase> integrator_gen;
-    std::vector<OpenMM::Vec3>                positions;     // [nm]
-    std::map<std::string, std::size_t>       term_groupid;  // name in .ene file -> force group
+    std::vector<OpenMM::Vec3>                positions;    // [nm]
+    std::map<std::string, EnergyTerm>        energy_terms; // by the name in .ene file
     bool minimize_energy = false; // open_cafemol minimizes the energy before MD
 
     // wall clock time spent to make this model [sec]
@@ -40,7 +41,7 @@ struct Evaluation
 };
 
 // evaluate the state that the context currently has
-Evaluation evaluate(const OpenMM::Context& context, const Model& model);
+Evaluation evaluate(OpenMM::Context& context, const Model& model);
 
 struct Snapshot
 {

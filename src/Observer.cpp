@@ -27,7 +27,7 @@ PDBObserver::PDBObserver(
     }
 }
 
-void PDBObserver::output(const std::size_t step, const OpenMM::Context& context)
+void PDBObserver::output(const std::size_t step, OpenMM::Context& context)
 {
     // output position
     std::ofstream ofs(pos_filename_, std::ios::app);
@@ -100,7 +100,7 @@ void DCDObserver::initialize(const std::unique_ptr<OpenMM::System>& system_ptr)
     return;
 }
 
-void DCDObserver::output(const std::size_t step, const OpenMM::Context& context)
+void DCDObserver::output(const std::size_t step, OpenMM::Context& context)
 {
     // output position
     std::ofstream pos_ofs(pos_filename_, std::ios::binary | std::ios::app);
@@ -301,7 +301,7 @@ void DCDObserver::write_dcd_velocity(std::ofstream& ofs, const OpenMM::State& st
 
 EnergyObserver::EnergyObserver(const std::string& file_prefix, const SystemGenerator& system_gen)
     : ene_filename_(file_prefix+".ene"),
-      ffname_groupid_map_(system_gen.ffname_groupid_map())
+      energy_terms_(system_gen.energy_terms())
 {
     Utility::clear_file(ene_filename_);
     log_info("    output energy file        : {}", ene_filename_);
@@ -312,16 +312,16 @@ void EnergyObserver::initialize(const std::unique_ptr<OpenMM::System>&)
     std::ofstream ofs(ene_filename_, std::ios::out);
     ofs << "# unit of energy : kcal/mol" << std::endl;
     ofs << "# timestep";
-    for(auto ffname_groupid : ffname_groupid_map_)
+    for(const auto& term : energy_terms_)
     {
-        ofs << " " << std::setw(24) << ffname_groupid.first;
+        ofs << " " << std::setw(24) << term.first;
     }
     ofs << " kinetic_energy" << std::endl;
     ofs.close();
     return;
 }
 
-void EnergyObserver::output(const std::size_t step, const OpenMM::Context& context)
+void EnergyObserver::output(const std::size_t step, OpenMM::Context& context)
 {
     // output energy
     std::ofstream ofs(ene_filename_, std::ios::app);
@@ -330,15 +330,13 @@ void EnergyObserver::output(const std::size_t step, const OpenMM::Context& conte
 }
 
 void EnergyObserver::write_energy(std::ofstream& fp, int frame_num,
-                  const OpenMM::Context& context) const
+                  OpenMM::Context& context) const
 {
     fp << std::setw(10) << std::left << frame_num;
-    for(auto ffname_groupid : ffname_groupid_map_)
+    for(const auto& term : energy_terms_)
     {
-        const std::size_t groupid = ffname_groupid.second;
-        const OpenMM::State state =
-            context.getState(OpenMM::State::Energy, false, int(1)<<groupid);
-        const double pot_ene = state.getPotentialEnergy() * OpenMM::KcalPerKJ; // kcal/mol
+        const double pot_ene =
+            term.second.potential_energy(context) * OpenMM::KcalPerKJ; // kcal/mol
         fp << ' ' << std::setw(24) << std::right << std::fixed << pot_ene;
     }
     const OpenMM::State state = context.getState(OpenMM::State::Energy);

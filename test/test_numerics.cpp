@@ -142,9 +142,10 @@ TEST_P(GradientTest, ForceIsGradientOfEnergy)
     for(const std::size_t i : {1, 3}) // perturbed and compressed
     {
         SCOPED_TRACE("structure " + snapshots.at(i).name);
-        for(const auto& [name, groupid] : model.term_groupid)
+        for(const auto& [name, term] : model.energy_terms)
         {
-            const int groups = 1 << groupid;
+            const int groups = 1 << term.group_id;
+            term.select(context);
             context.setPositions(snapshots[i].positions);
             const auto forces = context.getState(OpenMM::State::Forces, false, groups).getForces();
 
@@ -157,6 +158,7 @@ TEST_P(GradientTest, ForceIsGradientOfEnergy)
             const double numerical = (energy_at(snapshots[i],  step, groups) -
                                       energy_at(snapshots[i], -step, groups)) / (2.0 * step);
             EXPECT_NEAR(numerical, slope, tolerance * std::max(std::sqrt(scale), 1.0)) << name;
+            term.select_all(context);
         }
     }
 }

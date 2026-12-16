@@ -13,7 +13,7 @@ class ObserverBase
     virtual ~ObserverBase() = default;
 
     virtual void initialize(const std::unique_ptr<OpenMM::System>&) = 0;
-    virtual void output(const std::size_t /*step*/, const OpenMM::Context& /*context*/) = 0;
+    virtual void output(const std::size_t /*step*/, OpenMM::Context& /*context*/) = 0;
     virtual void finalize() const = 0;
     virtual std::string name() const = 0;
 };
@@ -28,7 +28,7 @@ class PDBObserver final : public ObserverBase
 
     void initialize(const std::unique_ptr<OpenMM::System>&) override { return; }
 
-    void output(const std::size_t step, const OpenMM::Context& context) override;
+    void output(const std::size_t step, OpenMM::Context& context) override;
 
     void finalize() const override { return; }
     std::string name() const override { return "PDBObserver"; }
@@ -53,7 +53,7 @@ class DCDObserver final : public ObserverBase
 
     void initialize(const std::unique_ptr<OpenMM::System>& system_ptr) override;
 
-    void output(const std::size_t step, const OpenMM::Context& context) override;
+    void output(const std::size_t step, OpenMM::Context& context) override;
 
     void finalize() const override { return; }
     std::string name() const override { return "DCDObserver"; }
@@ -89,7 +89,7 @@ class EnergyObserver final : public ObserverBase
 
     void initialize(const std::unique_ptr<OpenMM::System>&) override;
 
-    void output(const std::size_t step, const OpenMM::Context& context) override;
+    void output(const std::size_t step, OpenMM::Context& context) override;
 
     void finalize() const override { return; }
     std::string name() const override { return "EnergyObserver"; }
@@ -97,11 +97,11 @@ class EnergyObserver final : public ObserverBase
   private:
 
     void write_energy(std::ofstream& fp, int frame_num,
-                      const OpenMM::Context& context) const;
+                      OpenMM::Context& context) const;
 
   private:
-    std::string                        ene_filename_;
-    std::map<std::string, std::size_t> ffname_groupid_map_;
+    std::string                       ene_filename_;
+    std::map<std::string, EnergyTerm> energy_terms_;
 };
 
 #endif // OPEN_AICG2_PLUS_OBSERVER_HPP

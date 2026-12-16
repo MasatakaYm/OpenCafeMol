@@ -3,9 +3,17 @@
 
 void SystemGenerator::add_ff_generator(std::unique_ptr<ForceFieldGeneratorBase>&& ff_gen_ptr)
 {
-    const std::size_t group_id = ffname_groupid_map_.size();
-    const std::string ff_name  = ff_gen_ptr->name();
-    ffname_groupid_map_.insert(std::make_pair(ff_name, group_id));
+    // Forces that have the same terms share a force group.
+    const std::vector<std::string> names = ff_gen_ptr->term_names();
+    if(energy_terms_.count(names.front()) == 0)
+    {
+        for(std::size_t i=0; i<names.size(); ++i)
+        {
+            energy_terms_[names[i]] =
+                EnergyTerm{num_groups_, ff_gen_ptr->term_selector(), i + 1.0};
+        }
+        num_groups_ += 1;
+    }
 
     ff_gen_ptrs_.push_back(std::move(ff_gen_ptr));
 }
@@ -42,18 +50,8 @@ std::unique_ptr<OpenMM::System> SystemGenerator::generate() const
     log_info("generating forcefields...");
     for(auto& ff_gen_ptr : ff_gen_ptrs_)
     {
-        const std::string ff_name = ff_gen_ptr->name();
         std::unique_ptr<OpenMM::Force> ff_ptr = ff_gen_ptr->generate();
-
-        // set forcegroup id
-        if(ff_name.find("CombinatorialGoContact") != std::string::npos)
-        {
-            ff_ptr->setForceGroup(ffname_groupid_map_.at("CombinatorialGoContact"));
-        }
-        else
-        {
-            ff_ptr->setForceGroup(ffname_groupid_map_.at(ff_name));
-        }
+        ff_ptr->setForceGroup(energy_terms_.at(ff_gen_ptr->term_names().front()).group_id);
         system_ptr->addForce(ff_ptr.release());
     }
 

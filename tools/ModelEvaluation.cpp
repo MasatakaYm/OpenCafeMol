@@ -46,7 +46,7 @@ Model load_toml_model(const std::string& input_file)
     const SystemGenerator system_gen = read_toml_system(data);
     model.positions      = read_toml_initial_conf(data);
     model.integrator_gen = read_toml_integrator_gen(data);
-    model.term_groupid   = system_gen.ffname_groupid_map();
+    model.energy_terms   = system_gen.energy_terms();
     model.minimize_energy =
         toml::find_or<bool>(data, "simulator", "energy_minimization", false);
     model.read_time = timer.lap();
@@ -71,7 +71,7 @@ Model load_genesis_model(const std::string& input_file)
     const SystemGenerator system_gen = read_system_from_grotop(top, use_periodic);
     model.positions      = read_genesis_initial_conf(inp.at("INPUT").at("grocrdfile"), path);
     model.integrator_gen = read_genesis_integrator_gen(inp.at("DYNAMICS"), inp.at("ENSEMBLE"));
-    model.term_groupid   = system_gen.ffname_groupid_map();
+    model.energy_terms   = system_gen.energy_terms();
     model.read_time = timer.lap();
 
     model.system = system_gen.generate();
@@ -119,14 +119,12 @@ Model load_model(const std::string& input_file)
             "[error] unknown input file type \"" + input_file + "\". .toml or .inp is expected.");
 }
 
-Evaluation evaluate(const OpenMM::Context& context, const Model& model)
+Evaluation evaluate(OpenMM::Context& context, const Model& model)
 {
     Evaluation retval;
-    for(const auto& [name, groupid] : model.term_groupid)
+    for(const auto& [name, term] : model.energy_terms)
     {
-        const OpenMM::State state =
-            context.getState(OpenMM::State::Energy, false, 1 << groupid);
-        retval.term_energies[name] = state.getPotentialEnergy();
+        retval.term_energies[name] = term.potential_energy(context);
     }
     const OpenMM::State state =
         context.getState(OpenMM::State::Energy | OpenMM::State::Forces);

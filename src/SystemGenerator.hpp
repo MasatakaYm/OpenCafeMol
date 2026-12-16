@@ -1,12 +1,15 @@
 #ifndef OPEN_AICG2_PLUS_SYSTEM_HPP
 #define OPEN_AICG2_PLUS_SYSTEM_HPP
 
+#include "EnergyTerm.hpp"
 #include "forcefield/ForceFieldGeneratorBase.hpp"
 #include "forcefield/BarostatGeneratorBase.hpp"
 
 #include <OpenMM.h>
 
 #include <array>
+#include <map>
+#include <memory>
 #include <optional>
 #include <string>
 #include <vector>
@@ -35,9 +38,10 @@ class SystemGenerator
 
     std::unique_ptr<OpenMM::System> generate() const;
 
-    std::map<std::string, std::size_t> ffname_groupid_map() const
+    // name of the term -> how to calculate it
+    const std::map<std::string, EnergyTerm>& energy_terms() const noexcept
     {
-        return ffname_groupid_map_;
+        return energy_terms_;
     }
 
   private:
@@ -51,7 +55,8 @@ class SystemGenerator
     std::optional<std::unique_ptr<BarostatGeneratorBase>> barostat_gen_opt_;
 
     // for EnergyObserver
-    std::map<std::string, std::size_t>                    ffname_groupid_map_;
+    std::map<std::string, EnergyTerm>                     energy_terms_;
+    std::size_t                                           num_groups_ = 0;
 };
 
 #endif // OPEN_AICG2_PLUS_SYSTEM_HPP

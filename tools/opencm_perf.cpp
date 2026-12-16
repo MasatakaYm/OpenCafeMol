@@ -345,13 +345,20 @@ std::string measure_terms(OpenMM::Context& context, OpenMM::Integrator& integrat
         return median(times);
     };
 
+    // Terms calculated by one force cannot be separated.
     int all_groups = 0;
-    for(const auto& term : model.term_groupid) { all_groups |= 1 << term.second; }
+    std::map<std::size_t, std::string> names; // of the terms in each force group
+    for(const auto& [name, term] : model.energy_terms)
+    {
+        all_groups |= 1 << term.group_id;
+        std::string& joined = names[term.group_id];
+        joined += (joined.empty() ? "" : " + ") + name;
+    }
     const double all  = measure_groups(all_groups);
     const double none = measure_groups(0);
 
     std::string terms;
-    for(const auto& [name, groupid] : model.term_groupid)
+    for(const auto& [groupid, name] : names)
     {
         const double without = measure_groups(all_groups & ~(1 << groupid));
         terms += fmt::format("{}    \"{}\": {}", terms.empty() ? "" : ",\n",
@@ -657,7 +664,7 @@ void run_nvt(const Options& opt)
         header = json_header(opt, model, *context);
         start_md(*context, *integrator, model, run_opt);
 
-        for(const auto& term : model.term_groupid) { means[term.first].push_back(0.0); }
+        for(const auto& term : model.energy_terms) { means[term.first].push_back(0.0); }
         for(int i = 0; i < opt.count; ++i)
         {
             integrator->step(opt.steps / opt.count);
