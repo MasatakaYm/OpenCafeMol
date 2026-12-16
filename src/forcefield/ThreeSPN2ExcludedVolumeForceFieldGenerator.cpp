@@ -2,6 +2,7 @@
 #include "ForceFieldIDGenerator.hpp"
 #include "InteractionGroup.hpp"
 
+#include <algorithm>
 #include <iostream>
 
 namespace
@@ -93,8 +94,8 @@ std::unique_ptr<OpenMM::Force> ThreeSPN2ExcludedVolumeForceFieldGenerator::gener
         exv_ff->setNonbondedMethod(OpenMM::CustomNonbondedForce::CutoffNonPeriodic);
     }
 
-    // set cutoff
-    const double cutoff_distance   = (max_radius + second_max_radius)*cutoff_;
+    // set cutoff. Particles do not interact beyond sigma, so a longer one is not needed.
+    const double cutoff_distance   = (max_radius + second_max_radius)*std::min(cutoff_, 0.5);
     std::cerr << "    ThreeSPN2ExcludedVolume       : cutoff disntace is "
               << cutoff_distance << " nm" << std::endl;
     exv_ff->setCutoffDistance(cutoff_distance);
