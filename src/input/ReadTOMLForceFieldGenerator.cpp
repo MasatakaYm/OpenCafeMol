@@ -1112,7 +1112,7 @@ read_toml_3spn2_excluded_volume_ff_generator(
     //   {index =   0, kind = "S"},
     //   {index =   1, kind = "A"},
 
-    std::vector<std::optional<double>> radius_vec(system_size, std::nullopt);
+    std::vector<std::optional<std::string>> kind_vec(system_size, std::nullopt);
     for(const auto& param : params)
     {
         std::size_t index  =
@@ -1122,8 +1122,7 @@ read_toml_3spn2_excluded_volume_ff_generator(
                     param, env, "offset", toml::value(0));
         add_offset(index, offset);
 
-        const auto kind   = toml::find<std::string>(param, "kind");
-        radius_vec[index] = ThreeSPN2ExcludedVolumePotentialParameter::sigma.at(kind);
+        kind_vec.at(index) = toml::find<std::string>(param, "kind");
     }
 
     std::cerr << "    Global        : ExcludedVolume 3SPN2 (" << params.size()
@@ -1139,43 +1138,12 @@ read_toml_3spn2_excluded_volume_ff_generator(
         ignore_group_pairs = read_ignore_group(ignore);
     }
 
-    // ignore list generation for base pairing interaction
-    for(size_t idx=0; idx<params.size()-1; ++idx)
-    {
-        for(size_t jdx=idx+1; jdx<params.size(); ++jdx)
-        {
-            const auto kind_i = toml::find<std::string>(params[idx], "kind");
-            const auto kind_j = toml::find<std::string>(params[jdx], "kind");
-
-            // complement
-            if ((kind_i == "A" && kind_j == "T") || (kind_i == "T" && kind_j == "A") ||
-                (kind_i == "G" && kind_j == "C") || (kind_i == "C" && kind_j == "G"))
-            {
-                const auto index_i =
-                    Utility::find_parameter   <std::size_t>(params[idx], env, "index") +
-                    Utility::find_parameter_or<std::size_t>(params[idx], env, "offset", 0);
-                const auto index_j =
-                    Utility::find_parameter   <std::size_t>(params[jdx], env, "index") +
-                    Utility::find_parameter_or<std::size_t>(params[jdx], env, "offset", 0);
-
-                if (index_i < index_j)
-                {
-                    ignore_list.push_back(std::make_pair(index_i, index_j));
-                }
-                else
-                {
-                    ignore_list.push_back(std::make_pair(index_j, index_i));
-                }
-            }
-        }
-    }
-
     // remove duplication
     std::sort(ignore_list.begin(), ignore_list.end());
     ignore_list.erase(std::unique(ignore_list.begin(), ignore_list.end()), ignore_list.end());
 
     return ThreeSPN2ExcludedVolumeForceFieldGenerator(
-            eps, cutoff, radius_vec, ignore_list, use_periodic,
+            eps, cutoff, kind_vec, ignore_list, use_periodic,
             ignore_group_pairs, group_vec);
 }
 

@@ -12,6 +12,10 @@
 #include <string>
 #include <vector>
 
+// Complementary bases (A-T and G-C) do not have this interaction, because the
+// base pair potential has the repulsion between them. That is checked in the
+// formula. If the pairs were in the exclusion list, OpenMM would calculate almost
+// all the pairs of DNA in every step, even if they are far from each other.
 class ThreeSPN2ExcludedVolumeForceFieldGenerator final : public ForceFieldGeneratorBase
 {
   public:
@@ -19,8 +23,9 @@ class ThreeSPN2ExcludedVolumeForceFieldGenerator final : public ForceFieldGenera
     using interaction_group_type = std::pair<std::set<int>, std::set<int>>;
 
   public:
+    // kinds are one of "P", "S", "A", "T", "G" and "C"
     ThreeSPN2ExcludedVolumeForceFieldGenerator(const double eps, const double cutoff,
-        const std::vector<std::optional<double>>& radiuses,
+        const std::vector<std::optional<std::string>>& kinds,
         const index_pairs_type& ignore_list, const bool use_periodic,
         const std::vector<std::pair<std::string, std::string>> ignore_group_pairs = {},
         const std::vector<std::optional<std::string>> group_vec = {});
@@ -30,13 +35,13 @@ class ThreeSPN2ExcludedVolumeForceFieldGenerator final : public ForceFieldGenera
     std::string name() const override { return "3SPN2ExcludedVolume"; }
 
   private:
-    double                              eps_;
-    double                              cutoff_;
-    std::vector<std::optional<double>>  radiuses_;
-    index_pairs_type                    ignore_list_;
-    std::vector<interaction_group_type> interaction_groups_;
-    bool                                use_periodic_;
-    std::string                         ffgen_id_;
+    double                                  eps_;
+    double                                  cutoff_;
+    std::vector<std::optional<std::string>> kinds_;
+    index_pairs_type                        ignore_list_;
+    std::vector<interaction_group_type>     interaction_groups_;
+    bool                                    use_periodic_;
+    std::string                             ffgen_id_;
 };
 
 
