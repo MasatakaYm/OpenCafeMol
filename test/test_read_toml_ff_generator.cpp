@@ -136,18 +136,20 @@ TEST(ReadTOMLForceFieldGenerator, ReadTOMLFlexibleLocalAngleFFGenerator)
         parameters  = [
             {indices = [ 0, 1, 2], k = 1.0, y = "y1_PHE", d2y = "y2_PHE"},
             {indices = [ 3, 4, 5], k = 3.0, y = "y1_VAL", d2y = "y2_VAL"},
-            {indices = [ 2, 6, 7], k = 5.0, y = "y1_ALA", d2y = "y2_ALA"}
+            {indices = [ 2, 6, 7], k = 5.0, y = "y1_ALA", d2y = "y2_ALA"},
+            {indices = [ 2, 6, 7], k = 5.0, y = "y1_XXX", d2y = "y2_XXX"} # ignored
         ]
     )"_toml;
 
-    Topology topology(8);
-    const std::string            aa_type      = "PHE";
-    const std::array<double, 10> spline_table{
-        5.00, 1.66, 0.92, 0.99, 0.91, 0.97, 1.01, 1.39, 3.23, 10.0};
-    const bool                   use_periodic = false;
+    Topology   topology(8);
+    const bool use_periodic = false;
 
-    EXPECT_NO_THROW(read_toml_flexible_local_angle_ff_generator(
-                v, aa_type, spline_table, topology, use_periodic));
+    const auto ff_gen = read_toml_flexible_local_angle_ff_generator(v, topology, use_periodic);
+    EXPECT_EQ(ff_gen.indices().size(), 3u);
+
+    Topology small_topology(7);
+    EXPECT_THROW(read_toml_flexible_local_angle_ff_generator(v, small_topology, use_periodic),
+                 std::runtime_error);
 }
 
 TEST(ReadTOMLForceFieldGenerator, ReadTOMLGaussianDihedralFFGenerator)

@@ -5,19 +5,7 @@ void SystemGenerator::add_ff_generator(std::unique_ptr<ForceFieldGeneratorBase>&
 {
     const std::size_t group_id = ffname_groupid_map_.size();
     const std::string ff_name  = ff_gen_ptr->name();
-    if(ff_name.find("FlexibleLocalAngle") != std::string::npos)
-    {
-        if(ffname_groupid_map_.find("FlexibleLocalAngle") ==
-                ffname_groupid_map_.end())
-        {
-            ffname_groupid_map_.insert(
-                    std::make_pair("FlexibleLocalAngle", group_id));
-        }
-    }
-    else
-    {
-        ffname_groupid_map_.insert(std::make_pair(ff_name, group_id));
-    }
+    ffname_groupid_map_.insert(std::make_pair(ff_name, group_id));
 
     ff_gen_ptrs_.push_back(std::move(ff_gen_ptr));
 }
@@ -58,11 +46,7 @@ std::unique_ptr<OpenMM::System> SystemGenerator::generate() const
         std::unique_ptr<OpenMM::Force> ff_ptr = ff_gen_ptr->generate();
 
         // set forcegroup id
-        if(ff_name.find("FlexibleLocalAngle") != std::string::npos)
-        {
-            ff_ptr->setForceGroup(ffname_groupid_map_.at("FlexibleLocalAngle"));
-        }
-        else if(ff_name.find("CombinatorialGoContact") != std::string::npos)
+        if(ff_name.find("CombinatorialGoContact") != std::string::npos)
         {
             ff_ptr->setForceGroup(ffname_groupid_map_.at("CombinatorialGoContact"));
         }

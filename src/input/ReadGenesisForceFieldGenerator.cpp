@@ -93,7 +93,7 @@ read_genesis_go_contact_ff_generator(
 FlexibleLocalAngleForceFieldGenerator
 read_genesis_flexible_local_angle_ff_generator(
         const std::vector<std::string>& angles_data, const std::vector<std::string>& atoms_data,
-        const std::string& aa_type, const bool use_periodic)
+        const bool use_periodic)
 {
     std::vector<std::string> aa_type_vec;
     for(const auto& atoms_line : atoms_data)
@@ -103,27 +103,33 @@ read_genesis_flexible_local_angle_ff_generator(
     }
 
     std::vector<std::array<std::size_t, 3>> indices_vec;
+    std::vector<std::string>                aa_types;
     for(const auto& angles_line : angles_data)
     {
         if(std::stoi(angles_line.substr(30, 5)) == 22) // 22 means FLP-type angle function
         {
+            const std::size_t idx_i = std::stoi(angles_line.substr(0,  10)) - 1;
             const std::size_t idx_j = std::stoi(angles_line.substr(10, 10)) - 1;
-            if(aa_type_vec[idx_j] == aa_type)
-            {
-                const std::size_t idx_i = std::stoi(angles_line.substr(0,  10)) - 1;
-                const std::size_t idx_k = std::stoi(angles_line.substr(20, 10)) - 1;
+            const std::size_t idx_k = std::stoi(angles_line.substr(20, 10)) - 1;
 
-                indices_vec.push_back({idx_i, idx_j, idx_k});
+            const std::string& aa_type = aa_type_vec[idx_j];
+            if(Constant::fla_spline_table.count(aa_type) == 0)
+            {
+                log_warn("FlexibleLocalAngle does not have parameters for \"{}\". "
+                         "This angle will be ignored.", aa_type);
+                continue;
             }
+
+            indices_vec.push_back({idx_i, idx_j, idx_k});
+            aa_types   .push_back(aa_type);
         }
     }
 
-    std::cerr << "    BondAngle     : FlexibleLocalAngle - "
-              << aa_type << " (" << indices_vec.size() << " found)" << std::endl;
+    std::cerr << "    BondAngle     : FlexibleLocalAngle ("
+              << indices_vec.size() << " found)" << std::endl;
 
-    return FlexibleLocalAngleForceFieldGenerator(
-               indices_vec, std::vector<double>(indices_vec.size(), OpenMM::KJPerKcal),
-               Constant::fla_spline_table.at(aa_type), aa_type, use_periodic);
+    const std::vector<double> ks(indices_vec.size(), OpenMM::KJPerKcal);
+    return FlexibleLocalAngleForceFieldGenerator(indices_vec, ks, aa_types, use_periodic);
 }
 
 GaussianDihedralForceFieldGenerator

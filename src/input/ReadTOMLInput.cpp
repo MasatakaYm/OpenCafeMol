@@ -234,14 +234,11 @@ SystemGenerator read_toml_system(const toml::value& data)
             }
             else if(interaction == "BondAngle" && potential == "FlexibleLocalAngle")
             {
-                for(const auto& [aa_type, spline_table] : Constant::fla_spline_table)
-                {
-                    FlexibleLocalAngleForceFieldGenerator ff_gen =
-                        read_toml_flexible_local_angle_ff_generator(
-                            local_ff, aa_type, spline_table, topology, use_periodic);
-                    system_gen.add_ff_generator(
-                            std::make_unique<FlexibleLocalAngleForceFieldGenerator>(ff_gen));
-                }
+                FlexibleLocalAngleForceFieldGenerator ff_gen =
+                    read_toml_flexible_local_angle_ff_generator(
+                            local_ff, topology, use_periodic);
+                system_gen.add_ff_generator(
+                        std::make_unique<FlexibleLocalAngleForceFieldGenerator>(ff_gen));
             }
             else if(interaction == "DihedralAngle" && potential == "Gaussian")
             {

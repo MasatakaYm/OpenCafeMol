@@ -29,7 +29,7 @@ read_genesis_go_contact_ff_generator(
 FlexibleLocalAngleForceFieldGenerator
 read_genesis_flexible_local_angle_ff_generator(
         const std::vector<std::string>& angles_data, const std::vector<std::string>& atoms_data,
-        const std::string& aa_type, const bool use_periodic);
+        const bool use_periodic);
 
 GaussianDihedralForceFieldGenerator
 read_genesis_gaussian_dihedral_ff_generator(

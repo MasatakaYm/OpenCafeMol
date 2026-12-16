@@ -74,8 +74,7 @@ read_toml_harmonic_angle_ff_generator(
 
 FlexibleLocalAngleForceFieldGenerator
 read_toml_flexible_local_angle_ff_generator(
-        const toml::value& local_ff_data, const std::string& aa_type,
-        const std::array<double, 10> spline_table, Topology& topology,
+        const toml::value& local_ff_data, Topology& topology,
         const bool use_periodic);
 
 GaussianDihedralForceFieldGenerator

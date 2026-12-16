@@ -426,9 +426,7 @@ read_toml_harmonic_angle_ff_generator(
 // ]
 FlexibleLocalAngleForceFieldGenerator
 read_toml_flexible_local_angle_ff_generator(
-        const toml::value& local_ff_data, const std::string& aa_type,
-        const std::array<double, 10> spline_table, Topology& topology,
-        const bool use_periodic)
+        const toml::value& local_ff_data, Topology& topology, const bool use_periodic)
 {
     check_keys_available(local_ff_data,
             {"interaction", "potential", "topology", "parameters", "env"});
@@ -438,34 +436,41 @@ read_toml_flexible_local_angle_ff_generator(
 
     std::vector<std::array<std::size_t, 3>> indices_vec;
     std::vector<double>                     ks;
+    std::vector<std::string>                aa_types;
 
     for(const auto& param : params)
     {
-        const std::string y = toml::find<std::string>(param, "y");
-        if(y.substr(3, 3) == aa_type) // y is like "y1_PHE"
+        const std::string y       = toml::find<std::string>(param, "y");
+        const std::string aa_type = y.substr(3, 3); // y is like "y1_PHE"
+        if(Constant::fla_spline_table.count(aa_type) == 0)
         {
-            auto indices =
-                Utility::find_parameter<std::array<std::size_t, 3>>(
-                        param, env, "indices");
-            const auto offset =
-                Utility::find_parameter_or<toml::value>(
-                        param, env, "offset", toml::value(0));
-            add_offset(indices, offset);
-
-            for(auto idx : indices)
-            {
-                if(topology.size() <= idx)
-                {
-                    throw std::runtime_error("[error] read_toml_flexible_local_angle_ff_generator : index "+std::to_string(idx)+" exceeds the system's largest index "+std::to_string(topology.size()-1)+".");
-                }
-            }
-
-            const double k =
-                Utility::find_parameter<double>(param, env, "k") * OpenMM::KJPerKcal; // KJ/mol
-
-            indices_vec.push_back(indices);
-            ks         .push_back(k);
+            log_warn("FlexibleLocalAngle does not have parameters for \"{}\". "
+                     "This angle will be ignored.", y);
+            continue;
         }
+
+        auto indices =
+            Utility::find_parameter<std::array<std::size_t, 3>>(
+                    param, env, "indices");
+        const auto offset =
+            Utility::find_parameter_or<toml::value>(
+                    param, env, "offset", toml::value(0));
+        add_offset(indices, offset);
+
+        for(auto idx : indices)
+        {
+            if(topology.size() <= idx)
+            {
+                throw std::runtime_error("[error] read_toml_flexible_local_angle_ff_generator : index "+std::to_string(idx)+" exceeds the system's largest index "+std::to_string(topology.size()-1)+".");
+            }
+        }
+
+        const double k =
+            Utility::find_parameter<double>(param, env, "k") * OpenMM::KJPerKcal; // KJ/mol
+
+        indices_vec.push_back(indices);
+        ks         .push_back(k);
+        aa_types   .push_back(aa_type);
     }
 
     if(local_ff_data.contains("topology"))
@@ -473,11 +478,10 @@ read_toml_flexible_local_angle_ff_generator(
         topology.add_edges(indices_vec, toml::find<std::string>(local_ff_data, "topology"));
     }
 
-    std::cerr << "    BondAngle     : FlexibleLocalAngle - "
-              << aa_type << " (" << indices_vec.size() << " found)" << std::endl;
+    std::cerr << "    BondAngle     : FlexibleLocalAngle ("
+              << indices_vec.size() << " found)" << std::endl;
 
-    return FlexibleLocalAngleForceFieldGenerator(
-               indices_vec, ks, spline_table, aa_type, use_periodic);
+    return FlexibleLocalAngleForceFieldGenerator(indices_vec, ks, aa_types, use_periodic);
 }
 
 // GaussianDihedral input is like below
