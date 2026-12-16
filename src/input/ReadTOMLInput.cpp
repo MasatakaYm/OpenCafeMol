@@ -74,6 +74,10 @@ SystemGenerator read_toml_system(const toml::value& data)
         system_gen.set_pbc(xlength, ylength, zlength);
     }
 
+    // read how to find the pairs of particles that interact by nonbonded forces
+    system_gen.set_nonbonded_method(nonbonded_method_from_name(
+            toml::find_or<std::string>(simulator_table, "nonbonded", "auto")));
+
     // read ensemble condition
     const auto& attr = toml::find(systems[0], "attributes");
     std::cerr << "reading ensemble condition..." << std::endl;

@@ -2,6 +2,7 @@
 #define OPEN_AICG2_PLUS_SYSTEM_HPP
 
 #include "EnergyTerm.hpp"
+#include "NonbondedMethod.hpp"
 #include "forcefield/ForceFieldGeneratorBase.hpp"
 #include "forcefield/BarostatGeneratorBase.hpp"
 
@@ -36,7 +37,14 @@ class SystemGenerator
         edge_lengthes_opt_ = {xlength, ylength, zlength}; // unit of edge length is Nm
     }
 
-    std::unique_ptr<OpenMM::System> generate() const;
+    void set_nonbonded_method(const NonbondedMethod method)
+    {
+        nonbonded_method_ = method;
+    }
+
+    // platform_name is the name of the platform that will run the system, as "CUDA". How
+    // nonbonded forces are calculated depends on it, but the results do not.
+    std::unique_ptr<OpenMM::System> generate(const std::string& platform_name) const;
 
     // name of the term -> how to calculate it
     const std::map<std::string, EnergyTerm>& energy_terms() const noexcept
@@ -53,6 +61,8 @@ class SystemGenerator
 
     // for barostat
     std::optional<std::unique_ptr<BarostatGeneratorBase>> barostat_gen_opt_;
+
+    NonbondedMethod                                       nonbonded_method_ = NonbondedMethod::Auto;
 
     // for EnergyObserver
     std::map<std::string, EnergyTerm>                     energy_terms_;

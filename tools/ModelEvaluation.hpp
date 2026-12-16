@@ -31,10 +31,11 @@ struct Model
     double generate_time; // make the OpenMM::System
 };
 
-// read .toml or .inp (GENESIS) file
-Model load_model(const std::string& input_file);
+// Read .toml or .inp (GENESIS) file. platform_name is the name of the platform that will
+// run the model, which can be different from the one in the file.
+Model load_model(const std::string& input_file, const std::string& platform_name = "Reference");
 // the same, from the contents of a .toml file
-Model load_model(toml::value data);
+Model load_model(toml::value data, const std::string& platform_name = "Reference");
 
 struct Evaluation
 {

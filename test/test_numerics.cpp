@@ -17,7 +17,9 @@
 #include <algorithm>
 #include <cmath>
 #include <fstream>
+#include <map>
 #include <string>
+#include <tuple>
 #include <vector>
 
 namespace
@@ -52,19 +54,27 @@ std::string test_name(const std::string& path)
 
 // ---------------------------------------------------------------------------
 
-class GoldenTest : public testing::TestWithParam<std::string> {};
+// name of the files in test/golden, and the value of `nonbonded` in the input file.
+// The key is not written if the value is empty.
+class GoldenTest : public testing::TestWithParam<std::tuple<std::string, std::string>> {};
 
 TEST_P(GoldenTest, EnergiesAndForces)
 {
     constexpr double tolerance = 1.0e-8; // relative
 
-    const std::string path   = source_dir + "/test/golden/" + GetParam();
+    const auto [name, nonbonded] = GetParam();
+    const std::string path   = source_dir + "/test/golden/" + name;
     const toml::value golden = toml::parse(path + ".toml");
     const auto&       frames = toml::find<toml::array>(golden, "snapshots");
     const std::size_t stride = toml::find<std::size_t>(golden, "force_stride");
     std::ifstream force_file(path + ".f64", std::ios::binary);
 
-    const Model model = load_model(source_dir + "/" + toml::find<std::string>(golden, "input"));
+    const std::string input = source_dir + "/" + toml::find<std::string>(golden, "input");
+    const Model model = nonbonded.empty() ? load_model(input) : [&, &nonbonded = nonbonded]() {
+        toml::value data = toml::parse(input);
+        data.at("simulator")["nonbonded"] = nonbonded;
+        return load_model(data);
+    }();
     const std::vector<Snapshot> snapshots = make_snapshots(model);
     ASSERT_EQ(frames.size(), snapshots.size());
 
@@ -106,11 +116,23 @@ TEST_P(GoldenTest, EnergiesAndForces)
     }
 }
 
-INSTANTIATE_TEST_SUITE_P(Models, GoldenTest, testing::Values(
-        "sh3_AICG2plus", "flexible_local_all_types", "1SRL_genesis",
-        "dna_3SPN2", "dna_3SPN2C", "dna_3SPN2_localize", "dna_3SPN2C_localize",
-        "nucleosome_1kx5", "POPC_flat_membrane_128", "FUS_100_HPS"),
-    [](const auto& info) { return info.param; });
+const auto golden_test_name = [](const auto& info)
+{
+    const auto& [name, nonbonded] = info.param;
+    return nonbonded.empty() ? name : name + "_" + nonbonded;
+};
+
+INSTANTIATE_TEST_SUITE_P(Models, GoldenTest, testing::Combine(
+        testing::Values(
+            "sh3_AICG2plus", "flexible_local_all_types",
+            "dna_3SPN2", "dna_3SPN2C", "dna_3SPN2_localize", "dna_3SPN2C_localize",
+            "nucleosome_1kx5", "POPC_flat_membrane_128", "FUS_100_HPS"),
+        testing::Values("", "direct", "neighborlist")),
+    golden_test_name);
+
+INSTANTIATE_TEST_SUITE_P(GenesisModels, GoldenTest, testing::Combine(
+        testing::Values("1SRL_genesis"), testing::Values("")),
+    golden_test_name);
 
 // ---------------------------------------------------------------------------
 

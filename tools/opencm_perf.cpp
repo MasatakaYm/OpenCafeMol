@@ -371,7 +371,7 @@ std::string measure_terms(OpenMM::Context& context, OpenMM::Integrator& integrat
 
 void run_bench(const Options& opt)
 {
-    const Model model = load_model(opt.input);
+    const Model model = load_model(opt.input, opt.platform);
 
     Timer timer;
     auto integrator = make_integrator(model, opt);
@@ -465,7 +465,7 @@ void run_eval(const Options& opt)
 {
     if(opt.out.empty()) { throw std::runtime_error("[error] eval needs --out"); }
 
-    const Model model = load_model(opt.input);
+    const Model model = load_model(opt.input, opt.platform);
     OpenMM::VerletIntegrator integrator(0.001);
     auto context = make_context(*model.system, integrator, opt);
 
@@ -507,7 +507,7 @@ void run_frames(const Options& opt)
 {
     if(opt.out.empty()) { throw std::runtime_error("[error] frames needs --out"); }
 
-    const Model model = load_model(opt.input);
+    const Model model = load_model(opt.input, opt.platform);
     auto integrator = make_integrator(model, opt);
     auto context    = make_context(*model.system, *integrator, opt);
     start_md(*context, *integrator, model, opt);
@@ -524,7 +524,7 @@ void run_frames(const Options& opt)
 
 void run_check(const Options& opt)
 {
-    const Model model = load_model(opt.input);
+    const Model model = load_model(opt.input, opt.platform);
     auto integrator = make_integrator(model, opt);
     auto context    = make_context(*model.system, *integrator, opt);
     start_md(*context, *integrator, model, opt);
@@ -607,7 +607,7 @@ std::pair<double, double> fit_line(const std::vector<double>& xs, const std::vec
 
 void run_nve(const Options& opt)
 {
-    const Model model = load_model(opt.input);
+    const Model model = load_model(opt.input, opt.platform);
     const double num_particles = static_cast<double>(model.system->getNumParticles());
 
     std::string         header;
@@ -650,7 +650,7 @@ void run_nve(const Options& opt)
 
 void run_nvt(const Options& opt)
 {
-    const Model model = load_model(opt.input);
+    const Model model = load_model(opt.input, opt.platform);
 
     std::string header;
     std::map<std::string, std::vector<double>> means; // of each run

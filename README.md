@@ -28,3 +28,14 @@ $ ./bin/open_cafemol sample/toml_input/sh3_AICG2+.toml # run simulation using to
 $ ./bin/open_cafemol sample/genesis_input/1SRL_cg.inp  # run simulation using genesis interface
 ```
 The result files will be generated in output directory.
+
+## Speed of nonbonded forces
+OpenCafeMol finds the pairs of particles that interact through nonbonded forces in one of two ways. Both give the same energies and forces, but which one is faster depends on the number of particles and on your GPU. By default, OpenCafeMol chooses by the number of pairs on a GPU, and always uses `"neighborlist"` on the CPU platform. To try the other one, write `nonbonded` in the `[simulator]` table of the toml input file.
+```toml
+[simulator]
+nonbonded = "auto" # "auto" (default), "direct" or "neighborlist"
+```
+- `"direct"` checks all pairs in each step. This is usually faster for fewer than about 10,000 particles.
+- `"neighborlist"` keeps a list of the pairs that are close to each other. This is usually faster for larger systems.
+
+In a periodic system, interactions among all particles use a neighbor list in both cases.

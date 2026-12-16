@@ -11,6 +11,7 @@
 #include <memory>
 #include <random>
 #include <set>
+#include <stdexcept>
 #include <string>
 #include <tuple>
 #include <vector>
@@ -175,7 +176,7 @@ TEST_P(NonbondedMethodTest, SameEnergiesAndForces)
     // Two of the five forces are for all particles. They do not have a group.
     force_list forces = make_forces(use_periodic);
     ASSERT_EQ(count_forces_with_groups(forces), 3);
-    rewrite_nonbonded_forces(forces, method);
+    rewrite_nonbonded_forces(forces, method, "Reference");
     if(method == NonbondedMethod::NeighborList) { EXPECT_EQ(count_forces_with_groups(forces), 0); }
     else if(use_periodic)                       { EXPECT_EQ(count_forces_with_groups(forces), 3); }
     else                                        { EXPECT_EQ(count_forces_with_groups(forces), 5); }
@@ -213,7 +214,7 @@ TEST(NonbondedMethod, DifferentCutoffsInOneForceGroup)
     {
         dynamic_cast<CustomNonbondedForce&>(*force).addInteractionGroup(range(0, 30), range(0, 30));
     }
-    rewrite_nonbonded_forces(forces, NonbondedMethod::NeighborList);
+    rewrite_nonbonded_forces(forces, NonbondedMethod::NeighborList, "Reference");
     EXPECT_EQ(count_forces_with_groups(forces), 2);
     EXPECT_NO_THROW(evaluate(std::move(forces), random_positions()));
 }
@@ -228,8 +229,69 @@ TEST(NonbondedMethod, ForceWithoutPairs)
         dynamic_cast<CustomNonbondedForce&>(*forces.front()).addInteractionGroup({}, {});
         const OpenMM::Force* original = forces.front().get();
 
-        rewrite_nonbonded_forces(forces, method);
+        rewrite_nonbonded_forces(forces, method, "Reference");
         ASSERT_EQ(forces.size(), 1u);
         EXPECT_EQ(forces.front().get(), original);
     }
+}
+
+TEST(NonbondedMethod, FromName)
+{
+    EXPECT_EQ(nonbonded_method_from_name("auto"),         NonbondedMethod::Auto);
+    EXPECT_EQ(nonbonded_method_from_name("direct"),       NonbondedMethod::Direct);
+    EXPECT_EQ(nonbonded_method_from_name("neighborlist"), NonbondedMethod::NeighborList);
+    EXPECT_THROW(nonbonded_method_from_name("cell"), std::runtime_error);
+}
+
+// ---------------------------------------------------------------------------
+
+namespace
+{
+
+// Choose the method for a force of all particles and one of `num_charged` particles.
+// Return the number of forces that have interaction groups after that.
+int choose_method(const int num_total, const int num_charged, const bool use_periodic,
+                  const std::string& platform_name = "CUDA")
+{
+    force_list forces;
+    for(const int num : {num_total, num_charged})
+    {
+        auto force = std::make_unique<CustomNonbondedForce>("q1*q2/r");
+        force->addPerParticleParameter("q");
+        for(int i=0; i<num_total; ++i) { force->addParticle({i < num ? 1.0 : nan}); }
+        if(num != num_total) { force->addInteractionGroup(range(0, num), range(0, num)); }
+        force->setNonbondedMethod(use_periodic ? CustomNonbondedForce::CutoffPeriodic
+                                               : CustomNonbondedForce::CutoffNonPeriodic);
+        forces.push_back(std::move(force));
+    }
+    rewrite_nonbonded_forces(forces, NonbondedMethod::Auto, platform_name);
+    EXPECT_EQ(forces.size(), 2u);
+    return count_forces_with_groups(forces);
+}
+
+} // namespace
+
+TEST(NonbondedMethod, ChooseAutomatically)
+{
+    // OpenMM before 8.1 makes a neighbor list even for a small system.
+    const std::string version = OpenMM::Platform::getOpenMMVersion();
+    const bool is_old = version.front() == '7' || version.rfind("8.0", 0) == 0;
+
+    for(const bool use_periodic : {false, true})
+    {
+        // small: one kernel for both
+        EXPECT_EQ(choose_method(2000, 500, use_periodic), ! is_old ? 0 : use_periodic ? 1 : 2);
+
+        // large: neighbor list, but not for a force of few pairs
+        EXPECT_EQ(choose_method(15000, 5000, use_periodic), 0);
+        EXPECT_EQ(choose_method(15000, 1000, use_periodic), 1);
+    }
+    // middle: no neighbor list. The box needs one to keep molecules in it
+    EXPECT_EQ(choose_method(5000, 3000, false), 2);
+    EXPECT_EQ(choose_method(5000, 3000, true),  1);
+
+    // CPUs: always a neighbor list
+    EXPECT_EQ(choose_method( 1000,  500, false, "CPU"), 0);
+    EXPECT_EQ(choose_method( 5000, 3000, false, "CPU"), 0);
+    EXPECT_EQ(choose_method(15000, 1000, true,  "CPU"), 0);
 }

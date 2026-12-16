@@ -4,9 +4,11 @@
 #include <fmt/core.h>
 
 #include <algorithm>
+#include <cstdio>
 #include <map>
+#include <optional>
 #include <set>
-#include <string>
+#include <stdexcept>
 #include <utility>
 
 // OpenMM calculates a CustomNonbondedForce in one of two ways.
@@ -293,10 +295,61 @@ double count_pairs(const CustomNonbondedForce& force)
     return num_pairs;
 }
 
+// OpenMM 8.1 and later check all pairs in the shared kernel if the system is small.
+bool is_too_small_for_list(const int num_particles)
+{
+    int major = 0, minor = 0;
+    std::sscanf(OpenMM::Platform::getOpenMMVersion().c_str(), "%d.%d", &major, &minor);
+    return num_particles <= 2000 && (major > 8 || (major == 8 && minor >= 1));
+}
+
+// Choose the method that is expected to be the fastest, or return nullopt to keep
+// the forces as they are. The limits are for an RTX 5090, see benchmark/RESULTS.md.
+std::optional<NonbondedMethod> choose_method(
+    const std::vector<CustomNonbondedForce*>& forces, const std::string& platform_name)
+{
+    constexpr double min_pairs_for_list = 80.0e6;
+    constexpr double min_pairs_to_share = 10.0e6;
+
+    // On CPUs, a neighbor list is faster even for small systems. This platform does not
+    // accept forces of different exclusions, either.
+    if(platform_name == "CPU") { return NonbondedMethod::NeighborList; }
+
+    if(is_too_small_for_list(forces.front()->getNumParticles()))
+    {
+        return NonbondedMethod::NeighborList; // only to share the kernel
+    }
+
+    double num_pairs           = 0.0;
+    double num_pairs_in_groups = 0.0; // of the forces that have interaction groups
+    for(const auto* force : forces)
+    {
+        const double num = count_pairs(*force);
+        num_pairs += num;
+        if(force->getNumInteractionGroups() != 0) { num_pairs_in_groups += num; }
+    }
+    if(num_pairs < min_pairs_for_list) { return NonbondedMethod::Direct; }
+
+    // The other forces use a neighbor list. Adding a few pairs to it is slower.
+    if(num_pairs_in_groups < min_pairs_to_share) { return std::nullopt; }
+
+    return NonbondedMethod::NeighborList;
+}
+
 } // namespace
 
+NonbondedMethod nonbonded_method_from_name(const std::string& name)
+{
+    if(name == "auto")         { return NonbondedMethod::Auto; }
+    if(name == "direct")       { return NonbondedMethod::Direct; }
+    if(name == "neighborlist") { return NonbondedMethod::NeighborList; }
+
+    throw std::runtime_error("[error] unknown method \"" + name + "\" for nonbonded forces."
+            " \"auto\", \"direct\" or \"neighborlist\" is expected.");
+}
+
 void rewrite_nonbonded_forces(std::vector<std::unique_ptr<OpenMM::Force>>& forces,
-                              const NonbondedMethod method)
+                              NonbondedMethod method, const std::string& platform_name)
 {
     // Keep a force by which no particles interact. Its cutoff can be zero, and that
     // is an error in the shared kernel.
@@ -307,6 +360,16 @@ void rewrite_nonbonded_forces(std::vector<std::unique_ptr<OpenMM::Force>>& force
         if(ptr != nullptr && count_pairs(*ptr) != 0.0) { nonbonded.push_back(ptr); }
     }
     if(nonbonded.empty()) { return; }
+
+    if(method == NonbondedMethod::Auto)
+    {
+        const std::optional<NonbondedMethod> chosen = choose_method(nonbonded, platform_name);
+        log_info("    nonbonded method              : {}",
+                 ! chosen                             ? "neighborlist, except for forces of few pairs" :
+                 *chosen == NonbondedMethod::Direct   ? "direct" : "neighborlist");
+        if( ! chosen) { return; }
+        method = *chosen;
+    }
 
     if(method == NonbondedMethod::Direct)
     {

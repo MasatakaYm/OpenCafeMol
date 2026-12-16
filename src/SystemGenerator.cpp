@@ -18,7 +18,7 @@ void SystemGenerator::add_ff_generator(std::unique_ptr<ForceFieldGeneratorBase>&
     ff_gen_ptrs_.push_back(std::move(ff_gen_ptr));
 }
 
-std::unique_ptr<OpenMM::System> SystemGenerator::generate() const
+std::unique_ptr<OpenMM::System> SystemGenerator::generate(const std::string& platform_name) const
 {
     std::unique_ptr system_ptr = std::make_unique<OpenMM::System>();
 
@@ -48,11 +48,16 @@ std::unique_ptr<OpenMM::System> SystemGenerator::generate() const
 
     // set forcefields
     log_info("generating forcefields...");
+    std::vector<std::unique_ptr<OpenMM::Force>> forces;
     for(auto& ff_gen_ptr : ff_gen_ptrs_)
     {
-        std::unique_ptr<OpenMM::Force> ff_ptr = ff_gen_ptr->generate();
-        ff_ptr->setForceGroup(energy_terms_.at(ff_gen_ptr->term_names().front()).group_id);
-        system_ptr->addForce(ff_ptr.release());
+        forces.push_back(ff_gen_ptr->generate());
+        forces.back()->setForceGroup(energy_terms_.at(ff_gen_ptr->term_names().front()).group_id);
+    }
+    rewrite_nonbonded_forces(forces, nonbonded_method_, platform_name);
+    for(auto& force : forces)
+    {
+        system_ptr->addForce(force.release());
     }
 
     // set barostat

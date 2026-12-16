@@ -11,7 +11,7 @@ Simulator::Simulator(
     std::vector<std::unique_ptr<ObserverBase>>& observers,
     bool energy_minimization,
     bool output_progress)
-    : system_ptr_(system_gen.generate().release()),
+    : system_ptr_(system_gen.generate(platform.getName()).release()),
       integrator_gen_ptr_(std::move(integrator_gen_ptr)),
       integrator_ptr_(integrator_gen_ptr_->generate().release()),
       context_(*system_ptr_, *integrator_ptr_, platform, platform_properties),

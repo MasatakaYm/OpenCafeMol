@@ -34,7 +34,7 @@ class Timer
     std::chrono::steady_clock::time_point start_;
 };
 
-Model load_genesis_model(const std::string& input_file)
+Model load_genesis_model(const std::string& input_file, const std::string& platform_name)
 {
     Model model;
     Timer timer;
@@ -51,7 +51,7 @@ Model load_genesis_model(const std::string& input_file)
     model.energy_terms   = system_gen.energy_terms();
     model.read_time = timer.lap();
 
-    model.system = system_gen.generate();
+    model.system = system_gen.generate(platform_name);
     model.generate_time = timer.lap();
 
     return model;
@@ -86,7 +86,7 @@ class NormalGenerator
 
 } // namespace
 
-Model load_model(const std::string& input_file)
+Model load_model(const std::string& input_file, const std::string& platform_name)
 {
     const std::string suffix = Utility::get_file_suffix(input_file);
     if(suffix == ".toml")
@@ -95,17 +95,17 @@ Model load_model(const std::string& input_file)
         toml::value data = toml::parse(input_file);
         const double parse_time = timer.lap();
 
-        Model model = load_model(std::move(data));
+        Model model = load_model(std::move(data), platform_name);
         model.parse_time += parse_time;
         return model;
     }
-    if(suffix == ".inp") { return load_genesis_model(input_file); }
+    if(suffix == ".inp") { return load_genesis_model(input_file, platform_name); }
 
     throw std::runtime_error(
             "[error] unknown input file type \"" + input_file + "\". .toml or .inp is expected.");
 }
 
-Model load_model(toml::value data)
+Model load_model(toml::value data, const std::string& platform_name)
 {
     Model model;
     Timer timer;
@@ -121,7 +121,7 @@ Model load_model(toml::value data)
         toml::find_or<bool>(data, "simulator", "energy_minimization", false);
     model.read_time = timer.lap();
 
-    model.system = system_gen.generate();
+    model.system = system_gen.generate(platform_name);
     model.generate_time = timer.lap();
 
     return model;
