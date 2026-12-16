@@ -4,6 +4,8 @@ Scripts to compare two builds of OpenCafeMol: how fast they are, and whether the
 energies and forces. They use `opencm_perf`, which is built with OpenCafeMol in
 `build/tools/`, and need Python 3.11 or later with NumPy and SciPy.
 
+[RESULTS.md](RESULTS.md) has the results of earlier changes.
+
 Build the version before your change in another directory, and give both programs to `run.py`.
 
 ```bash
