@@ -65,6 +65,17 @@ endif()
 
 message(STATUS "optimization flags are ${OPEN_AICG2PLUS_OPTIMIZATION_FLAGS}")
 
+# The flags above are only for this repository. Without a build type, toml11 and
+# fmt would be compiled without optimization, which makes the start-up slow.
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+    if(DEBUG)
+        set(CMAKE_BUILD_TYPE Debug   CACHE STRING "build type" FORCE)
+    else()
+        set(CMAKE_BUILD_TYPE Release CACHE STRING "build type" FORCE)
+    endif()
+endif()
+message(STATUS "build type is ${CMAKE_BUILD_TYPE}")
+
 # =============================================================================
 # debugger flags
 
