@@ -1,0 +1,67 @@
+# energies in kJ/mol. forces in kJ/mol/nm are in the .f64 file (raw double).
+input        = "test/input/dna_3SPN2C_localize.toml"
+revision     = "8e05a92e09c6"
+openmm       = "8.2"
+platform     = "Reference"
+particles    = 190
+force_stride = 1
+
+[[snapshots]]
+name      = "initial"
+total     = -6.1802152457900854e+02
+force_rms = 5.9098183251502618e+01
+[snapshots.terms]
+"3SPN2CBasePairLocal (A-T)"      = -2.2005539166936370e+02
+"3SPN2CBasePairLocal (G-C)"      = -2.9058247492170943e+02
+"3SPN2CCrossStackingLocal (A-T)" = -2.6907340338427652e+01
+"3SPN2CCrossStackingLocal (C-G)" = -2.6991361931254712e+01
+"3SPN2CCrossStackingLocal (G-C)" = -2.7128546822029787e+01
+"3SPN2CCrossStackingLocal (T-A)" = -2.6356408896223233e+01
+
+[[snapshots]]
+name      = "perturbed_0.02nm"
+total     = -3.7691774441837288e+02
+force_rms = 2.8926075310321488e+02
+[snapshots.terms]
+"3SPN2CBasePairLocal (A-T)"      = -1.6369741698633692e+02
+"3SPN2CBasePairLocal (G-C)"      = -1.3699097035310817e+02
+"3SPN2CCrossStackingLocal (A-T)" = -2.0996285291243613e+01
+"3SPN2CCrossStackingLocal (C-G)" = -1.9548448377396820e+01
+"3SPN2CCrossStackingLocal (G-C)" = -1.7049055784888616e+01
+"3SPN2CCrossStackingLocal (T-A)" = -1.8635567625398760e+01
+
+[[snapshots]]
+name      = "perturbed_0.05nm"
+total     = 1.8982308077193238e+02
+force_rms = 1.2543605352485938e+03
+[snapshots.terms]
+"3SPN2CBasePairLocal (A-T)"      = -4.1184497227586192e+01
+"3SPN2CBasePairLocal (G-C)"      = 2.7459245655241898e+02
+"3SPN2CCrossStackingLocal (A-T)" = -9.7701913034899270e+00
+"3SPN2CCrossStackingLocal (C-G)" = -1.4080101218119840e+01
+"3SPN2CCrossStackingLocal (G-C)" = -9.0256454031538915e+00
+"3SPN2CCrossStackingLocal (T-A)" = -1.0708940628136780e+01
+
+[[snapshots]]
+name      = "compressed_0.9"
+total     = 1.7338831986585651e+03
+force_rms = 3.2070745311007436e+03
+[snapshots.terms]
+"3SPN2CBasePairLocal (A-T)"      = 5.7487638003611426e+02
+"3SPN2CBasePairLocal (G-C)"      = 1.2685852281822933e+03
+"3SPN2CCrossStackingLocal (A-T)" = -2.6333690535711909e+01
+"3SPN2CCrossStackingLocal (C-G)" = -3.0120086395217065e+01
+"3SPN2CCrossStackingLocal (G-C)" = -2.7776256205752794e+01
+"3SPN2CCrossStackingLocal (T-A)" = -2.5348376423160879e+01
+
+[[snapshots]]
+name      = "expanded_2.5"
+total     = -4.2117537902326837e-05
+force_rms = 1.8533484699275308e-05
+[snapshots.terms]
+"3SPN2CBasePairLocal (A-T)"      = -6.6019885858309978e-06
+"3SPN2CBasePairLocal (G-C)"      = -3.5515447580098758e-05
+"3SPN2CCrossStackingLocal (A-T)" = -5.7731597280508140e-15
+"3SPN2CCrossStackingLocal (C-G)" = -9.9716901402757685e-11
+"3SPN2CCrossStackingLocal (G-C)" = -9.3258734068513149e-15
+"3SPN2CCrossStackingLocal (T-A)" = -2.0043966486582576e-12

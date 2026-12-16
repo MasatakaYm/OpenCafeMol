@@ -12,3 +12,11 @@ set_target_properties(test_read_toml_ff_generator PROPERTIES
 
 include(GoogleTest)
 gtest_discover_tests(test_read_toml_ff_generator)
+
+# Tests of energies and forces. Built without -Ofast to keep the checks for NaN.
+add_executable(test_numerics test_numerics.cpp)
+target_link_libraries(test_numerics PRIVATE opencm_evaluation GTest::gtest_main)
+target_compile_definitions(test_numerics PRIVATE OPENCM_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
+target_compile_options(test_numerics PRIVATE -Wall -O2)
+
+gtest_discover_tests(test_numerics)

@@ -1,0 +1,47 @@
+# energies in kJ/mol. forces in kJ/mol/nm are in the .f64 file (raw double).
+input        = "sample/toml_input/POPC_flat_membrane_128.toml"
+revision     = "8e05a92e09c6"
+openmm       = "8.2"
+platform     = "Reference"
+particles    = 640
+force_stride = 1
+
+[[snapshots]]
+name      = "initial"
+total     = -5.6162408911045850e+03
+force_rms = 8.5233490662978060e+00
+[snapshots.terms]
+"HarmonicAngle"                  = 3.4328445719352313e-04
+"HarmonicBond"                   = 2.2417964693807126e-25
+"WeeksChandlerAndersen"          = 4.8039055400295183e-08
+"iSoLFAttractive"                = -5.6162412344370814e+03
+
+[[snapshots]]
+name      = "perturbed_0.02nm"
+total     = -5.4200499645738946e+03
+force_rms = 3.3151063850338758e+01
+[snapshots.terms]
+"HarmonicAngle"                  = 3.7556937277816012e+01
+"HarmonicBond"                   = 1.4417897076114210e+02
+"WeeksChandlerAndersen"          = 7.8848766523884244e+00
+"iSoLFAttractive"                = -5.6096707492652413e+03
+
+[[snapshots]]
+name      = "perturbed_0.05nm"
+total     = -4.3496161426149120e+03
+force_rms = 9.3160688989800335e+01
+[snapshots.terms]
+"HarmonicAngle"                  = 2.2152353943712458e+02
+"HarmonicBond"                   = 7.9085234061056815e+02
+"WeeksChandlerAndersen"          = 2.4029212356908758e+02
+"iSoLFAttractive"                = -5.6022841462316919e+03
+
+[[snapshots]]
+name      = "compressed_0.9"
+total     = -5.0919603474282685e+03
+force_rms = 5.9221100196983528e+01
+[snapshots.terms]
+"HarmonicAngle"                  = 4.3234374692696910e+01
+"HarmonicBond"                   = 5.4938254880822865e+02
+"WeeksChandlerAndersen"          = 4.9866189969319498e+02
+"iSoLFAttractive"                = -6.1832391706223889e+03

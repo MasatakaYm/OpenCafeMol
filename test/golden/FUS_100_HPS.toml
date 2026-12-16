@@ -1,0 +1,47 @@
+# energies in kJ/mol. forces in kJ/mol/nm are in the .f64 file (raw double).
+input        = "sample/toml_input/FUS_100_HPS.toml"
+revision     = "8e05a92e09c6"
+openmm       = "8.2"
+platform     = "Reference"
+particles    = 16300
+force_stride = 9
+
+[[snapshots]]
+name      = "initial"
+total     = 1.3000371001288950e+08
+force_rms = 7.6962002583121890e+06
+[snapshots.terms]
+"DebyeHuckel"                    = -6.7292378036338690e+01
+"HarmonicBond"                   = 2.1892626797149758e+05
+"LennardJonesAttractive"         = -2.2307433934304700e+04
+"LennardJonesRepulsive"          = 1.2980715847123034e+08
+
+[[snapshots]]
+name      = "perturbed_0.02nm"
+total     = 4.9349263340394944e+08
+force_rms = 1.0501831994735257e+08
+[snapshots.terms]
+"DebyeHuckel"                    = -6.7147881299753337e+01
+"HarmonicBond"                   = 8.4583531123333483e+05
+"LennardJonesAttractive"         = -2.2279956923086618e+04
+"LennardJonesRepulsive"          = 4.9266914519752049e+08
+
+[[snapshots]]
+name      = "perturbed_0.05nm"
+total     = 8.0117357639668411e+10
+force_rms = 5.0709467838497742e+10
+[snapshots.terms]
+"DebyeHuckel"                    = -6.9520583039765015e+01
+"HarmonicBond"                   = 4.1199541572741298e+06
+"LennardJonesAttractive"         = -2.2175925334127009e+04
+"LennardJonesRepulsive"          = 8.0113259930957062e+10
+
+[[snapshots]]
+name      = "compressed_0.9"
+total     = 1.4502250331394477e+09
+force_rms = 3.4116083333620012e+08
+[snapshots.terms]
+"DebyeHuckel"                    = -8.0940066981914271e+01
+"HarmonicBond"                   = 1.3002820427361368e+06
+"LennardJonesAttractive"         = -3.0232865617488536e+04
+"LennardJonesRepulsive"          = 1.4489550649023962e+09

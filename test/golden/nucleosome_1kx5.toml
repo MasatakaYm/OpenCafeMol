@@ -1,0 +1,137 @@
+# energies in kJ/mol. forces in kJ/mol/nm are in the .f64 file (raw double).
+input        = "sample/toml_input/nucleosome_1kx5.toml"
+revision     = "8e05a92e09c6"
+openmm       = "8.2"
+platform     = "Reference"
+particles    = 1860
+force_stride = 1
+
+[[snapshots]]
+name      = "initial"
+total     = -3.4078508819655828e+04
+force_rms = 9.4789006360123594e+01
+[snapshots.terms]
+"3SPN2BaseStacking"              = -3.7097130811486718e+03
+"3SPN2Bond"                      = 7.8242605670262577e+01
+"3SPN2CBasePair (A-T)"           = -1.2313612211615819e+03
+"3SPN2CBasePair (G-C)"           = -1.0818184614573727e+03
+"3SPN2CCrossStacking (A-T)"      = -1.6348880036508319e+02
+"3SPN2CCrossStacking (C-G)"      = -8.8265158701554213e+01
+"3SPN2CCrossStacking (G-C)"      = -1.0988929219141944e+02
+"3SPN2CCrossStacking (T-A)"      = -1.6957387929740307e+02
+"3SPN2ExcludedVolume"            = 3.4222240108693542e+00
+"CosineDihedral"                 = 1.4231537211333880e+01
+"DebyeHuckel"                    = -9.3937163765369507e+02
+"ExcludedVolume"                 = 6.3810520146403547e+01
+"FlexibleLocalAngle"             = 6.6953028329769506e+02
+"FlexibleLocalDihedral"          = 9.7309405314172420e+02
+"GaussianBond"                   = -8.9647428391894591e+03
+"GaussianDihedral"               = -1.1496693033454852e+04
+"GoContact"                      = -7.9207635042197435e+03
+"HarmonicAngle"                  = 2.7555241406527807e+02
+"HarmonicBond"                   = 5.7469744213125260e+00
+"PDNS"                           = -2.8645852277985620e+02
+
+[[snapshots]]
+name      = "perturbed_0.02nm"
+total     = 2.9988826260515318e+04
+force_rms = 8.4709242930099845e+03
+[snapshots.terms]
+"3SPN2BaseStacking"              = 5.7199433908771098e+03
+"3SPN2Bond"                      = 1.6595046278696975e+03
+"3SPN2CBasePair (A-T)"           = -4.0686325075715746e+02
+"3SPN2CBasePair (G-C)"           = -4.2306184258727876e+02
+"3SPN2CCrossStacking (A-T)"      = -1.2153951001817802e+02
+"3SPN2CCrossStacking (C-G)"      = -6.8519174133707665e+01
+"3SPN2CCrossStacking (G-C)"      = -8.0682970848794653e+01
+"3SPN2CCrossStacking (T-A)"      = -1.3379166818897716e+02
+"3SPN2ExcludedVolume"            = 1.0802644092148851e+01
+"CosineDihedral"                 = 3.6454491745423752e+01
+"DebyeHuckel"                    = -9.4424640044524801e+02
+"ExcludedVolume"                 = 1.0376021487797608e+02
+"FlexibleLocalAngle"             = 1.5413318872134346e+03
+"FlexibleLocalDihedral"          = 1.0083246164059193e+03
+"GaussianBond"                   = -4.1482537926720552e+03
+"GaussianDihedral"               = -9.7403537665651493e+03
+"GoContact"                      = -6.9641616159837313e+03
+"HarmonicAngle"                  = 5.1310497962714862e+03
+"HarmonicBond"                   = 3.8074012787501291e+04
+"PDNS"                           = -2.6488420413889480e+02
+
+[[snapshots]]
+name      = "perturbed_0.05nm"
+total     = 2.4571345016646329e+06
+force_rms = 1.8007310289360203e+06
+[snapshots.terms]
+"3SPN2BaseStacking"              = 1.2044846453349255e+06
+"3SPN2Bond"                      = 4.2455261843798820e+04
+"3SPN2CBasePair (A-T)"           = 1.2717842335262751e+04
+"3SPN2CBasePair (G-C)"           = 9.0475620776649809e+05
+"3SPN2CCrossStacking (A-T)"      = -6.6014623905524758e+01
+"3SPN2CCrossStacking (C-G)"      = -3.6748616629635208e+01
+"3SPN2CCrossStacking (G-C)"      = -3.7866181250175870e+01
+"3SPN2CCrossStacking (T-A)"      = -6.7313463507627873e+01
+"3SPN2ExcludedVolume"            = 9.0916229135261361e+01
+"CosineDihedral"                 = 1.4744532030350510e+02
+"DebyeHuckel"                    = -9.4730812854147916e+02
+"ExcludedVolume"                 = 2.3561681401418409e+03
+"FlexibleLocalAngle"             = 5.8076857060823595e+03
+"FlexibleLocalDihedral"          = 1.2213368321904347e+03
+"GaussianBond"                   = -2.0413993129992587e+03
+"GaussianDihedral"               = -5.9870183768622301e+03
+"GoContact"                      = 2.9580074707649386e+04
+"HarmonicAngle"                  = 2.8197282242698358e+04
+"HarmonicBond"                   = 2.3465764270913109e+05
+"PDNS"                           = -1.5433879948785108e+02
+
+[[snapshots]]
+name      = "compressed_0.9"
+total     = 2.2384803668725659e+05
+force_rms = 3.4155434725966137e+04
+[snapshots.terms]
+"3SPN2BaseStacking"              = 8.4745428242503229e+04
+"3SPN2Bond"                      = 6.7903845519720107e+03
+"3SPN2CBasePair (A-T)"           = 1.6742874486638357e+04
+"3SPN2CBasePair (G-C)"           = 1.4705921983746099e+04
+"3SPN2CCrossStacking (A-T)"      = -1.5602029935725324e+02
+"3SPN2CCrossStacking (C-G)"      = -8.6595480943378149e+01
+"3SPN2CCrossStacking (G-C)"      = -1.0545836854307058e+02
+"3SPN2CCrossStacking (T-A)"      = -1.5460846471709638e+02
+"3SPN2ExcludedVolume"            = 1.9072977675179416e+02
+"CosineDihedral"                 = 3.7078665166105623e+01
+"DebyeHuckel"                    = -1.2176276420180445e+03
+"ExcludedVolume"                 = 3.5201702371937250e+02
+"FlexibleLocalAngle"             = 1.6750468786209306e+03
+"FlexibleLocalDihedral"          = 1.0081742890045141e+03
+"GaussianBond"                   = -1.0328043742277357e+03
+"GaussianDihedral"               = -9.5404423406386522e+03
+"GoContact"                      = 1.2981620167756308e+04
+"HarmonicAngle"                  = 5.3745475635011762e+03
+"HarmonicBond"                   = 9.1782718805023906e+04
+"PDNS"                           = -2.4494877670198133e+02
+
+[[snapshots]]
+name      = "expanded_2.5"
+total     = 9.5452022583938241e+07
+force_rms = 5.0268110388808424e+05
+[snapshots.terms]
+"3SPN2BaseStacking"              = -5.5335258593235495e-04
+"3SPN2Bond"                      = 8.0850503229908213e+07
+"3SPN2CBasePair (A-T)"           = -6.9310590497147109e-05
+"3SPN2CBasePair (G-C)"           = -1.5117314805831609e-04
+"3SPN2CCrossStacking (A-T)"      = -9.4639107758194541e-14
+"3SPN2CCrossStacking (C-G)"      = -7.4910062601031303e-13
+"3SPN2CCrossStacking (G-C)"      = -2.9590892984455290e-12
+"3SPN2CCrossStacking (T-A)"      = -1.9731275529546672e-12
+"3SPN2ExcludedVolume"            = 0.0000000000000000e+00
+"CosineDihedral"                 = 1.4231537211333871e+01
+"DebyeHuckel"                    = -6.8396305364396355e+01
+"ExcludedVolume"                 = 1.8874883441625707e-04
+"FlexibleLocalAngle"             = 6.6953028329769472e+02
+"FlexibleLocalDihedral"          = 9.7309405314172432e+02
+"GaussianBond"                   = 0.0000000000000000e+00
+"GaussianDihedral"               = -1.1496693033454852e+04
+"GoContact"                      = -4.3002925527601352e+00
+"HarmonicAngle"                  = 2.7555241406527762e+02
+"HarmonicBond"                   = 1.4611156335958829e+07
+"PDNS"                           = -4.8355287290966472e-08

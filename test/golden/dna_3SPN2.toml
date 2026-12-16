@@ -1,0 +1,97 @@
+# energies in kJ/mol. forces in kJ/mol/nm are in the .f64 file (raw double).
+input        = "sample/toml_input/dna_3SPN2.toml"
+revision     = "8e05a92e09c6"
+openmm       = "8.2"
+platform     = "Reference"
+particles    = 190
+force_stride = 1
+
+[[snapshots]]
+name      = "initial"
+total     = -2.2618463154103606e+03
+force_rms = 2.4232508775238242e+00
+[snapshots.terms]
+"3SPN2BasePair (A-T)"            = -2.6808653917943911e+02
+"3SPN2BasePair (G-C)"            = -3.3888298746840735e+02
+"3SPN2BaseStacking"              = -8.2074977082980342e+02
+"3SPN2Bond"                      = 8.3943695641967783e-03
+"3SPN2CrossStacking (A-T)"       = -3.8975999765438736e+01
+"3SPN2CrossStacking (C-G)"       = -4.3448017765337205e+01
+"3SPN2CrossStacking (G-C)"       = -3.8560989906952813e+01
+"3SPN2CrossStacking (T-A)"       = -3.9376974139127697e+01
+"3SPN2ExcludedVolume"            = 0.0000000000000000e+00
+"DebyeHuckel"                    = 4.6206087235805889e+01
+"GaussianDihedral"               = -7.1998266687147907e+02
+"HarmonicAngle"                  = 3.1489102547516000e-03
+
+[[snapshots]]
+name      = "perturbed_0.02nm"
+total     = 7.6950345326002673e+02
+force_rms = 5.7356721629484427e+03
+[snapshots.terms]
+"3SPN2BasePair (A-T)"            = -2.0260204454463371e+02
+"3SPN2BasePair (G-C)"            = -1.5855648757287688e+02
+"3SPN2BaseStacking"              = 1.1184628704638578e+03
+"3SPN2Bond"                      = 2.3076340106772312e+02
+"3SPN2CrossStacking (A-T)"       = -3.2953396075541150e+01
+"3SPN2CrossStacking (C-G)"       = -2.7715794114633056e+01
+"3SPN2CrossStacking (G-C)"       = -3.0123924474560056e+01
+"3SPN2CrossStacking (T-A)"       = -2.8134711256305351e+01
+"3SPN2ExcludedVolume"            = 1.6808163544406041e-01
+"DebyeHuckel"                    = 4.6002574574249067e+01
+"GaussianDihedral"               = -6.6545062223349260e+02
+"HarmonicAngle"                  = 5.1964350579079542e+02
+
+[[snapshots]]
+name      = "perturbed_0.05nm"
+total     = 3.4280879793675877e+06
+force_rms = 2.0365227406361409e+07
+[snapshots.terms]
+"3SPN2BasePair (A-T)"            = 6.3790097931662089e+01
+"3SPN2BasePair (G-C)"            = 3.3993819358579236e+02
+"3SPN2BaseStacking"              = 3.4195198878926844e+06
+"3SPN2Bond"                      = 5.1394187575996912e+03
+"3SPN2CrossStacking (A-T)"       = -1.6330025361786433e+01
+"3SPN2CrossStacking (C-G)"       = -1.9346297465069611e+01
+"3SPN2CrossStacking (G-C)"       = -1.2793848334719989e+01
+"3SPN2CrossStacking (T-A)"       = -1.5414125286818159e+01
+"3SPN2ExcludedVolume"            = 2.6285441470120929e+00
+"DebyeHuckel"                    = 4.7245665709343172e+01
+"GaussianDihedral"               = -4.6080121405292613e+02
+"HarmonicAngle"                  = 3.4997557264301913e+03
+
+[[snapshots]]
+name      = "compressed_0.9"
+total     = 1.9058562014126579e+04
+force_rms = 2.6563209405479229e+04
+[snapshots.terms]
+"3SPN2BasePair (A-T)"            = 1.4304032524192457e+03
+"3SPN2BasePair (G-C)"            = 1.5456433866018156e+03
+"3SPN2BaseStacking"              = 1.4928253489108969e+04
+"3SPN2Bond"                      = 1.1586838524741652e+03
+"3SPN2CrossStacking (A-T)"       = -3.5547245114075523e+01
+"3SPN2CrossStacking (C-G)"       = -4.2045781971587616e+01
+"3SPN2CrossStacking (G-C)"       = -3.7246957007718194e+01
+"3SPN2CrossStacking (T-A)"       = -3.5501136962619604e+01
+"3SPN2ExcludedVolume"            = 2.3586296300855189e+01
+"DebyeHuckel"                    = 6.1771077210540625e+01
+"GaussianDihedral"               = -6.6128211810404935e+02
+"HarmonicAngle"                  = 7.2184389917103817e+02
+
+[[snapshots]]
+name      = "expanded_2.5"
+total     = 1.5265902854638191e+07
+force_rms = 6.5875157427228976e+05
+[snapshots.terms]
+"3SPN2BasePair (A-T)"            = -9.7457444279454032e-06
+"3SPN2BasePair (G-C)"            = -4.2229556728635752e-05
+"3SPN2BaseStacking"              = -7.1183287049692012e-05
+"3SPN2Bond"                      = 1.5266621405341692e+07
+"3SPN2CrossStacking (A-T)"       = -3.5527136788005009e-15
+"3SPN2CrossStacking (C-G)"       = -3.0593305666570814e-12
+"3SPN2CrossStacking (G-C)"       = -9.9920072216264089e-15
+"3SPN2CrossStacking (T-A)"       = -4.3320902420873608e-13
+"3SPN2ExcludedVolume"            = 0.0000000000000000e+00
+"DebyeHuckel"                    = 1.4289376180223294e+00
+"GaussianDihedral"               = -7.1998266687147907e+02
+"HarmonicAngle"                  = 3.1489102547525155e-03

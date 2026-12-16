@@ -1,0 +1,72 @@
+# energies in kJ/mol. forces in kJ/mol/nm are in the .f64 file (raw double).
+input        = "sample/toml_input/sh3_AICG2+.toml"
+revision     = "8e05a92e09c6"
+openmm       = "8.2"
+platform     = "Reference"
+particles    = 56
+force_stride = 1
+
+[[snapshots]]
+name      = "initial"
+total     = -1.1284571492299388e+03
+force_rms = 6.1364537339500394e+01
+[snapshots.terms]
+"ExcludedVolume"                 = 1.0670795196850009e-02
+"FlexibleLocalAngle"             = 5.4562333224715758e+01
+"FlexibleLocalDihedral"          = 4.7005164874476783e+01
+"GaussianBond"                   = -5.8858000654593820e+02
+"GaussianDihedral"               = -1.7062853701570882e+02
+"GoContact"                      = -4.7082677456493860e+02
+"HarmonicBond"                   = 2.2576914486024349e-09
+
+[[snapshots]]
+name      = "perturbed_0.02nm"
+total     = 1.7788585778629613e+03
+force_rms = 4.3913958449862430e+03
+[snapshots.terms]
+"ExcludedVolume"                 = 1.3748827572547615e-02
+"FlexibleLocalAngle"             = 7.3358681870930354e+01
+"FlexibleLocalDihedral"          = 4.4579493382219042e+01
+"GaussianBond"                   = -2.2228023415215770e+02
+"GaussianDihedral"               = -1.3247912763064042e+02
+"GoContact"                      = -3.5822198849968930e+02
+"HarmonicBond"                   = 2.3738880040647264e+03
+
+[[snapshots]]
+name      = "perturbed_0.05nm"
+total     = 1.0117822588609202e+04
+force_rms = 9.0403324875146336e+03
+[snapshots.terms]
+"ExcludedVolume"                 = 1.6346717141983158e-02
+"FlexibleLocalAngle"             = 1.6948309496588897e+02
+"FlexibleLocalDihedral"          = 5.6075408071296167e+01
+"GaussianBond"                   = -9.7596754187613342e+01
+"GaussianDihedral"               = -6.2164110808763631e+01
+"GoContact"                      = -4.9648356176158472e+01
+"HarmonicBond"                   = 1.0101656960027411e+04
+
+[[snapshots]]
+name      = "compressed_0.9"
+total     = 6.2408885506906536e+03
+force_rms = 5.9898721059880181e+03
+[snapshots.terms]
+"ExcludedVolume"                 = 8.8379272910507345e-02
+"FlexibleLocalAngle"             = 6.7786934132100967e+01
+"FlexibleLocalDihedral"          = 5.0009717682952306e+01
+"GaussianBond"                   = -3.5725126946778538e+01
+"GaussianDihedral"               = -1.0796678847140149e+02
+"GoContact"                      = 6.5090201171593003e+02
+"HarmonicBond"                   = 5.6157934233049409e+03
+
+[[snapshots]]
+name      = "expanded_2.5"
+total     = 8.3405272660145990e+05
+force_rms = 5.8942268708054158e+04
+[snapshots.terms]
+"ExcludedVolume"                 = 0.0000000000000000e+00
+"FlexibleLocalAngle"             = 5.4562333224715765e+01
+"FlexibleLocalDihedral"          = 4.7005164874476783e+01
+"GaussianBond"                   = 0.0000000000000000e+00
+"GaussianDihedral"               = -1.7062853701570882e+02
+"GoContact"                      = -2.5672378050440331e-01
+"HarmonicBond"                   = 8.3412204436415713e+05

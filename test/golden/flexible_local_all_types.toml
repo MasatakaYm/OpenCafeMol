@@ -1,0 +1,47 @@
+# energies in kJ/mol. forces in kJ/mol/nm are in the .f64 file (raw double).
+input        = "test/input/flexible_local_all_types.toml"
+revision     = "8e05a92e09c6"
+openmm       = "8.2"
+platform     = "Reference"
+particles    = 103
+force_stride = 1
+
+[[snapshots]]
+name      = "initial"
+total     = 2.4628380895655932e+03
+force_rms = 6.8412564119876890e+02
+[snapshots.terms]
+"FlexibleLocalAngle"             = 2.1544677140486688e+03
+"FlexibleLocalDihedral"          = 3.0837037551692498e+02
+
+[[snapshots]]
+name      = "perturbed_0.02nm"
+total     = 2.5006842594223776e+03
+force_rms = 5.9511009416853494e+02
+[snapshots.terms]
+"FlexibleLocalAngle"             = 2.2002979094087286e+03
+"FlexibleLocalDihedral"          = 3.0038635001364963e+02
+
+[[snapshots]]
+name      = "perturbed_0.05nm"
+total     = 2.1443071149276029e+03
+force_rms = 6.4102007561433015e+02
+[snapshots.terms]
+"FlexibleLocalAngle"             = 1.8248052164578116e+03
+"FlexibleLocalDihedral"          = 3.1950189846979100e+02
+
+[[snapshots]]
+name      = "compressed_0.9"
+total     = 2.3911333979805936e+03
+force_rms = 6.6281459060481075e+02
+[snapshots.terms]
+"FlexibleLocalAngle"             = 2.1246234956057369e+03
+"FlexibleLocalDihedral"          = 2.6650990237485723e+02
+
+[[snapshots]]
+name      = "expanded_2.5"
+total     = 2.4628380895655937e+03
+force_rms = 2.7365025647950779e+02
+[snapshots.terms]
+"FlexibleLocalAngle"             = 2.1544677140486688e+03
+"FlexibleLocalDihedral"          = 3.0837037551692521e+02
