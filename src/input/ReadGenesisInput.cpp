@@ -115,7 +115,7 @@ std::vector<std::string> preprocess_top_file(
 }
 
 std::map<std::string, std::vector<std::string>>
-read_top_file(const std::string& topfile_name, const std::string& file_path)
+parse_grotop_file(const std::string& topfile_name, const std::string& file_path)
 {
     std::cerr << "reading " << file_path << topfile_name << "..." << std::endl;
 
@@ -214,38 +214,21 @@ std::vector<OpenMM::Vec3> read_genesis_initial_conf(
     return initPosInNm;
 }
 
-Simulator make_simulator_from_genesis_inputs(
-        const std::map<std::string, std::map<std::string, std::string>>& inpfile_data,
-        const std::string& topfile_name, const std::string& grofile_name,
-        const std::string& file_path)
+SystemGenerator read_system_from_grotop(
+        const std::map<std::string, std::vector<std::string>>& top_data,
+        const bool use_periodic)
 {
-    // read [INPUT] section
-    const std::map<std::string, std::vector<std::string>>& top_data =
-        read_top_file(topfile_name, file_path);
-
     if(top_data.find("atoms") == top_data.end())
     {
         throw std::runtime_error(
                 "[error] There is no atoms section. Top file must contain one atoms section.");
     }
-    std::vector<double>      mass_vec;
-    std::vector<std::string> res_name_vec, atom_name_vec;
+    std::vector<double> mass_vec;
     for(auto& atoms_line : top_data.at("atoms"))
     {
         mass_vec.push_back(std::stod(atoms_line.substr(49, 9))); // amu
-        res_name_vec .push_back(atoms_line.substr(27, 3));
-        atom_name_vec.push_back(atoms_line.substr(31, 4));
     }
     SystemGenerator system_gen(mass_vec);
-
-    // read [BOUNDARY] section
-    const std::map<std::string, std::string> boundary_section = inpfile_data.at("BOUNDARY");
-    const std::string type                   = boundary_section.at("type");
-    const bool        use_periodic           = (type == "PBC");
-    if(use_periodic)
-    {
-        std::cerr << "    boundary type is periodic boundary condition" << std::endl;
-    }
 
     std::cerr << "reading forcefield tables..." << std::endl;
     Topology topology(top_data.at("atoms").size());
@@ -386,6 +369,36 @@ Simulator make_simulator_from_genesis_inputs(
     else
     {
         throw std::runtime_error("[error] There is no `[ atomtypes ]` section. Genesis input mode needs this section.");
+    }
+
+    return system_gen;
+}
+
+Simulator make_simulator_from_genesis_inputs(
+        const std::map<std::string, std::map<std::string, std::string>>& inpfile_data,
+        const std::string& topfile_name, const std::string& grofile_name,
+        const std::string& file_path)
+{
+    // read [INPUT] section
+    const std::map<std::string, std::vector<std::string>>& top_data =
+        parse_grotop_file(topfile_name, file_path);
+
+    // read [BOUNDARY] section
+    const std::map<std::string, std::string> boundary_section = inpfile_data.at("BOUNDARY");
+    const std::string type                   = boundary_section.at("type");
+    const bool        use_periodic           = (type == "PBC");
+    if(use_periodic)
+    {
+        std::cerr << "    boundary type is periodic boundary condition" << std::endl;
+    }
+
+    const SystemGenerator system_gen = read_system_from_grotop(top_data, use_periodic);
+
+    std::vector<std::string> res_name_vec, atom_name_vec;
+    for(auto& atoms_line : top_data.at("atoms"))
+    {
+        res_name_vec .push_back(atoms_line.substr(27, 3));
+        atom_name_vec.push_back(atoms_line.substr(31, 4));
     }
 
     const std::vector<OpenMM::Vec3> initial_position_in_nm(
