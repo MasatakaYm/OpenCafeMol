@@ -4,6 +4,8 @@
 #include "util/Constants.hpp"
 #include "util/Logger.hpp"
 
+#include <fmt/format.h>
+
 PDBObserver::PDBObserver(
     const std::string& file_prefix,
     const std::size_t total_step,
@@ -41,24 +43,27 @@ void PDBObserver::write_pdb_frame(std::ofstream& fp, const std::size_t frame_num
     // Reference atomic positions in the OpenMM State.
     const std::vector<OpenMM::Vec3>& pos_in_nm = state.getPositions();
 
+    // Write the whole frame at once, because it is slow to write each line to the file.
+    fmt::memory_buffer buffer;
+    const auto out = fmt::appender(buffer);
+
     // Use PDB MODEL cards to number trajectory frames
-    fp << "MODEL     " << frame_num << std::endl; // start of frame
+    fmt::format_to(out, "MODEL     {}\n", frame_num); // start of frame
     for (std::size_t idx=0; idx<pos_in_nm.size(); ++idx)
     {
-        const std::string& name = name_vec_[idx];
-        fp << std::setprecision(3);
-        fp << "ATOM  "                     //                          1-6
-           << std::setw(5) << idx+1 << " " // atom serial number       7-12
-           << "  CA "                      // atom name               13-17
-           << std::setw(3) << name << "  " // residue name            18-22
-           << "   1    " ;                 // residue sequence number 23-30
-        fp << std::setw(8) << std::fixed
-           << std::setw(8) << std::fixed << pos_in_nm[idx][0]*OpenMM::AngstromsPerNm
-           << std::setw(8) << std::fixed << pos_in_nm[idx][1]*OpenMM::AngstromsPerNm
-           << std::setw(8) << std::fixed << pos_in_nm[idx][2]*OpenMM::AngstromsPerNm
-           << "  1.00  0.00" << std::endl;
+        const OpenMM::Vec3 pos = pos_in_nm[idx]*OpenMM::AngstromsPerNm;
+        fmt::format_to(out,
+            "ATOM  "                   //                          1-6
+            "{:>5} "                   // atom serial number       7-12
+            "  CA "                    // atom name               13-17
+            "{:>3}  "                  // residue name            18-22
+            "   1    "                 // residue sequence number 23-30
+            "{:>8.3f}{:>8.3f}{:>8.3f}" // coordinates             31-54
+            "  1.00  0.00\n",
+            idx+1, name_vec_[idx], pos[0], pos[1], pos[2]);
     }
-    fp << "ENDMDL" << std::endl; // end of frame
+    fmt::format_to(out, "ENDMDL\n"); // end of frame
+    fp.write(buffer.data(), buffer.size());
 }
 
 // ==============================================================================
