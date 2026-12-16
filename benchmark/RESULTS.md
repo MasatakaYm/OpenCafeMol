@@ -181,6 +181,23 @@ in µs per step.
   particles would be faster, as in the table above. But OpenMM would no longer move molecules back into the
   box. Their coordinates would grow in a long run and lose precision.
 
+## Output
+
+Time in ms to write the energies and one frame. The share of the simulation at `save_step = 1000` is in
+parentheses.
+
+| | nucleosome-x1 | nucleosome-x18 | dna47bp-x1 | fus-x100 |
+|---|---:|---:|---:|---:|
+| PDB, before | 5.3 (6.1 %) | 32.5 (10.8 %) | 3.3 (5.5 %) | 15.1 (8.8 %) |
+| PDB, after | 4.2 (5.0 %) | 14.9 (5.3 %) | 3.1 (5.3 %) | 7.0 (4.3 %) |
+| DCD | 3.8 (4.6 %) | 7.3 (2.7 %) | 3.1 (5.3 %) | 2.5 (1.6 %) |
+
+"Before" is the version after all changes to the forces. It wrote each line of a PDB file separately.
+Now, OpenCafeMol writes a frame at once, and the files are the same as before.
+
+In small systems, most of the remaining time is for the energies. OpenMM calculates them one by one, and
+each takes about 0.2 ms in nucleosome-x1, however cheap the term is.
+
 ## OpenMM 8.3.1
 
 The same measurement with OpenMM 8.3.1, where `run.py --check-accuracy` passes, too:
