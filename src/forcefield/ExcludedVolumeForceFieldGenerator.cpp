@@ -22,39 +22,43 @@ ExcludedVolumeForceFieldGenerator::ExcludedVolumeForceFieldGenerator(
 
 std::unique_ptr<OpenMM::Force> ExcludedVolumeForceFieldGenerator::generate() const
 {
+    double max_radius        = std::numeric_limits<double>::min();
+    double second_max_radius = std::numeric_limits<double>::min();
+    for(const auto& radius : radii_)
+    {
+        if( ! radius) { continue; }
+
+        const double radius_val = radius.value();
+        if(max_radius < radius_val)
+        {
+            second_max_radius = max_radius;
+            max_radius        = radius_val;
+        }
+        else if(second_max_radius < radius_val)
+        {
+            second_max_radius = radius_val;
+        }
+    }
+    const double cutoff_distance   = (max_radius + second_max_radius)*cutoff_;
+    // The distance is almost zero if no particle has a radius.
+    const double cutoff_correction =
+        cutoff_distance > 1.0e-10 ? std::pow(1.0 / cutoff_distance, 12) : 0.0;
+    std::cerr << "    ExcludedVolume                : cutoff disntace is "
+              << cutoff_distance << " nm" << std::endl;
+
+    // Constants are faster on a GPU than global parameters.
     const std::string potential_formula = fmt::format(
-        "{id}_epsilon * (sigma_sum)^12 * ((1/r)^12 - {id}_cutoff_correction);"
-        "sigma_sum = {id}_sigma1 + {id}_sigma2", fmt::arg("id", ffgen_id_));
+        "{epsilon:.17g} * (sigma_sum)^12 * ((1/r)^12 - {cutoff_correction:.17g});"
+        "sigma_sum = {id}_sigma1 + {id}_sigma2",
+        fmt::arg("id", ffgen_id_), fmt::arg("epsilon", eps_),
+        fmt::arg("cutoff_correction", cutoff_correction));
 
     auto exv_ff = std::make_unique<OpenMM::CustomNonbondedForce>(potential_formula);
 
     exv_ff->addPerParticleParameter(fmt::format("{}_sigma", ffgen_id_));
-    exv_ff->addGlobalParameter(fmt::format("{}_epsilon", ffgen_id_), eps_);
-
-    double max_radius        = std::numeric_limits<double>::min();
-    double second_max_radius = std::numeric_limits<double>::min();
-    for(std::size_t idx=0; idx<radii_.size(); ++idx)
+    for(const auto& radius : radii_)
     {
-        const std::optional<double>& radius = radii_[idx];
-        if(radius)
-        {
-            const double radius_val = radius.value();
-            exv_ff->addParticle({radius_val});
-
-            if(max_radius < radius_val)
-            {
-                second_max_radius = max_radius;
-                max_radius        = radius_val;
-            }
-            else if(second_max_radius < radius_val)
-            {
-                second_max_radius = radius_val;
-            }
-        }
-        else
-        {
-            exv_ff->addParticle({std::numeric_limits<double>::quiet_NaN()});
-        }
+        exv_ff->addParticle({radius.value_or(std::numeric_limits<double>::quiet_NaN())});
     }
 
     // if interaction_groups size is 0, no interaction group will be added,
@@ -75,12 +79,7 @@ std::unique_ptr<OpenMM::Force> ExcludedVolumeForceFieldGenerator::generate() con
     }
 
     // set cutoff
-    const double cutoff_distance   = (max_radius + second_max_radius)*cutoff_;
-    const double cutoff_correction = std::pow(1.0 / cutoff_distance, 12);
-    std::cerr << "    ExcludedVolume                : cutoff disntace is "
-              << cutoff_distance << " nm" << std::endl;
     exv_ff->setCutoffDistance(cutoff_distance);
-    exv_ff->addGlobalParameter(fmt::format("{}_cutoff_correction", ffgen_id_), cutoff_correction);
 
     // set exclusion list
     for(const auto& pair : ignore_list_)

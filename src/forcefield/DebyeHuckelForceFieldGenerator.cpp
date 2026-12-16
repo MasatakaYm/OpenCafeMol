@@ -51,17 +51,18 @@ DebyeHuckelForceFieldGenerator::DebyeHuckelForceFieldGenerator(
 
 std::unique_ptr<OpenMM::Force> DebyeHuckelForceFieldGenerator::generate() const
 {
+    // Constants are faster on a GPU than global parameters.
     const std::string potential_formula = fmt::format(
-        "{id}_q1 * {id}_q2 * {id}_inv_4_pi_eps0_epsk * ("
-            "exp(-r / {id}_debye_length) / r - {id}_cutoff_correction"
-        ")", fmt::arg("id", this->ffgen_id_));
+        "{id}_q1 * {id}_q2 * {inv_4_pi_eps0_epsk:.17g} * ("
+            "exp(-r / {debye_length:.17g}) / r - {cutoff_correction:.17g}"
+        ")", fmt::arg("id", this->ffgen_id_),
+        fmt::arg("inv_4_pi_eps0_epsk", inv_4_pi_eps0_epsk_), // [KJ nm /mol]
+        fmt::arg("debye_length",       debye_length_),       // [nm]
+        fmt::arg("cutoff_correction",  cutoff_correction_)); // [/nm]
 
     auto dh_ff = std::make_unique<OpenMM::CustomNonbondedForce>(potential_formula);
 
     dh_ff->addPerParticleParameter(fmt::format("{}_q", ffgen_id_));
-    dh_ff->addGlobalParameter(fmt::format("{}_inv_4_pi_eps0_epsk", ffgen_id_), inv_4_pi_eps0_epsk_); // [KJ nm /mol]
-    dh_ff->addGlobalParameter(fmt::format("{}_debye_length", ffgen_id_),       debye_length_); // [nm]
-    dh_ff->addGlobalParameter(fmt::format("{}_cutoff_correction", ffgen_id_),  cutoff_correction_);
 
     for(std::size_t idx=0; idx<charges_.size(); ++idx)
     {

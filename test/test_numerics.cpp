@@ -114,6 +114,32 @@ INSTANTIATE_TEST_SUITE_P(Models, GoldenTest, testing::Values(
 
 // ---------------------------------------------------------------------------
 
+toml::value& find_global_ff(toml::value& data, const std::string& interaction)
+{
+    for(auto& ff : data.at("forcefields").at(0).at("global").as_array())
+    {
+        if(toml::find<std::string>(ff, "interaction") == interaction) { return ff; }
+    }
+    throw std::runtime_error("no " + interaction);
+}
+
+TEST(ExcludedVolume, WithoutParticles)
+{
+    toml::value data = toml::parse(source_dir + "/sample/toml_input/sh3_AICG2+.toml");
+    toml::value& exv = find_global_ff(data, "Pair");
+    ASSERT_EQ(toml::find<std::string>(exv, "potential"), "ExcludedVolume");
+    exv.at("parameters") = toml::array{};
+
+    const Model model = load_model(data);
+    OpenMM::VerletIntegrator integrator(0.001);
+    OpenMM::Context context(*model.system, integrator,
+                            OpenMM::Platform::getPlatformByName("Reference"));
+    context.setPositions(model.positions);
+    EXPECT_EQ(evaluate(context, model).term_energies.at("ExcludedVolume"), 0.0);
+}
+
+// ---------------------------------------------------------------------------
+
 // Base pair and cross stacking of 3SPN2 are usually calculated by one force. Other
 // inputs need ten forces.
 
@@ -125,15 +151,6 @@ int count_hbond_forces(const OpenMM::System& system)
         num += dynamic_cast<const OpenMM::CustomHbondForce*>(&system.getForce(i)) != nullptr;
     }
     return num;
-}
-
-toml::value& find_global_ff(toml::value& data, const std::string& interaction)
-{
-    for(auto& ff : data.at("forcefields").at(0).at("global").as_array())
-    {
-        if(toml::find<std::string>(ff, "interaction") == interaction) { return ff; }
-    }
-    throw std::runtime_error("no " + interaction);
 }
 
 class BasePairCrossStackingTest : public testing::TestWithParam<const char*> {};
