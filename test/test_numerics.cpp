@@ -39,6 +39,15 @@ std::vector<OpenMM::Vec3> read_forces(std::ifstream& ifs, const std::size_t num)
     return forces;
 }
 
+// name of a test from the path of its input file
+std::string test_name(const std::string& path)
+{
+    std::string name = path.substr(path.rfind('/') + 1);
+    name = name.substr(0, name.rfind('.'));
+    std::replace_if(name.begin(), name.end(), [](char c) { return !std::isalnum(c); }, '_');
+    return name;
+}
+
 } // namespace
 
 // ---------------------------------------------------------------------------
@@ -102,6 +111,104 @@ INSTANTIATE_TEST_SUITE_P(Models, GoldenTest, testing::Values(
         "dna_3SPN2", "dna_3SPN2C", "dna_3SPN2_localize", "dna_3SPN2C_localize",
         "nucleosome_1kx5", "POPC_flat_membrane_128", "FUS_100_HPS"),
     [](const auto& info) { return info.param; });
+
+// ---------------------------------------------------------------------------
+
+// Base pair and cross stacking of 3SPN2 are usually calculated by one force. Other
+// inputs need ten forces.
+
+int count_hbond_forces(const OpenMM::System& system)
+{
+    int num = 0;
+    for(int i = 0; i < system.getNumForces(); ++i)
+    {
+        num += dynamic_cast<const OpenMM::CustomHbondForce*>(&system.getForce(i)) != nullptr;
+    }
+    return num;
+}
+
+toml::value& find_global_ff(toml::value& data, const std::string& interaction)
+{
+    for(auto& ff : data.at("forcefields").at(0).at("global").as_array())
+    {
+        if(toml::find<std::string>(ff, "interaction") == interaction) { return ff; }
+    }
+    throw std::runtime_error("no " + interaction);
+}
+
+class BasePairCrossStackingTest : public testing::TestWithParam<const char*> {};
+
+TEST_P(BasePairCrossStackingTest, OneForceIsSameAsTenForces)
+{
+    constexpr double tolerance = 1.0e-10; // relative
+
+    toml::value data = toml::parse(source_dir + "/" + GetParam());
+    const Model merged = load_model(data);
+
+    // Define an empty base pair in addition, which cannot be merged.
+    toml::value empty = find_global_ff(data, "3SPN2BasePair");
+    empty.at("parameters") = toml::array{};
+    data.at("forcefields").at(0).at("global").push_back(empty);
+    const Model separate = load_model(data);
+
+    // The empty ones are for two kinds of pairs.
+    ASSERT_EQ(count_hbond_forces(*separate.system), count_hbond_forces(*merged.system) + 9 + 2);
+
+    OpenMM::Platform& platform = OpenMM::Platform::getPlatformByName("Reference");
+    OpenMM::VerletIntegrator integrator1(0.001), integrator2(0.001);
+    OpenMM::Context context1(*merged  .system, integrator1, platform);
+    OpenMM::Context context2(*separate.system, integrator2, platform);
+    for(const auto& snapshot : make_snapshots(merged))
+    {
+        SCOPED_TRACE("structure " + snapshot.name);
+        context1.setPositions(snapshot.positions);
+        context2.setPositions(snapshot.positions);
+        const Evaluation result   = evaluate(context1, merged);
+        const Evaluation expected = evaluate(context2, separate);
+
+        ASSERT_EQ(result.term_energies.size(), expected.term_energies.size());
+        for(const auto& [name, energy] : expected.term_energies)
+        {
+            EXPECT_NEAR(result.term_energies.at(name), energy,
+                        tolerance * std::max(std::abs(energy), 1.0)) << name;
+        }
+        double max_error = 0.0;
+        for(std::size_t i = 0; i < expected.forces.size(); ++i)
+        {
+            max_error = std::max(max_error, norm(result.forces[i] - expected.forces[i]));
+        }
+        EXPECT_LE(max_error, tolerance * std::max(rms_norm(expected.forces), 1.0));
+    }
+}
+
+INSTANTIATE_TEST_SUITE_P(Models, BasePairCrossStackingTest, testing::Values(
+        "sample/toml_input/dna_3SPN2.toml",
+        "sample/toml_input/dna_3SPN2C.toml",
+        "sample/toml_input/nucleosome_1kx5.toml"),
+    [](const auto& info) { return test_name(info.param); });
+
+TEST(BasePairCrossStacking, MergedOnlyIfPossible)
+{
+    const toml::value data = toml::parse(source_dir + "/sample/toml_input/dna_3SPN2.toml");
+    EXPECT_EQ(count_hbond_forces(*load_model(data).system), 1);
+
+    // ignored pairs are different
+    toml::value changed = data;
+    find_global_ff(changed, "3SPN2BasePair").at("ignore").at("particles_within").at("nucleotide") = 2;
+    EXPECT_EQ(count_hbond_forces(*load_model(changed).system), 10);
+
+    // nucleotides are different
+    changed = data;
+    find_global_ff(changed, "3SPN2CrossStacking").at("parameters").as_array().pop_back();
+    EXPECT_EQ(count_hbond_forces(*load_model(changed).system), 10);
+
+    // no cross stacking
+    changed = data;
+    auto& ffs = changed.at("forcefields").at(0).at("global").as_array();
+    ffs.erase(std::find_if(ffs.begin(), ffs.end(), [](const toml::value& ff) {
+        return toml::find<std::string>(ff, "interaction") == "3SPN2CrossStacking"; }));
+    EXPECT_EQ(count_hbond_forces(*load_model(changed).system), 2);
+}
 
 // ---------------------------------------------------------------------------
 
@@ -172,11 +279,4 @@ INSTANTIATE_TEST_SUITE_P(Models, GradientTest, testing::Values(
         "sample/toml_input/POPC_flat_membrane_128.toml",
         "test/input/flexible_local_all_types.toml",
         "test/input/dna_3SPN2C_localize.toml"),
-    [](const auto& info)
-    {
-        std::string name = info.param;
-        name = name.substr(name.rfind('/') + 1);
-        name = name.substr(0, name.rfind('.'));
-        std::replace_if(name.begin(), name.end(), [](char c) { return !std::isalnum(c); }, '_');
-        return name;
-    });
+    [](const auto& info) { return test_name(info.param); });

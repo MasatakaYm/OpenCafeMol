@@ -34,29 +34,6 @@ class Timer
     std::chrono::steady_clock::time_point start_;
 };
 
-Model load_toml_model(const std::string& input_file)
-{
-    Model model;
-    Timer timer;
-
-    toml::value data = toml::parse(input_file);
-    expand_include(data);
-    model.parse_time = timer.lap();
-
-    const SystemGenerator system_gen = read_toml_system(data);
-    model.positions      = read_toml_initial_conf(data);
-    model.integrator_gen = read_toml_integrator_gen(data);
-    model.energy_terms   = system_gen.energy_terms();
-    model.minimize_energy =
-        toml::find_or<bool>(data, "simulator", "energy_minimization", false);
-    model.read_time = timer.lap();
-
-    model.system = system_gen.generate();
-    model.generate_time = timer.lap();
-
-    return model;
-}
-
 Model load_genesis_model(const std::string& input_file)
 {
     Model model;
@@ -112,11 +89,42 @@ class NormalGenerator
 Model load_model(const std::string& input_file)
 {
     const std::string suffix = Utility::get_file_suffix(input_file);
-    if(suffix == ".toml") { return load_toml_model   (input_file); }
-    if(suffix == ".inp")  { return load_genesis_model(input_file); }
+    if(suffix == ".toml")
+    {
+        Timer timer;
+        toml::value data = toml::parse(input_file);
+        const double parse_time = timer.lap();
+
+        Model model = load_model(std::move(data));
+        model.parse_time += parse_time;
+        return model;
+    }
+    if(suffix == ".inp") { return load_genesis_model(input_file); }
 
     throw std::runtime_error(
             "[error] unknown input file type \"" + input_file + "\". .toml or .inp is expected.");
+}
+
+Model load_model(toml::value data)
+{
+    Model model;
+    Timer timer;
+
+    expand_include(data);
+    model.parse_time = timer.lap();
+
+    const SystemGenerator system_gen = read_toml_system(data);
+    model.positions      = read_toml_initial_conf(data);
+    model.integrator_gen = read_toml_integrator_gen(data);
+    model.energy_terms   = system_gen.energy_terms();
+    model.minimize_energy =
+        toml::find_or<bool>(data, "simulator", "energy_minimization", false);
+    model.read_time = timer.lap();
+
+    model.system = system_gen.generate();
+    model.generate_time = timer.lap();
+
+    return model;
 }
 
 Evaluation evaluate(OpenMM::Context& context, const Model& model)

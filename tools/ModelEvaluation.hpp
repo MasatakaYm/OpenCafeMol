@@ -9,6 +9,7 @@
 #include "src/IntegratorGenerator.hpp"
 
 #include <OpenMM.h>
+#include <toml_fwd.hpp>
 
 #include <map>
 #include <memory>
@@ -32,6 +33,8 @@ struct Model
 
 // read .toml or .inp (GENESIS) file
 Model load_model(const std::string& input_file);
+// the same, from the contents of a .toml file
+Model load_model(toml::value data);
 
 struct Evaluation
 {

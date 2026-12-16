@@ -23,6 +23,7 @@
 #include "src/forcefield/TrigonometricForceFieldGenerator.hpp"
 #include "src/forcefield/UniformLennardJonesAttractiveForceFieldGenerator.hpp"
 #include "src/forcefield/UniformWeeksChandlerAndersenForceFieldGenerator.hpp"
+#include "src/forcefield/ThreeSPN2BasePairCrossStackingForceFieldGenerator.hpp"
 #include "src/forcefield/ThreeSPN2BasePairForceFieldGenerator.hpp"
 #include "src/forcefield/ThreeSPN2CrossStackingForceFieldGenerator.hpp"
 #include "src/forcefield/CombinatorialGoContactForceFieldGenerator.hpp"
@@ -39,6 +40,8 @@
 #include "src/util/Utility.hpp"
 
 #include <OpenMM.h>
+
+#include <optional>
 
 // -----------------------------------------------------------------------------
 // read local force field
@@ -188,6 +191,12 @@ read_toml_3spn2_cross_stacking_ff_generator(
         const toml::value& global_ff_data, Topology& topology,
         const std::pair<std::string, std::string> bp_kind, const std::string& strand_kind,
         const bool use_periodic);
+
+// Base pair and cross stacking in one force. If the pair of them in the array does
+// not allow that, returns nullopt. Then the two functions above should be used.
+std::optional<ThreeSPN2BasePairCrossStackingForceFieldGenerator>
+read_toml_3spn2_base_pair_cross_stacking_ff_generator(
+        const toml::array& global_ffs, const Topology& topology, const bool use_periodic);
 
 LennardJonesAttractiveForceFieldGenerator
 read_toml_lennard_jones_attractive_ff_generator(

@@ -9,6 +9,11 @@
 
 #include <toml.hpp>
 
+#include <algorithm>
+#include <map>
+#include <optional>
+#include <set>
+
 // -----------------------------------------------------------------------------
 // read local force field
 
@@ -1941,6 +1946,108 @@ read_toml_3spn2_cross_stacking_ff_generator(
     return ThreeSPN2CrossStackingForceFieldGenerator(para,
         indices_donor, indices_acceptor, base_kind_acceptor, bp_kind, ignore_list,
         use_periodic);
+}
+
+// Number of nucleotides n, if the ignored pairs of bases are exactly all the pairs
+// in the same strand that are n or less nucleotides away from each other.
+static std::optional<std::size_t> find_ignored_nucleotide_range(
+        const std::vector<ThreeSPN2Nucleotide>& nucleotides,
+        const std::vector<std::pair<std::size_t, std::size_t>>& ignore_list)
+{
+    std::map<std::size_t, std::size_t> nucleotide_of_base;
+    std::vector<std::size_t>           strand_ends(nucleotides.size()); // index next to the last
+    for(std::size_t i = nucleotides.size(); i-- > 0; )
+    {
+        const bool has_next = i + 1 != nucleotides.size() &&
+                              nucleotides[i].strand == nucleotides[i+1].strand;
+        strand_ends[i] = has_next ? strand_ends[i+1] : i + 1;
+        nucleotide_of_base[nucleotides[i].B] = i;
+    }
+    if(nucleotide_of_base.size() != nucleotides.size()) { return std::nullopt; } // duplicated
+
+    std::size_t range = 0;
+    std::set<std::pair<std::size_t, std::size_t>> ignored; // pairs of nucleotides
+    for(const auto& [first, second] : ignore_list)
+    {
+        const auto i = nucleotide_of_base.find(first);
+        const auto j = nucleotide_of_base.find(second);
+        if(i == nucleotide_of_base.end() || j == nucleotide_of_base.end()) { continue; }
+
+        const auto [former, latter] = std::minmax(i->second, j->second);
+        if(strand_ends[former] <= latter) { return std::nullopt; }
+        range = std::max(range, latter - former);
+        ignored.emplace(former, latter);
+    }
+
+    std::size_t num_expected = 0;
+    for(std::size_t i = 0; i < nucleotides.size(); ++i)
+    {
+        num_expected += std::min(range, strand_ends[i] - i - 1);
+    }
+    if(ignored.size() != num_expected) { return std::nullopt; }
+    return range;
+}
+
+std::optional<ThreeSPN2BasePairCrossStackingForceFieldGenerator>
+read_toml_3spn2_base_pair_cross_stacking_ff_generator(
+        const toml::array& global_ffs, const Topology& topology, const bool use_periodic)
+{
+    const auto find_unique = [&](const std::string& interaction) -> const toml::value*
+    {
+        const toml::value* found = nullptr;
+        for(const auto& global_ff : global_ffs)
+        {
+            if(toml::find<std::string>(global_ff, "interaction") == interaction)
+            {
+                if(found) { return nullptr; } // defined more than once
+                found = &global_ff;
+            }
+        }
+        return found;
+    };
+    const toml::value* const bp_data = find_unique("3SPN2BasePair");
+    const toml::value* const cs_data = find_unique("3SPN2CrossStacking");
+    if(!bp_data || !cs_data) { return std::nullopt; }
+
+    const auto potential = toml::find<std::string>(*bp_data, "potential");
+    if(potential != toml::find<std::string>(*cs_data, "potential")) { return std::nullopt; }
+
+    const auto nucleotides = read_3spn2_nucleotides(*bp_data);
+    if(!(nucleotides == read_3spn2_nucleotides(*cs_data))) { return std::nullopt; }
+
+    const auto read_ignored_range = [&](const toml::value& data) -> std::optional<std::size_t>
+    {
+        if(!data.contains("ignore")) { return std::nullopt; }
+        return find_ignored_nucleotide_range(nucleotides,
+                read_ignore_molecule_and_particles_within(toml::find(data, "ignore"), topology));
+    };
+    const auto ignored_range = read_ignored_range(*bp_data);
+    if(!ignored_range || *ignored_range == 0 || ignored_range != read_ignored_range(*cs_data))
+    {
+        return std::nullopt;
+    }
+
+    for(const toml::value* data : {bp_data, cs_data})
+    {
+        check_keys_available(*data,
+                {"interaction", "potential", "ignore", "parameters", "env"});
+    }
+    std::cerr << "    Global        : " << potential << " BasePair and CrossStacking ("
+              << nucleotides.size() << " nucleotides found)" << std::endl;
+
+    if(potential == "3SPN2")
+    {
+        return ThreeSPN2BasePairCrossStackingForceFieldGenerator(
+                ThreeSPN2BasePairPotentialParameter{}, ThreeSPN2CrossStackingPotentialParameter{},
+                nucleotides, *ignored_range, use_periodic);
+    }
+    else if(potential == "3SPN2C")
+    {
+        return ThreeSPN2BasePairCrossStackingForceFieldGenerator(
+                ThreeSPN2CBasePairPotentialParameter{}, ThreeSPN2CCrossStackingPotentialParameter{},
+                nucleotides, *ignored_range, use_periodic);
+    }
+    return std::nullopt; // invalid potential
 }
 
 // [[forcefields.global]]

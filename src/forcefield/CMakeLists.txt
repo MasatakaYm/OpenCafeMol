@@ -23,6 +23,7 @@ target_sources(opencm PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/PositionRestraintForceFieldGenerator.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/ProteinDNANonSpecificForceFieldGenerator.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/PullingForceFieldGenerator.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/ThreeSPN2BasePairCrossStackingForceFieldGenerator.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/ThreeSPN2BasePairForceFieldGenerator.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/ThreeSPN2BasePairLocalForceFieldGenerator.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/ThreeSPN2BaseStackingForceFieldGenerator.cpp

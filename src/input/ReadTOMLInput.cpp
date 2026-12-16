@@ -400,6 +400,16 @@ SystemGenerator read_toml_system(const toml::value& data)
     {
         const auto& globals = toml::find(ff, "global").as_array();
 
+        // Base pair and cross stacking of 3SPN2 are calculated by one force, if possible.
+        const auto bp_cs_ff_gen =
+            read_toml_3spn2_base_pair_cross_stacking_ff_generator(globals, topology, use_periodic);
+        if(bp_cs_ff_gen)
+        {
+            system_gen.add_ff_generator(
+                std::make_unique<ThreeSPN2BasePairCrossStackingForceFieldGenerator>(
+                    *bp_cs_ff_gen));
+        }
+
         for(const auto& global_ff : globals)
         {
             const std::string interaction =
@@ -651,7 +661,7 @@ SystemGenerator read_toml_system(const toml::value& data)
             }
 
             // Non-pair interaction case
-            if(interaction == "3SPN2CrossStacking")
+            if(interaction == "3SPN2CrossStacking" && !bp_cs_ff_gen)
             {
                 const std::vector<std::pair<std::string, std::string>> base_pairs = {
                     {"A", "T"}, {"T", "A"}, {"G", "C"}, {"C", "G"}
@@ -707,7 +717,7 @@ SystemGenerator read_toml_system(const toml::value& data)
                         "- \"3SPN2C\": The parameter set optimized to reproduce sequence-dependent curveture of dsDNA.");
                 }
             }
-            if(interaction == "3SPN2BasePair")
+            if(interaction == "3SPN2BasePair" && !bp_cs_ff_gen)
             {
                 const std::vector<std::pair<std::string, std::string>> base_pairs =
                         {{"A", "T"}, {"G", "C"}};
