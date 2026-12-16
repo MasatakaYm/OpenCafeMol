@@ -15,15 +15,15 @@ All changes together:
 
 | system | particles | before [µs/step] | after [µs/step] | speed-up | kernels/step | start-up [s] |
 |---|---:|---:|---:|---:|---:|---:|
-| nucleosome-x1 | 1,860 | 375.5 (0.7) | 337.2 (1.0) | 1.1x | 20.3 → 20.3 | 11.9 → 3.0 |
-| nucleosome-x4 | 7,440 | 425.2 (0.7) | 383.2 (0.7) | 1.1x | 20.3 → 20.3 | 41.0 → 6.2 |
-| nucleosome-x18 | 33,480 | 1282 (0.4) | 1245 (0.7) | 1.0x | 31.3 → 31.3 | 445.9 → 24.4 |
-| dna47bp-x1 | 280 | 267.5 (0.7) | 268.5 (0.4) | 1.0x | 17.3 → 17.3 | 3.0 → 2.1 |
-| dna47bp-x8 | 2,240 | 399.7 (2.5) | 399.5 (1.2) | 1.0x | 24.3 → 24.3 | 10.7 → 2.9 |
-| dna47bp-x64 | 17,920 | 697.9 (0.2) | 492.6 (0.1) | 1.4x | 34.3 → 34.3 | 436.7 → 10.0 |
-| fus-x100 | 16,300 | 156.2 (1.0) | 156.0 (1.9) | 1.0x | 14.2 → 14.2 | 24.7 → 3.8 |
-| popc-128 | 640 | 86.4 (1.4) | 86.0 (0.8) | 1.0x | 9.9 → 9.9 | 2.3 → 1.4 |
-| sh3 | 56 | 55.3 (0.4) | 43.3 (0.5) | 1.3x | 6.2 → 6.2 | 2.5 → 1.3 |
+| nucleosome-x1 | 1,860 | 375.5 (0.7) | 100.7 (1.6) | 3.7x | 20.3 → 11.3 | 11.9 → 2.5 |
+| nucleosome-x4 | 7,440 | 425.2 (0.7) | 139.8 (0.8) | 3.0x | 20.3 → 12.3 | 41.0 → 5.6 |
+| nucleosome-x18 | 33,480 | 1282 (0.4) | 859.6 (1.4) | 1.5x | 31.3 → 13.3 | 445.9 → 23.4 |
+| dna47bp-x1 | 280 | 267.5 (0.7) | 65.0 (0.6) | 4.1x | 17.3 → 8.3 | 3.0 → 1.6 |
+| dna47bp-x8 | 2,240 | 399.7 (2.5) | 178.3 (0.5) | 2.2x | 24.3 → 15.3 | 10.7 → 2.4 |
+| dna47bp-x64 | 17,920 | 697.9 (0.2) | 194.4 (2.8) | 3.6x | 34.3 → 16.3 | 436.7 → 8.9 |
+| fus-x100 | 16,300 | 156.2 (1.0) | 155.5 (1.2) | 1.0x | 14.2 → 14.2 | 24.7 → 3.8 |
+| popc-128 | 640 | 86.4 (1.4) | 86.8 (0.8) | 1.0x | 9.9 → 9.9 | 2.3 → 1.4 |
+| sh3 | 56 | 55.3 (0.4) | 43.7 (0.6) | 1.3x | 6.2 → 6.2 | 2.5 → 1.3 |
 
 Energies and forces are the same as before. Rounding errors on the GPU are not larger, see
 [Accuracy](#accuracy).
@@ -40,6 +40,8 @@ Time per step in µs. Each row includes the changes of the rows above it.
 | merge flexible local angles of all types | 337.1 | 382.4 | 1230 | 268.5 | 399.0 | 697.4 | 154.3 | 86.8 | 43.5 |
 | check complementary bases in the formula of 3SPN2 excluded volume | 336.6 | 383.3 | 1227 | 268.5 | 396.6 | 493.9 | 154.1 | 85.9 | 43.6 |
 | look up ignored pairs of 3SPN2 base pairs in a set | 337.2 | 383.2 | 1245 | 268.5 | 399.5 | 492.6 | 156.0 | 86.0 | 43.3 |
+| merge 3SPN2 base pair and cross stacking | 98.6 | 144.2 | 860.5 | 65.0 | 177.6 | 194.2 | 156.7 | 86.4 | 43.6 |
+| calculate the angle of PDNS from distances | 100.7 | 139.8 | 859.6 | 65.0 | 178.3 | 194.4 | 155.5 | 86.8 | 43.7 |
 
 Start-up time in seconds:
 
@@ -51,8 +53,10 @@ Start-up time in seconds:
 | merge flexible local angles of all types | 3.1 | 9.1 | 277.9 | 2.1 | 3.7 | 351.5 | 3.8 | 1.4 | 1.3 |
 | check complementary bases in the formula of 3SPN2 excluded volume | 3.1 | 8.9 | 289.7 | 2.1 | 3.6 | 370.7 | 3.8 | 1.4 | 1.3 |
 | look up ignored pairs of 3SPN2 base pairs in a set | 3.0 | 6.2 | 24.4 | 2.1 | 2.9 | 10.0 | 3.8 | 1.4 | 1.3 |
+| merge 3SPN2 base pair and cross stacking | 2.5 | 5.6 | 23.7 | 1.6 | 2.4 | 8.9 | 3.8 | 1.4 | 1.3 |
+| calculate the angle of PDNS from distances | 2.5 | 5.6 | 23.4 | 1.6 | 2.4 | 8.9 | 3.8 | 1.4 | 1.3 |
 
-All versions were measured by turns, with the same input files. The raw data is in [1-bonded-and-exclusions.json](results/1-bonded-and-exclusions.json).
+All versions were measured by turns, with the same input files. The raw data is in [1-bonded-and-exclusions.json](results/1-bonded-and-exclusions.json) and [2-merge-bp-cs.json](results/2-merge-bp-cs.json).
 There, "baseline" is the version before all changes, and "candidate" is the one after the last change of
 the file. The others are labeled by their commits.
 
@@ -66,13 +70,34 @@ the file. The others are labeled by their commits.
   its particles are far from each other.
 - **Look up ignored pairs in a set.** A linear search made the start-up time grow with the cube of the
   number of bases.
+- **Merge 3SPN2 base pair and cross stacking.** They were ten `CustomHbondForce`s for the kinds of bases
+  and the two directions of cross stacking, which OpenMM calculates one after another. The energy file
+  still has the six terms. Inputs where base pair and cross stacking have different nucleotides or
+  ignore different pairs still use the ten forces.
+- **Calculate the angle of PDNS from distances.** This is the angle between two vectors. It needed two
+  angles and a dihedral angle before. nucleosome-x4 becomes 3 % faster, but nonbonded forces
+  still take most of the time in nucleosome-x18.
+
+## Changes that were not adopted
+
+These were tried with the version of that time, so the times differ a little from the tables above. All are
+in µs per step.
+
+- **Two forces for base pair and cross stacking**, one for A-T and one for G-C. Each needs fewer terms in
+  its formula, but together they are slower than one force: 82 → 91 in nucleosome-x1, 273 → 293 in
+  nucleosome-x18, 67 → 84 in dna47bp-x8, 177 → 210 in dna47bp-x64.
+- **The same order of nucleotides as in the input file** for the donors and acceptors of that force. The
+  order decides how many pairs OpenMM can skip. Without reversing every second strand, nucleosome-x1 takes
+  112 instead of 100, and nucleosome-x4 158 instead of 145.
+- **Merging localized base pairs and localized cross stacking** of `dna_3SPN2_localize.toml`. All ten
+  forces take less than 2 µs per step, because they are bonded forces of few pairs.
 
 ## Accuracy
 
 `run.py --check-accuracy` passes for all systems:
 
 - On the Reference platform, which uses double precision, all forces agree with those before the changes
-  within 3e-15 of the RMS force, and the energies of all terms within 8e-15.
+  within 7e-14 of the RMS force, and the energies of all terms within 8e-15.
 - The rounding errors on the GPU are the same as before. They are in the
   [table below](#rounding-errors-on-the-gpu).
 
