@@ -261,6 +261,33 @@ number of tests.
 | popc-128 | -0.3 ± 0.1 | -0.5 ± 0.3 | 0.55 | 4 | 0.72 |
 | sh3 | 0.0003 ± 0.0002 | 0.0000 ± 0.0001 | 0.24 | 7 | 0.022 |
 
+### Data
+
+[results/before-after/](results/before-after/) has the numbers behind the two tables above. "Before" is
+the version before the changes (`6f2ff0a`), and "after" is the final one (`8bdd31a`).
+
+![Differences between the versions, next to the rounding error of the GPU](results/before-after/comparison.png)
+
+| file | content |
+|---|---|
+| `energies.csv` | the energy of each term and the total at each structure, of both versions in double precision (Reference platform) and in single precision (CUDA), and the difference after − before |
+| `forces.csv` | for each structure, the RMS force, and the RMS and the largest difference of the force on a particle in kJ/mol/nm: after − before in double and in single precision, and the error of single precision of each version, compared with double precision before the changes |
+| `md_averages.csv` | the drift of the total energy and the mean energies of the [MD runs](#md-on-the-gpu), with their standard errors and p-values. Means have four significant digits |
+| `comparison.png` | the figure above. Differences are relative to the RMS force and to the energy of each term, as in the [table of energies and forces](#energies-and-forces) |
+
+Both versions got the same structures: the initial one, two with random displacements with a standard
+deviation of 0.02 and 0.05 nm, one compressed toward its center to 0.9 times its size and displaced by
+0.02 nm, one expanded to 2.5 times its size (not in periodic systems), and four from 20,000 steps of MD
+with the version before the changes (`frame_0` to `frame_3`). The numbers agree with the table of
+energies and forces above, except for the forces of popc-128, whose MD structures were made anew.
+
+- The perturbed and the compressed structures have clashes, so some energies and forces are huge. The
+  GPU cannot represent forces above 2^31 kJ/mol/nm. The differences in `forces.csv` leave out the
+  particles with such a force, and `particles_left_out` gives their number.
+- The MD structures of popc-128 were evaluated in the initial box, not in the box of the NPT run. So
+  particles overlap at the boundary in `frame_0`, and its RMS force is 15,000 instead of about
+  90 kJ/mol/nm.
+
 ## Before the changes
 
 These are for `develop` at 16e0353. The raw data is in
